@@ -10,8 +10,8 @@ import math
 import os
 from odbAccess import openOdb
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev"
-OPT_DIR = os.path.join(BASE_DIR, "abaqus", "OptProcess_Support")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+OPT_DIR = os.path.join(BASE_DIR, "modele", "OptProcess_Support")
 POST_DIR = os.path.join(OPT_DIR, "TOSCA_POST")
 odb_files = sorted(glob.glob(os.path.join(OPT_DIR, "SAVE.odb", "Job_Baseline_*.odb")))
 ODB_FINAL_PATH = odb_files[-1]

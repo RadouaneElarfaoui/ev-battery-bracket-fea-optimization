@@ -1,5 +1,5 @@
-V2_Structure_Renforcee_Grille_130mm/**/*.cae filter=lfs diff=lfs merge=lfs -text
-V2_Structure_Renforcee_Grille_130mm/**/*.odb filter=lfs diff=lfs merge=lfs -text
-V2_Structure_Renforcee_Grille_130mm/M357_Grille_Validee.odb.zip.part-* filter=lfs diff=lfs merge=lfs -text
-V1_Simulation_Initiale/**/*.cae filter=lfs diff=lfs merge=lfs -text
-V1_Simulation_Initiale/**/*.odb filter=lfs diff=lfs merge=lfs -text
+abaqus/V2_Structure_Renforcee_Grille_130mm/**/*.cae filter=lfs diff=lfs merge=lfs -text
+abaqus/V2_Structure_Renforcee_Grille_130mm/**/*.odb filter=lfs diff=lfs merge=lfs -text
+abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_Validee.odb.zip.part-* filter=lfs diff=lfs merge=lfs -text
+abaqus/V1_Simulation_Initiale/**/*.cae filter=lfs diff=lfs merge=lfs -text
+abaqus/V1_Simulation_Initiale/**/*.odb filter=lfs diff=lfs merge=lfs -text

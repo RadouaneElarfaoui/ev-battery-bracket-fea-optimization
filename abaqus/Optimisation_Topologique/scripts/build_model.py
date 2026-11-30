@@ -9,8 +9,8 @@ from abaqus import Mdb, mdb, session
 from abaqusConstants import *
 import part, material, section, assembly, step, interaction, load, mesh, regionToolset
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev"
-WORK_DIR = os.path.join(BASE_DIR, "abaqus")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+WORK_DIR = os.path.join(BASE_DIR, "modele")
 IMG_DIR = os.path.join(BASE_DIR, "images")
 CAE_PATH = os.path.join(WORK_DIR, "Support_Batterie_TopoOpt.cae")
 

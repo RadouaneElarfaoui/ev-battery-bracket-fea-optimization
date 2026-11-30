@@ -8,8 +8,8 @@ from abaqus import mdb, openMdb
 from abaqusConstants import *
 import optimization
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev"
-WORK_DIR = os.path.join(BASE_DIR, "abaqus")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+WORK_DIR = os.path.join(BASE_DIR, "modele")
 CAE_PATH = os.path.join(WORK_DIR, "Support_Batterie_TopoOpt.cae")
 LOG_OUT = os.path.join(BASE_DIR, "resultats", "setup_opt_log.txt")
 

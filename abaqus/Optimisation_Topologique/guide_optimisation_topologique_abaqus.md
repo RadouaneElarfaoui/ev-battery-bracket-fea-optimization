@@ -2,10 +2,10 @@
 
 Ce guide est un **pas-à-pas reproductible** pour réaliser l'optimisation topologique « 2,5D » (plaque coque 3D `Shell` dans le plan $XY$) du support de batterie véhicule électrique **M357 (Sujet n° 3)** dans **Abaqus/CAE 2024** (module `Optimization` / moteur **Tosca Structure**).
 
-- **Fichier Abaqus/CAE final** : `abaqus/Support_Batterie_TopoOpt.cae`
+- **Fichier Abaqus/CAE final** : `abaqus/Optimisation_Topologique/modele/Support_Batterie_TopoOpt.cae`
 - **Modèle** : `Model-1`
 - **Solveur / Optimiseur** : Abaqus/Standard + Tosca Structure (`GENERAL_OPTIMIZATION`)
-- **Scripts reproductibles** : `scripts/build_model.py`, `scripts/setup_optimization.py`, `scripts/extract_baseline.py`, `scripts/extract_opt_results.py`, `scripts/plot_convergence.py`, `scripts/render_opt_results.py`
+- **Scripts reproductibles** : `scripts/build_model.py`, `scripts/setup_optimization.py`, `scripts/extract_baseline.py`, `scripts/extract_opt_results.py`, `scripts/plot_convergence.py`, `scripts/render_opt_results.py` (dans `abaqus/Optimisation_Topologique/`)
 - **Système d'unités cohérent (`mm – N – s – tonne – MPa`)** :
   - Longueurs : $\text{mm}$
   - Forces : $\text{N}$
@@ -16,8 +16,8 @@ Ce guide est un **pas-à-pas reproductible** pour réaliser l'optimisation topol
   - Inerties : $\text{tonne}\cdot\text{mm}^2$
 
 > **Prérequis obligatoire avant de commencer dans Abaqus/CAE :**
-> Régler le répertoire de travail sur le dossier `abaqus/` du projet afin d'éviter d'écrire dans `C:\Windows\system32` ou dans un autre projet :
-> **`File` → `Set Work Directory...`** → `C:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus`
+> Régler le répertoire de travail sur le dossier `abaqus/Optimisation_Topologique/modele/` du projet afin d'éviter d'écrire dans `C:\Windows\system32` ou dans un autre projet :
+> **`File` → `Set Work Directory...`** → `C:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique\modele`
 
 ---
 
@@ -209,7 +209,7 @@ Avant de lancer l'optimisation topologique, on vérifie la physique du modèle p
    - `GR_Sym_YZ` : Type **`Planar symmetry`**, Normal = **`Axis 1`** ($X$), repère global (symétrie gauche/droite).
 7. **`Optimization Process` → `Create...`** :
    - **Name** : `OptProcess_Support`, **Model** : `Model-1`, **Task** : `Opt_Support_Treillis`, **Prototype job** : `Job_Baseline` (2 CPUs), **Max design cycles** = **`35`**.
-8. Enregistrer le `.cae` et lancer : **`Optimization Process` → `Submit`** (ou en terminal depuis `abaqus/` : `abaqus optimization task=OptProcess_Support job=OptProcess_Support cpus=2 interactive`).
+8. Enregistrer le `.cae` et lancer : **`Optimization Process` → `Submit`** (ou en terminal depuis `abaqus/Optimisation_Topologique/modele/` : `abaqus optimization task=OptProcess_Support job=OptProcess_Support cpus=2 interactive`).
 
 ![Configuration du module Optimization avec zones figées et symétries](images/etape7_optimisation_config.png)
 

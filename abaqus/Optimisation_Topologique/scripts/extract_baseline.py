@@ -7,8 +7,8 @@ import os
 import math
 from odbAccess import openOdb
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev"
-ODB_PATH = os.path.join(BASE_DIR, "abaqus", "Job_Baseline.odb")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Baseline.odb")
 OUT_JSON = os.path.join(BASE_DIR, "resultats", "baseline_results.json")
 
 odb = openOdb(path=ODB_PATH, readOnly=True)

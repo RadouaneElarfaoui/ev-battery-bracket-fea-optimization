@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
 HIST_CSV = os.path.join(BASE_DIR, "resultats", "opt_history.csv")
 OUT_PNG = os.path.join(BASE_DIR, "images", "etape9_courbes_convergence.png")
 

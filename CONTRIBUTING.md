@@ -10,14 +10,14 @@ La branche **`main`** est la **branche globale de synchronisation**. Chacun trav
 
 | Membre | Branche personnelle | Dossiers dont il est responsable |
 | :--- | :--- | :--- |
-| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `abaqus/`, `scripts/`, `images/`, `resultats/`, `guide_optimisation_topologique_abaqus.md` *(Optimisation topologique)* |
-| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `V1_Simulation_Initiale/`, `V2_Structure_Renforcee_Grille_130mm/`, `source projet/`, ses rapports (`.pdf` / `.docx`) |
-| **Arkhis M'hammed** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `variantes_cao/`) |
-| **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `.gitignore`, `.gitattributes` |
+| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `abaqus/Optimisation_Topologique/` (`modele/`, `scripts/`, `images/`, `resultats/`, guide) |
+| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `abaqus/V1_Simulation_Initiale/`, `abaqus/V2_Structure_Renforcee_Grille_130mm/`, `source projet/`, ses rapports dans `docs/` |
+| **Arkhis M'hammed** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `abaqus/V4_CAO_Variantes/`) |
+| **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `docs/`, `.gitignore`, `.gitattributes` |
 
 ### Règles d'or
 1. **Ne jamais pousser directement sur `main`** : tout passage vers `main` se fait par une **Pull Request (PR)** sur GitHub.
-2. **Ne jamais mélanger les fichiers `.cae`** : chaque version ou étude Abaqus reste dans son propre dossier (`V1_Simulation_Initiale/`, `V2_Structure_Renforcee_Grille_130mm/`, `abaqus/`). Ne modifiez jamais les fichiers binaires d'un collègue (`.cae`, `.step`, `.docx`, `.pdf`) dans ses dossiers sans son accord préalable — Git ne sait pas fusionner deux versions d'un fichier binaire.
+2. **Ne jamais mélanger les fichiers `.cae` ni les PDF** : chaque version Abaqus reste dans son sous-dossier sous `abaqus/` (`V1_Simulation_Initiale/`, `V2_Structure_Renforcee_Grille_130mm/`, `Optimisation_Topologique/`), et tous les rapports PDF/DOCX vont dans `docs/`. Ne modifiez jamais les fichiers binaires d'un collègue (`.cae`, `.step`, `.docx`, `.pdf`) dans ses dossiers sans son accord préalable.
 3. **Ne jamais faire de `git push --force`** sur `main` ou sur une branche partagée.
 
 ---
@@ -75,7 +75,7 @@ git merge origin/main
 
 ## 3. Règles Abaqus et fichiers lourds
 
-- **Fichiers temporaires interdits dans Git** : `*.rpy*`, `*.rec*`, `*.jnl`, `*.exception`, `*.lck`, `*.SMABulk`, `*.com`, `*.dat`, `*.msg`, `*.sta`, `*.prt`, `*.sim`, `*.ipm`, `*.log`, `abq.app_cache`, `abaqus/OptProcess_Support/`.
+- **Fichiers temporaires interdits dans Git** : `*.rpy*`, `*.rec*`, `*.jnl`, `*.exception`, `*.lck`, `*.SMABulk`, `*.com`, `*.dat`, `*.msg`, `*.sta`, `*.prt`, `*.sim`, `*.ipm`, `*.log`, `abq.app_cache`, `abaqus/Optimisation_Topologique/modele/OptProcess_Support/`.
 - **Nouveaux fichiers `.odb` très lourds** : éviter d'ajouter de nouveaux `.odb` de plusieurs centaines de Mo / Go sur GitHub sans l'accord du groupe (le quota gratuit Git LFS sur GitHub est limité). Privilégiez les `.cae`, les scripts `.py`, les captures `.png` et les tableaux/rapports.
 
 ---
