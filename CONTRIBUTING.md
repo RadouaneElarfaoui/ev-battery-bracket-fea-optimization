@@ -10,9 +10,9 @@ La branche **`main`** est la **branche globale de synchronisation**. Chacun trav
 
 | Membre | Branche personnelle | Dossiers dont il est responsable |
 | :--- | :--- | :--- |
-| **Radouane Larfaoui** | `Larfaoui-optimisation-topologique` | `abaqus/`, `scripts/`, `images/`, `resultats/`, `guide_optimisation_topologique_abaqus.md` |
-| **Farid Elabssi** | `Elabssi-simulations-grille` | `Amelioration_Grille_M357/`, `Simulation_finale_1450x1259/`, `source projet/`, ses rapports (`.pdf` / `.docx`) |
-| **Mohamed Arkhis** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `variantes_cao/`) |
+| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `abaqus/`, `scripts/`, `images/`, `resultats/`, `guide_optimisation_topologique_abaqus.md` |
+| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `Amelioration_Grille_M357/`, `Simulation_finale_1450x1259/`, `source projet/`, ses rapports (`.pdf` / `.docx`) |
+| **Arkhis M'hammed** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `variantes_cao/`) |
 | **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `.gitignore` |
 
 ### Règles d'or
