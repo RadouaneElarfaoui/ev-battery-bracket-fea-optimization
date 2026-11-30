@@ -17,6 +17,7 @@
 *.rpy*
 *.rec*
 *.jnl
+*.exception
 abq.app_cache
 abaqus/*.inp
 abaqus/OptProcess_Support/

@@ -31,48 +31,49 @@
 
 ---
 
-## Structure du dépôt
+## Structure du dépôt (par version et par pôle — `.cae` séparés)
 
+### 1. Documents de cadrage, matériau et sources
 - [M357_Cadrage_Sujet3_Version_finale (2).pdf](M357_Cadrage_Sujet3_Version_finale%20(2).pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
 - [Rapport_complet_choix_materiaux_CP (1).pdf](Rapport_complet_choix_materiaux_CP%20(1).pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
 - [Support_groupes_dimensions.pdf](Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7
-- [guide_optimisation_topologique_abaqus.md](guide_optimisation_topologique_abaqus.md) — Guide manuel pas à pas illustré pour reproduire l'optimisation topologique 2,5D dans Abaqus/CAE
-- `abaqus/` — Modèle Abaqus/CAE (`Support_Batterie_TopoOpt.cae`) et fichier d'optimisation Tosca (`OptProcess_Support.par`) *(les `.odb` lourds sont exclus par `.gitignore` et régénérables via les scripts)*
-- `scripts/` — Scripts Python reproductibles (construction du modèle, paramétrage Tosca, extraction ODB, tracés)
-- `images/` — Captures Abaqus/CAE étape par étape et courbes de convergence
-- `resultats/` — Données extraites (`baseline_results.json`, `opt_history.csv`, `opt_summary.json`)
+- [source projet/](source%20projet/) — CAO d’origine (`Assemblage_M357_boulonne.step`, `Plan_Assemblage_M357_Complet.dxf`), tableurs QFD et documents sources
 
----
+### 2. Évolution des modèles Abaqus (chaque version dans son propre dossier)
 
-## Simulations du support d’origine et de la grille de 130 mm
+| Version / Pôle | Dossier(s) | Responsable | Description |
+| :--- | :--- | :--- | :--- |
+| **V1 — Simulation initiale** | [V1_Simulation_Initiale/](V1_Simulation_Initiale/) | Farid El Abisisi | [Modèle CAE d'origine](V1_Simulation_Initiale/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) aux **dimensions initiales** *(anciennement nommé « Simulation_finale_1450x1259 »)* |
+| **V2 — Structure renforcée** | [V2_Structure_Renforcee_Grille_130mm/](V2_Structure_Renforcee_Grille_130mm/) | Farid El Abisisi | [Modèle CAE renforcé](V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_4_Cas.cae) (épaisseur, largeur et hauteur augmentées, grille 130 mm), [CAO support](V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_Support.step) et [assemblage STEP](V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_Assemblage.step) |
+| **Optimisation topologique** | [abaqus/](abaqus/), [scripts/](scripts/), [images/](images/), [resultats/](resultats/) | Radouane Elarfaoui | Modèle Abaqus/CAE `Support_Batterie_TopoOpt.cae`, fichier Tosca `OptProcess_Support.par`, scripts Python reproductibles et [guide pas à pas](guide_optimisation_topologique_abaqus.md) |
+| **CAO & variantes** | *(à venir sur `Arkhis-cao-variantes`)* | Arkhis M'hammed | CAO paramétrée et reconstruction des variantes |
 
-| Dossier | Contenu |
-| --- | --- |
-| [Simulation_finale_1450x1259](Simulation_finale_1450x1259/) | [Modèle CAE d’origine avec cas combiné](Simulation_finale_1450x1259/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) et résultats associés. |
-| [Amelioration_Grille_M357](Amelioration_Grille_M357/) | [Modèle CAE de la grille de 130 mm](Amelioration_Grille_M357/M357_Grille_130mm_4_Cas.cae), [CAO du support](Amelioration_Grille_M357/M357_Grille_130mm_Support.step), [assemblage STEP](Amelioration_Grille_M357/M357_Grille_130mm_Assemblage.step), résultats statiques et modaux. |
-| [source projet](source%20projet/) | CAO d’origine et documents sources du projet. |
+Le [rapport de simulation](Rapport_simulation_M357.pdf), le [rapport de méthodologie Abaqus](M357_Methodologie_Abaqus_et_soutenance.pdf) et la [comparaison des dimensions](V2_Structure_Renforcee_Grille_130mm/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) accompagnent les modèles V1/V2.
 
-Le [rapport de simulation](Rapport_simulation_M357.pdf), le [rapport de méthodologie Abaqus](M357_Methodologie_Abaqus_et_soutenance.pdf) et la [comparaison des dimensions](Amelioration_Grille_M357/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) accompagnent ces modèles.
-
-Les sorties de calcul déjà produites sont conservées dans les dossiers de simulation. Leurs fichiers CAE et ODB utilisent Git LFS. Le plus grand ODB est archivé en trois parties. Le [guide de restauration](RESTAURER_RESULTAT_ABAQUS.md) indique comment le reconstituer.
+Les sorties de calcul V1/V2 (`.cae`, `.odb`) utilisent Git LFS ; le plus grand `.odb` est découpé en 3 parties (voir [RESTAURER_RESULTAT_ABAQUS.md](RESTAURER_RESULTAT_ABAQUS.md)).
 
 ---
 
 ## Guide rapide Git pour l'équipe
 
-```bash
-# 1. Récupérer les dernières modifications avant de travailler
-git pull
+Voir les règles complètes dans [CONTRIBUTING.md](CONTRIBUTING.md). En résumé :
+- **Branches personnelles** : `Elarfaoui-optimisation-topologique` · `El-Abisisi-simulations-grille` · `Arkhis-cao-variantes`
+- **Branche globale** : `main` (synchronisation par **Pull Request** sur GitHub uniquement)
 
-# 2. Ajouter et enregistrer vos modifications
-git add .
+```powershell
+# Récupérer main dans sa branche (sans télécharger les ~4,6 Go LFS)
+$env:GIT_LFS_SKIP_SMUDGE="1"
+git fetch origin
+git merge origin/main
+
+# Pousser son travail sur sa branche (puis ouvrir une Pull Request vers main)
+git status
+git add <mes_fichiers>
 git commit -m "Description claire de votre modification"
-
-# 3. Envoyer sur GitHub
 git push
 ```
 
-> **Note Abaqus.** Pour les prochains calculs, gardez les nouvelles sorties du solveur en local. Les règles du fichier `.gitignore` les écartent des ajouts ordinaires. Pour régénérer les calculs du dossier `abaqus/` localement :
+> **Note Abaqus.** Ne jamais pousser les fichiers temporaires Abaqus (`*.rpy*`, `*.rec*`, `*.exception`, `*.com`, `*.sta`, `*.prt`, `*.ipm`, `*.log`, `abaqus/OptProcess_Support/`). Pour régénérer les calculs d'optimisation topologique (`abaqus/`) localement :
 > ```bash
 > cd abaqus
 > abaqus cae noGUI=../scripts/build_model.py
