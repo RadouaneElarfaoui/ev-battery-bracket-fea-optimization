@@ -2,6 +2,8 @@
 
 Étude, dimensionnement, choix des matériaux, CAO et optimisation mécanique du **support sous-plancher de pack batterie (330 kg)** pour véhicule électrique (Module **M357 · Sujet n° 3 · Équipe n° 3**).
 
+> **Travail en équipe & Git :** avant toute synchronisation (`pull`, `push`, `merge`), consultez obligatoirement le guide [CONTRIBUTION_AUX_SYNCHRONISATIONS.md](CONTRIBUTION_AUX_SYNCHRONISATIONS.md).
+
 ## Équipe & rôles (RACI)
 
 | Membre | Rôle principal | Rôle secondaire |
