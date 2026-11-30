@@ -1,0 +1,104 @@
+{
+  "modal_frequencies_Hz": [
+    {
+      "mode": 1,
+      "frequency_Hz": 64.826,
+      "description": "Mode         1: Value =  1.65902E+05 Freq =   64.826     (cycles/time)"
+    },
+    {
+      "mode": 2,
+      "frequency_Hz": 105.64,
+      "description": "Mode         2: Value =  4.40592E+05 Freq =   105.64     (cycles/time)"
+    },
+    {
+      "mode": 3,
+      "frequency_Hz": 143.23,
+      "description": "Mode         3: Value =  8.09893E+05 Freq =   143.23     (cycles/time)"
+    },
+    {
+      "mode": 4,
+      "frequency_Hz": 236.14,
+      "description": "Mode         4: Value =  2.20135E+06 Freq =   236.14     (cycles/time)"
+    },
+    {
+      "mode": 5,
+      "frequency_Hz": 277.18,
+      "description": "Mode         5: Value =  3.03314E+06 Freq =   277.18     (cycles/time)"
+    },
+    {
+      "mode": 6,
+      "frequency_Hz": 304.34,
+      "description": "Mode         6: Value =  3.65660E+06 Freq =   304.34     (cycles/time)"
+    },
+    {
+      "mode": 7,
+      "frequency_Hz": 341.01,
+      "description": "Mode         7: Value =  4.59084E+06 Freq =   341.01     (cycles/time)"
+    },
+    {
+      "mode": 8,
+      "frequency_Hz": 345.9,
+      "description": "Mode         8: Value =  4.72352E+06 Freq =   345.90     (cycles/time)"
+    },
+    {
+      "mode": 9,
+      "frequency_Hz": 371.3,
+      "description": "Mode         9: Value =  5.44274E+06 Freq =   371.30     (cycles/time)"
+    },
+    {
+      "mode": 10,
+      "frequency_Hz": 443.75,
+      "description": "Mode        10: Value =  7.77386E+06 Freq =   443.75     (cycles/time)"
+    }
+  ],
+  "steps": {
+    "Step_Poids": {
+      "RF_sum_N": [
+        -0.0,
+        -0.0,
+        6240.93
+      ],
+      "U_max_mm": 0.0938,
+      "U_RP_mm": [
+        0.0,
+        0.0,
+        -0.0588
+      ],
+      "U_RP_mag_mm": 0.0588,
+      "S_VM_max_MPa": 5.689,
+      "ALLSE_Nmm": 153.908
+    },
+    "Step_ChocX": {
+      "RF_sum_N": [
+        -174745.88,
+        0.0,
+        6240.92
+      ],
+      "U_max_mm": 0.1622,
+      "U_RP_mm": [
+        0.0296,
+        -0.0,
+        -0.0588
+      ],
+      "U_RP_mag_mm": 0.0658,
+      "S_VM_max_MPa": 16.188,
+      "ALLSE_Nmm": 2221.746
+    },
+    "Step_ChocY": {
+      "RF_sum_N": [
+        -0.0,
+        -93614.0,
+        6240.93
+      ],
+      "U_max_mm": 0.095,
+      "U_RP_mm": [
+        -0.0,
+        0.0096,
+        -0.0588
+      ],
+      "U_RP_mag_mm": 0.0596,
+      "S_VM_max_MPa": 11.744,
+      "ALLSE_Nmm": 506.397
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# --- Abaqus : fichiers lourds et temporaires ---
+*.odb
+*.sim
+*.stt
+*.mdl
+*.res
+*.prt
+*.com
+*.dat
+*.msg
+*.sta
+*.log
+*.lck
+*.ipm
+*.cid
+*.023
+*.rpy*
+*.rec*
+*.jnl
+abq.app_cache
+abaqus/*.inp
+abaqus/OptProcess_Support/
+
+# --- Logs temporaires de scripts ---
+resultats/*_log.txt
+
+# --- CAO / Office temporaires ---
+~$*
+*.bak
+*.tmp
+
+# --- Python / Environnements ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Systeme ---
+Thumbs.db
+Desktop.ini
+.DS_Store

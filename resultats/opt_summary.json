@@ -1,0 +1,103 @@
+{
+  "final_cycle": {
+    "cycle": 33,
+    "objective": 3.509902,
+    "SE_X_Nmm": 15815.58,
+    "SE_Y_Nmm": 925.143,
+    "SE_Z_Nmm": 194.432,
+    "f1_Hz": 48.129,
+    "vol_fraction": 0.24978,
+    "vol_mm3": 28325452.0,
+    "mass_support_kg": 76.48
+  },
+  "initial_cycle": {
+    "cycle": 0,
+    "objective": 10.07674,
+    "SE_X_Nmm": 23523.42,
+    "SE_Y_Nmm": 5195.924,
+    "SE_Z_Nmm": 1426.112,
+    "f1_Hz": 17.908,
+    "vol_fraction": 0.25,
+    "vol_mm3": 28349978.0,
+    "mass_support_kg": 76.54
+  },
+  "modal_frequencies_final_Hz": [
+    {
+      "mode": 1,
+      "frequency_Hz": 48.129
+    },
+    {
+      "mode": 2,
+      "frequency_Hz": 119.2
+    },
+    {
+      "mode": 3,
+      "frequency_Hz": 161.84
+    },
+    {
+      "mode": 4,
+      "frequency_Hz": 175.49
+    },
+    {
+      "mode": 5,
+      "frequency_Hz": 186.97
+    }
+  ],
+  "steps_final": {
+    "Step_Poids": {
+      "RF_sum_N": [
+        0.0,
+        -0.0,
+        3985.26
+      ],
+      "U_max_mm": 0.173,
+      "U_RP_mm": [
+        -0.0,
+        -0.0,
+        -0.1018
+      ],
+      "U_RP_mag_mm": 0.1018,
+      "S_VM_max_all_MPa": 8.117,
+      "S_VM_max_dense_MPa": 8.117
+    },
+    "Step_ChocX": {
+      "RF_sum_N": [
+        -111587.32,
+        -0.0,
+        3985.26
+      ],
+      "U_max_mm": 0.5829,
+      "U_RP_mm": [
+        0.299,
+        -0.0001,
+        -0.1013
+      ],
+      "U_RP_mag_mm": 0.3157,
+      "S_VM_max_all_MPa": 50.997,
+      "S_VM_max_dense_MPa": 50.997
+    },
+    "Step_ChocY": {
+      "RF_sum_N": [
+        -0.0,
+        -59778.95,
+        3985.26
+      ],
+      "U_max_mm": 0.1754,
+      "U_RP_mm": [
+        -0.0,
+        0.0273,
+        -0.1016
+      ],
+      "U_RP_mag_mm": 0.1052,
+      "S_VM_max_all_MPa": 16.378,
+      "S_VM_max_dense_MPa": 16.378
+    }
+  },
+  "density_stats": {
+    "count": 11500,
+    "min": 0.001,
+    "max": 1.0,
+    "ge_0_35": 4356,
+    "ge_0_50": 4288
+  }
+}
