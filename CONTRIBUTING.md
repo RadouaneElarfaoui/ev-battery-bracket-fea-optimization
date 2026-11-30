@@ -13,7 +13,7 @@ La branche **`main`** est la **branche globale de synchronisation**. Chacun trav
 | **Radouane Larfaoui** | `Larfaoui-optimisation-topologique` | `abaqus/`, `scripts/`, `images/`, `resultats/`, `guide_optimisation_topologique_abaqus.md` |
 | **Farid Elabssi** | `Elabssi-simulations-grille` | `Amelioration_Grille_M357/`, `Simulation_finale_1450x1259/`, `source projet/`, ses rapports (`.pdf` / `.docx`) |
 | **Mohamed Arkhis** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `variantes_cao/`) |
-| **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTION_AUX_SYNCHRONISATIONS.md`, `.gitignore` |
+| **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `.gitignore` |
 
 ### Règles d'or
 1. **Ne jamais pousser directement sur `main`** : tout passage vers `main` se fait par une **Pull Request (PR)** sur GitHub.
