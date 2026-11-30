@@ -1,0 +1,52 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/Viewer Release 2024 replay file
+# Internal Version: 2023_09_21-12.55.25 RELr426 190762
+# Run by farid on Sun Nov 29 00:19:35 2026
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(0.0, 0.0), width=87.7109375, 
+    height=85.7916717529297)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].maximize()
+from viewerModules import *
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+#: Executing "onCaeStartup()" in the home directory ...
+#: =======================================================
+#: Abaqus MCP Plugin v4.0.0 (File IPC)
+#: =======================================================
+#: Home:   C:\Users\farid\.abaqus-mcp
+#: Abaqus: True
+#: Start:  mcp_start()     (background, recommended)
+#:         mcp_loop()      (blocking)
+#: Stop:   mcp_stop()
+#: Status: mcp_status()
+#: =======================================================
+o2 = session.openOdb(name='M357_Ordre3_Modal.odb')
+#: Model: C:/Users/farid/Desktop/PROJET SUPPORT/Simulation_finale_1450x1259/M357_Ordre3_Modal.odb
+#: Number of Assemblies:         1
+#: Number of Assembly instances: 0
+#: Number of Part instances:     1
+#: Number of Meshes:             2
+#: Number of Element Sets:       17
+#: Number of Node Sets:          54
+#: Number of Steps:              1
+session.viewports['Viewport: 1'].setValues(displayedObject=o2)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=0, frame=3)
+session.viewports['Viewport: 1'].animationController.setValues(
+    animationType=SCALE_FACTOR)
+session.viewports['Viewport: 1'].animationController.play(duration=UNLIMITED)
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=0, frame=4)
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=0, frame=5)
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=0, frame=10)
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=0, frame=0)
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=0, frame=1)
+session.viewports['Viewport: 1'].animationController.setValues(
+    animationType=NONE)

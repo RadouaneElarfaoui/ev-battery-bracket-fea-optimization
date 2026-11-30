@@ -1,0 +1,124 @@
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal'].submit(consistencyChecking=OFF)
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(STARTED, {
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal', 
+    'clientHost': 'DESKTOP-9COO34M', 'handle': 0})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(WARNING, {
+    'message': '74566 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Amelioration_Grille_M357\\M357_Grille_130mm_Ordre3_Modal.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(STARTED, {
+    'phase': STANDARD_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal', 
+    'clientHost': 'DESKTOP-9COO34M', 'handle': 6984})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(STEP, {'stepId': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 0, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(MEMORY_ESTIMATE, {
+    'memory': 11328.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(PHYSICAL_MEMORY, {
+    'physical_memory': 16183.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(MINIMUM_MEMORY, {
+    'minimum_memory': 902.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 2, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 3, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 4, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 5, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 6, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 7, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 8, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 9, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(ODB_FRAME, {'step': 0, 
+    'frame': 10, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(STATUS, {'step': 1, 
+    'increment': 1, 'attempts': 1, 'severe': 0, 'equilibrium': 0, 
+    'iterations': 0, 'totalTime': 0.0, 'stepTime': 1e-36, 
+    'timeIncrement': 1e-36, 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(END_STEP, {'stepId': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': STANDARD_PHASE, 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+mdb.jobs['M357_Grille_130mm_Ordre3_Modal']._Message(JOB_COMPLETED, {
+    'time': 'Sun Nov 29 02:51:06 2026', 
+    'jobName': 'M357_Grille_130mm_Ordre3_Modal'})
+# Save by farid on 2026_11_29-03.01.33; build 2024 2023_09_21-12.55.25 RELr426 190762
+# Save by farid on 2026_11_29-03.01.34; build 2024 2023_09_21-12.55.25 RELr426 190762

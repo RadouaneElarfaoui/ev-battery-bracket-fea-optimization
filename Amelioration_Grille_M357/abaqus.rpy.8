@@ -1,0 +1,41 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/CAE Release 2024 replay file
+# Internal Version: 2023_09_21-12.55.25 RELr426 190762
+# Run by farid on Sun Nov 29 03:09:22 2026
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+#: Warning: Permission was denied for "abaqus.rpy"; "abaqus.rpy.8" will be used for this session's replay file.
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(0.0, 0.0), width=87.7109375, 
+    height=85.7916717529297)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].maximize()
+from caeModules import *
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+#: Executing "onCaeStartup()" in the home directory ...
+#: =======================================================
+#: Abaqus MCP Plugin v4.0.0 (File IPC)
+#: =======================================================
+#: Home:   C:\Users\farid\.abaqus-mcp
+#: Abaqus: True
+#: Start:  mcp_start()     (background, recommended)
+#:         mcp_loop()      (blocking)
+#: Stop:   mcp_stop()
+#: Status: mcp_status()
+#: =======================================================
+openMdb('M357_Grille_130mm_Controle.cae')
+#: A new model database has been created.
+#: The model "Model-1" has been created.
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+#* *** Error: File open failed (utl_File: CreateFile in OpenUpdate)
+#* error: Le processus ne peut pas accéder au fichier car ce fichier est 
+#* utilisé par un autre processus.
+#* 
+#* file: C:\Users\farid\Desktop\PROJET 
+#* SUPPORT\Amelioration_Grille_M357\M357_Grille_130mm_Controle.cae

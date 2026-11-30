@@ -42,6 +42,20 @@
 
 ---
 
+## Simulations du support d’origine et de la grille de 130 mm
+
+| Dossier | Contenu |
+| --- | --- |
+| [Simulation_finale_1450x1259](Simulation_finale_1450x1259/) | [Modèle CAE d’origine avec cas combiné](Simulation_finale_1450x1259/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) et résultats associés. |
+| [Amelioration_Grille_M357](Amelioration_Grille_M357/) | [Modèle CAE de la grille de 130 mm](Amelioration_Grille_M357/M357_Grille_130mm_4_Cas.cae), [CAO du support](Amelioration_Grille_M357/M357_Grille_130mm_Support.step), [assemblage STEP](Amelioration_Grille_M357/M357_Grille_130mm_Assemblage.step), résultats statiques et modaux. |
+| [source projet](source%20projet/) | CAO d’origine et documents sources du projet. |
+
+Le [rapport de simulation](Rapport_simulation_M357.pdf), le [rapport de méthodologie Abaqus](M357_Methodologie_Abaqus_et_soutenance.pdf) et la [comparaison des dimensions](Amelioration_Grille_M357/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) accompagnent ces modèles.
+
+Les sorties de calcul déjà produites sont conservées dans les dossiers de simulation. Leurs fichiers CAE et ODB utilisent Git LFS. Le plus grand ODB est archivé en trois parties. Le [guide de restauration](RESTAURER_RESULTAT_ABAQUS.md) indique comment le reconstituer.
+
+---
+
 ## Guide rapide Git pour l'équipe
 
 ```bash
@@ -56,7 +70,7 @@ git commit -m "Description claire de votre modification"
 git push
 ```
 
-> **Note Abaqus :** ne jamais pousser de fichiers `.odb`, `.sim`, `.prt` ou le dossier `abaqus/OptProcess_Support/` (ils sont automatiquement ignorés par `.gitignore`). Pour régénérer les calculs localement :
+> **Note Abaqus.** Pour les prochains calculs, gardez les nouvelles sorties du solveur en local. Les règles du fichier `.gitignore` les écartent des ajouts ordinaires. Pour régénérer les calculs du dossier `abaqus/` localement :
 > ```bash
 > cd abaqus
 > abaqus cae noGUI=../scripts/build_model.py

@@ -1,0 +1,51 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/CAE Release 2024 replay file
+# Internal Version: 2023_09_21-12.55.25 RELr426 190762
+# Run by farid on Sat Nov 28 16:32:06 2026
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(0.0, 0.0), width=87.7109375, 
+    height=85.7916717529297)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].maximize()
+from caeModules import *
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+#: Executing "onCaeStartup()" in the home directory ...
+#: =======================================================
+#: Abaqus MCP Plugin v4.0.0 (File IPC)
+#: =======================================================
+#: Home:   C:\Users\farid\.abaqus-mcp
+#: Abaqus: True
+#: Start:  mcp_start()     (background, recommended)
+#:         mcp_loop()      (blocking)
+#: Stop:   mcp_stop()
+#: Status: mcp_status()
+#: =======================================================
+openMdb('M357_Batterie_1450x1259.cae')
+#: The model database "C:\Users\farid\Desktop\PROJET SUPPORT\Simulation_finale_1450x1259\M357_Batterie_1450x1259.cae" has been opened.
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=ON)
+p = mdb.models['M357_Batterie_1450x1259'].parts['Support_grille']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+a = mdb.models['M357_Batterie_1450x1259'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(loads=ON, bcs=ON, 
+    predefinedFields=ON, connectors=ON, optimizationTasks=OFF, 
+    geometricRestrictions=OFF, stopConditions=OFF)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(step='Poids')
+session.viewports['Viewport: 1'].view.setValues(nearPlane=3340.77, 
+    farPlane=5886.89, width=3121.24, height=1486.39, cameraPosition=(1611.02, 
+    2840.61, 3232.26), cameraUpVector=(-0.979878, -0.152088, 0.129261), 
+    cameraTarget=(42.4309, -3.26321, -66.6683))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4003.43, 
+    farPlane=5179.08, width=3740.35, height=1781.22, cameraPosition=(569.447, 
+    -33.3455, 4528.46), cameraUpVector=(-0.968132, -0.107417, -0.226235), 
+    cameraTarget=(45.9378, 6.41308, -71.0324))

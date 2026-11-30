@@ -1,0 +1,22 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB M357_Grille_130mm_Statique
+Abaqus 2024
+Abaqus License Manager checked out the following licenses:
+Abaqus/Foundation checked out 5 tokens from Flexnet server localhost.
+<9994 out of 9999 licenses remain available>.
+Begin Analysis Input File Processor
+29/11/2026 14:58:41
+Run pre.exe
+29/11/2026 14:59:02
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+29/11/2026 14:59:02
+Run standard.exe
+29/11/2026 15:00:06
+End Abaqus/Standard Analysis
+Begin SIM Wrap-up
+29/11/2026 15:00:08
+Run SMASimUtility.exe
+29/11/2026 15:00:08
+End SIM Wrap-up
+Abaqus JOB M357_Grille_130mm_Statique COMPLETED
