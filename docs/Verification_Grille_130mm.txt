@@ -1,0 +1,33 @@
+﻿Grille M357 de 130 mm — contrôle du renforcement
+
+Le CAE et les deux ODB du dossier Parois_3mm correspondent au maillage de 15 mm. Les deux modèles du CAE ont été rouverts et leurs fichiers de calcul régénérés et comparés à ceux exécutés.
+
+Géométrie et hypothèses
+Encombrement de la variante étudiée : 1 600 × 1 575 × 130 mm. Les parois des profils G1 à G5 mesurent 3 mm. Les parois de G6 et G7 mesurent 2 mm. Des raccords de rayon 12 mm renforcent les jonctions sélectionnées. Cette combinaison modifie aussi la géométrie des raccords : la variation de contrainte mesurée est celle de la modification complète.
+Masse CAO de la grille seule : 45,50 kg. Grille de 130 mm avant modification : 34,25 kg. Grille du STEP d’origine : 40,41 kg. Le cadrage mentionne aussi une autre référence de masse de 21,20684 kg et une enveloppe initiale de 55 mm de hauteur.
+Statique : support seul, six appuis B en translation et charges du pack réparties sur les faces dans son empreinte. Les cas horizontaux comprennent les moments dus à la hauteur du centre de gravité. Les quatre cas reprennent la méthode de référence, avec les sollicitations du pack de 330 kg. Pour le cas combiné, les forces appliquées selon X, Y et Z sont de +90 644,4 N, +48 559,5 N et −3 237,3 N.
+Modale : pack rigide de 330 kg avec inerties, six attaches A, six ancrages B et connecteurs M10 élastiques équivalents. Le châssis est représenté par les conditions aux limites.
+Le calcul utilise un aluminium 6010-T6 linéaire élastique. La valeur de comparaison est Rp0,2 = 362 MPa, hypothèse du projet à confirmer pour le produit approvisionné et ses zones assemblées. La cible n ≥ 1,5 donne une contrainte admissible de 241,33 MPa.
+
+Résultats du modèle livré — maximum sur le support
+Cas | von Mises aux points d’intégration (MPa) | maximum extrapolé aux nœuds par élément, sans moyenne (MPa) | déplacement maximal du support (mm)
+Poids | 12,78 | 17,25 | 0,143
+Longitudinal_X_pos_28g | 147,60 | 185,35 | 1,260
+Transversal_Y_pos_15g | 55,14 | 72,49 | 0,357
+Combine_Poids_X28g_Y15g | 166,96 | 227,82 | 1,524
+
+Premier mode propre chargé : 58,581 Hz. Cible : strictement supérieure à 50 Hz.
+Cas combiné : n = 2,17 aux points d’intégration. Le rapport calculé sur le pic extrapolé est 1,59. Le déplacement affiché est celui du support. La garde physique entre le pack et la caisse reste à mesurer.
+
+Influence du maillage et du type de renfort
+Grille initiale de 130 mm : 238,38 MPa aux points d’intégration et 432,03 MPa extrapolés dans le cas combiné. Premier mode : 51,839 Hz.
+Variante à parois de 3 et 2 mm | maille globale | nombre de tétraèdres C3D10 | von Mises intégration (MPa) | von Mises extrapolée (MPa) | premier mode (Hz)
+Parois renforcées | 17,75 mm | 202074 | 152,14 | 228,49 | 59,325
+Parois renforcées | 15 mm | 303924 | 166,96 | 227,82 | 58,581
+Sur le maillage fin, Abaqus signale 14 437 éléments distordus sur 303 924. Le pic aux points d’intégration est hors de cet ensemble. Le pic extrapolé se situe dans cet ensemble. Entre les deux maillages, le maximum aux points d’intégration augmente de 9,7 %. La convergence locale du pic reste à établir pour une validation définitive.
+Renforts locaux de 3 mm seuls : 34,31 kg, 200,14 MPa aux points d’intégration, 271,81 MPa extrapolés et 51,394 Hz. Une autre répartition de renforts locaux de 3 et 4 mm donne 318,67 MPa extrapolés.
+La variante livrée satisfait les seuils numériques de contrainte et de fréquence sur les cas étudiés. Sa masse dépasse la cible d’allègement de 15 %. Les deux renforts locaux essayés dépassent la contrainte admissible en lecture nodale extrapolée.
+
+Portée réglementaire
+Le règlement ONU nº 100, annexe 9C, définit un essai de choc mécanique du système de stockage rechargeable ou d’un sous-système représentatif, avec des conditions de montage et des corridors d’accélération. Le paragraphe 6.4.1.3 précise les critères d’acceptation. Le choix des épaisseurs et le coefficient 1,5 relèvent ici du dimensionnement du projet. La conformité réglementaire du système complet reste à démontrer.
+https://eur-lex.europa.eu/eli/reg/2026/1695/oj/eng/pdf
