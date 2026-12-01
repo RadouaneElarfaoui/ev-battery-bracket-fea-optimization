@@ -18,10 +18,10 @@ Les noms officiels des membres et leurs responsabilités sont issus du document 
 
 | Membre | Branche personnelle | Dossiers dont il est propriétaire | Rôle |
 | :--- | :--- | :--- | :--- |
-| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `abaqus/Optimisation_Topologique/` (`modele/`, `scripts/`, `images/`, `resultats/`, `guide_optimisation_topologique_abaqus.md`) | Calculs EF & optimisation topologique (Tosca) |
-| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `abaqus/V1_Simulation_Initiale/`, `abaqus/V2_Structure_Renforcee_Grille_130mm/`, `source projet/`, ses rapports dans `docs/` | Chef de projet, V1 initiale & V2 grille renforcée |
-| **Arkhis M'hammed** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `abaqus/V4_CAO_Variantes/`) | CAO paramétrée & variantes géométriques |
-| **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `agent.md`, `docs/`, `.gitignore`, `.gitattributes` | Branche globale propre réunissant le travail validé |
+| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `Optimisation_Topologique/` (`modele/`, `scripts/`, `images/`, `resultats/`, `guide_optimisation_topologique_abaqus.md`) | Calculs EF & optimisation topologique (Tosca) |
+| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `Simulations/` (`V1`, `V2`, `V3` + convergence), `CAO/` (STEP V1–V3 & plans), `source projet/`, ses rapports dans `Rapports/` | Chef de projet, simulations V1/V2/V3 & convergence |
+| **Arkhis M'hammed** | `Arkhis-cao-variantes` | `CAO/` et variantes géométriques | CAO paramétrée & variantes géométriques |
+| **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `agent.md`, `Rapports/`, `.gitignore`, `.gitattributes` | Branche globale propre réunissant le travail validé |
 
 ---
 
@@ -31,16 +31,18 @@ Ne jamais casser cette séparation :
 
 ```text
 projet-support-batterie-ev/
-├── abaqus/                                    # Toutes les étapes Abaqus (1 dossier par version/étape)
+├── CAO/                                       # Fichiers CAO (.step) de V1, V2, V3 et Plans_Techniques_DXF_PDF/
+├── Simulations/                               # Toutes les simulations Abaqus (.cae & .odb, 1 dossier par version)
 │   ├── V1_Simulation_Initiale/                # V1 : dimensions initiales (Farid El Abisisi)
 │   ├── V2_Structure_Renforcee_Grille_130mm/   # V2 : structure renforcée, grille 130 mm (Farid El Abisisi)
-│   └── Optimisation_Topologique/              # Optimisation topologique (Radouane Elarfaoui)
-│       ├── modele/                            # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
-│       ├── scripts/                           # Scripts Python Abaqus (chemins pointant vers modele/)
-│       ├── images/                            # Captures Abaqus/CAE & courbes de convergence
-│       ├── resultats/                         # JSON & CSV extraits
-│       └── guide_optimisation_topologique_abaqus.md
-├── docs/                                      # TOUS les PDF, DOCX et guides (jamais dans abaqus/ ni à la racine)
+│   └── V3_Structure_Renforcee_130mm/          # V3 : parois renforcées 130 mm + convergence (Farid El Abisisi)
+├── Optimisation_Topologique/                  # Optimisation topologique (Radouane Elarfaoui)
+│   ├── modele/                                # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
+│   ├── scripts/                               # Scripts Python Abaqus (chemins pointant vers modele/)
+│   ├── images/                                # Captures Abaqus/CAE & courbes de convergence
+│   ├── resultats/                             # JSON & CSV extraits
+│   └── guide_optimisation_topologique_abaqus.md
+├── Rapports/                                  # TOUS les PDF, DOCX et guides (jamais dans Simulations/ ni à la racine)
 ├── source projet/                             # Archives sources brutes (STEP, DXF, Excel QFD, normes)
 ├── README.md
 ├── CONTRIBUTING.md

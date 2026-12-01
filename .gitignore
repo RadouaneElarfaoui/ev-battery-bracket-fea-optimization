@@ -19,11 +19,11 @@
 *.jnl
 *.exception
 abq.app_cache
-abaqus/Optimisation_Topologique/modele/*.inp
-abaqus/Optimisation_Topologique/modele/OptProcess_Support/
+Optimisation_Topologique/modele/*.inp
+Optimisation_Topologique/modele/OptProcess_Support/
 
 # --- Logs temporaires de scripts ---
-abaqus/Optimisation_Topologique/resultats/*_log.txt
+Optimisation_Topologique/resultats/*_log.txt
 
 # --- CAO / Office temporaires ---
 ~$*

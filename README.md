@@ -35,44 +35,45 @@
 
 ```text
 projet-support-batterie-ev/
-├── abaqus/                                      # Toutes les étapes Abaqus (1 dossier par version/étape)
+├── CAO/                                         # Fichiers CAO (.step) de V1, V2, V3 et Plans_Techniques_DXF_PDF/
+├── Simulations/                                 # Simulations Abaqus (.cae & .odb) par version
 │   ├── V1_Simulation_Initiale/                  # V1 : simulation initiale (dimensions d'origine — Farid El Abisisi)
 │   ├── V2_Structure_Renforcee_Grille_130mm/     # V2 : structure renforcée, grille 130 mm (Farid El Abisisi)
-│   ├── V3_Structure_Renforcee_130mm/            # V3 : parois renforcées 130 mm & convergence de maillage (Farid El Abisisi)
-│   └── Optimisation_Topologique/                # Optimisation topologique (Radouane Elarfaoui)
-│       ├── modele/                              # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
-│       ├── scripts/                             # Scripts Python reproductibles (build, Tosca, extraction, rendus)
-│       ├── images/                              # Captures Abaqus/CAE & courbes de convergence
-│       ├── resultats/                           # JSON & CSV extraits
-│       └── guide_optimisation_topologique_abaqus.md
-├── docs/                                        # Tous les PDF, DOCX et guides documentaires du projet
+│   └── V3_Structure_Renforcee_130mm/            # V3 : parois renforcées 130 mm + études de convergence (Farid El Abisisi)
+├── Optimisation_Topologique/                    # Optimisation topologique (Radouane Elarfaoui)
+│   ├── modele/                                  # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
+│   ├── scripts/                                 # Scripts Python reproductibles (build, Tosca, extraction, rendus)
+│   ├── images/                                  # Captures Abaqus/CAE & courbes de convergence
+│   ├── resultats/                               # JSON & CSV extraits
+│   └── guide_optimisation_topologique_abaqus.md
+├── Rapports/                                    # Tous les PDF, DOCX et guides documentaires du projet
 ├── source projet/                               # Archives sources brutes (STEP, DXF, Excel QFD, normes)
 ├── README.md
 └── CONTRIBUTING.md                              # Règles de synchronisation Git de l'équipe
 ```
 
-### 1. Étapes Abaqus (`abaqus/` — chaque `.cae` dans son propre dossier)
+### 1. CAO, Simulations et Optimisation
 
-| Version / Étape | Dossier | Responsable | Description |
+| Pôle / Version | Dossier | Responsable | Description |
 | :--- | :--- | :--- | :--- |
-| **V1 — Simulation initiale** | [abaqus/V1_Simulation_Initiale/](abaqus/V1_Simulation_Initiale/) | Farid El Abisisi | [Modèle CAE initial](abaqus/V1_Simulation_Initiale/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) aux **dimensions d'origine** *(anciennement nommé « Simulation_finale_1450x1259 »)* |
-| **V2 — Structure renforcée** | [abaqus/V2_Structure_Renforcee_Grille_130mm/](abaqus/V2_Structure_Renforcee_Grille_130mm/) | Farid El Abisisi | [Modèle CAE renforcé](abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_4_Cas.cae) (épaisseur, largeur et hauteur augmentées, grille 130 mm), [CAO support](abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_Support.step) et [assemblage STEP](abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_Assemblage.step) |
-| **V3 — Parois renforcées 130 mm** | [abaqus/V3_Structure_Renforcee_130mm/](abaqus/V3_Structure_Renforcee_130mm/) | Farid El Abisisi | [Modèle CAE V3](abaqus/V3_Structure_Renforcee_130mm/M357_Grille_130mm_Parois_Renforcees.cae), [CAO support STEP](abaqus/V3_Structure_Renforcee_130mm/V3_Renforcee_130mm_Support.step) et études de convergence locale (`10 / 5 / 3 / 2 mm` et `M1 17,75 mm`) |
-| **Optimisation topologique** | [abaqus/Optimisation_Topologique/](abaqus/Optimisation_Topologique/) | Radouane Elarfaoui | Tout le pôle optimisation : [modèle `.cae` & `.par`](abaqus/Optimisation_Topologique/modele/), [scripts](abaqus/Optimisation_Topologique/scripts/), [images](abaqus/Optimisation_Topologique/images/), [résultats](abaqus/Optimisation_Topologique/resultats/) et [guide pas à pas](abaqus/Optimisation_Topologique/guide_optimisation_topologique_abaqus.md) |
+| **CAO (V1, V2, V3 + Plans)** | [CAO/](CAO/) | Farid El Abisisi / Arkhis M'hammed | Fichiers STEP de V1, V2, V3 et [plans techniques DXF/PDF](CAO/Plans_Techniques_DXF_PDF/) |
+| **V1 — Simulation initiale** | [Simulations/V1_Simulation_Initiale/](Simulations/V1_Simulation_Initiale/) | Farid El Abisisi | [Modèle CAE initial](Simulations/V1_Simulation_Initiale/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) aux **dimensions d'origine** |
+| **V2 — Structure renforcée** | [Simulations/V2_Structure_Renforcee_Grille_130mm/](Simulations/V2_Structure_Renforcee_Grille_130mm/) | Farid El Abisisi | [Modèle CAE renforcé](Simulations/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_4_Cas.cae) (grille 130 mm) |
+| **V3 — Parois renforcées 130 mm** | [Simulations/V3_Structure_Renforcee_130mm/](Simulations/V3_Structure_Renforcee_130mm/) | Farid El Abisisi | [Modèle CAE V3](Simulations/V3_Structure_Renforcee_130mm/M357_Grille_130mm_Parois_Renforcees.cae) et études de convergence (`Convergence_Locale_10_5_3_2mm/`, `Convergence_M1_17p75mm/`) |
+| **Optimisation topologique** | [Optimisation_Topologique/](Optimisation_Topologique/) | Radouane Elarfaoui | Tout le pôle optimisation : [modèle `.cae` & `.par`](Optimisation_Topologique/modele/), [scripts](Optimisation_Topologique/scripts/), [images](Optimisation_Topologique/images/), [résultats](Optimisation_Topologique/resultats/) et [guide pas à pas](Optimisation_Topologique/guide_optimisation_topologique_abaqus.md) |
 | **CAO & variantes** | *(à venir sur `Arkhis-cao-variantes`)* | Arkhis M'hammed | CAO paramétrée et reconstruction des variantes |
 
-### 2. Documents, rapports et sources (`docs/` et `source projet/`)
-- [docs/M357_Cadrage_Sujet3_Version_finale (2).pdf](docs/M357_Cadrage_Sujet3_Version_finale%20(2).pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
-- [docs/Rapport_complet_choix_materiaux_CP (1).pdf](docs/Rapport_complet_choix_materiaux_CP%20(1).pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
-- [docs/Support_groupes_dimensions.pdf](docs/Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7
-- [docs/Rapport_simulation_M357.pdf](docs/Rapport_simulation_M357.pdf) — Rapport de simulation V1/V2
-- [docs/M357_Methodologie_Abaqus_et_soutenance.pdf](docs/M357_Methodologie_Abaqus_et_soutenance.pdf) — Méthodologie Abaqus et préparation soutenance
-- [docs/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf](docs/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) — Comparaison dimensionnelle V1 vs V2
-- [docs/M357_Comparatif_V1_V2_V3_Soutenance.pdf](docs/M357_Comparatif_V1_V2_V3_Soutenance.pdf) — Comparatif V1 / V2 / V3 pour la soutenance
-- [docs/M357_Synthese_Ameliorations_V1_V2_V3.pdf](docs/M357_Synthese_Ameliorations_V1_V2_V3.pdf) — Synthèse complète des améliorations V1 → V2 → V3
-- [docs/Plans_Techniques_DXF_PDF/](docs/Plans_Techniques_DXF_PDF/) — Plans techniques cotés (PDF et DXF) des versions V1, V2 et V3
-- [docs/Rapport_final_methodologie_Abaqus_M357.docx](docs/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
-- [docs/RESTAURER_RESULTAT_ABAQUS.md](docs/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
+### 2. Rapports et sources (`Rapports/` et `source projet/`)
+- [Rapports/M357_Cadrage_Sujet3_Version_finale (2).pdf](Rapports/M357_Cadrage_Sujet3_Version_finale%20(2).pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
+- [Rapports/Rapport_complet_choix_materiaux_CP (1).pdf](Rapports/Rapport_complet_choix_materiaux_CP%20(1).pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
+- [Rapports/Support_groupes_dimensions.pdf](Rapports/Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7
+- [Rapports/Rapport_simulation_M357.pdf](Rapports/Rapport_simulation_M357.pdf) — Rapport de simulation V1/V2
+- [Rapports/M357_Methodologie_Abaqus_et_soutenance.pdf](Rapports/M357_Methodologie_Abaqus_et_soutenance.pdf) — Méthodologie Abaqus et préparation soutenance
+- [Rapports/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf](Rapports/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) — Comparaison dimensionnelle V1 vs V2
+- [Rapports/M357_Comparatif_V1_V2_V3_Soutenance.pdf](Rapports/M357_Comparatif_V1_V2_V3_Soutenance.pdf) — Comparatif V1 / V2 / V3 pour la soutenance
+- [Rapports/M357_Synthese_Ameliorations_V1_V2_V3.pdf](Rapports/M357_Synthese_Ameliorations_V1_V2_V3.pdf) — Synthèse complète des améliorations V1 → V2 → V3
+- [Rapports/Rapport_final_methodologie_Abaqus_M357.docx](Rapports/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
+- [Rapports/RESTAURER_RESULTAT_ABAQUS.md](Rapports/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
 - [source projet/](source%20projet/) — CAO d’origine (`Assemblage_M357_boulonne.step`, `Plan_Assemblage_M357_Complet.dxf`), tableurs QFD et documents sources
 
 ---
@@ -96,9 +97,9 @@ git commit -m "Description claire de votre modification"
 git push
 ```
 
-> **Note Abaqus.** Ne jamais pousser les fichiers temporaires Abaqus (`*.rpy*`, `*.rec*`, `*.exception`, `*.com`, `*.sta`, `*.prt`, `*.ipm`, `*.log`, `abaqus/Optimisation_Topologique/modele/OptProcess_Support/`). Pour régénérer les calculs d'optimisation topologique localement :
+> **Note Abaqus.** Ne jamais pousser les fichiers temporaires Abaqus (`*.rpy*`, `*.rec*`, `*.exception`, `*.com`, `*.sta`, `*.prt`, `*.ipm`, `*.log`, `Optimisation_Topologique/modele/OptProcess_Support/`). Pour régénérer les calculs d'optimisation topologique localement :
 > ```bash
-> cd abaqus/Optimisation_Topologique/modele
+> cd Optimisation_Topologique/modele
 > abaqus cae noGUI=../scripts/build_model.py
 > abaqus job=Job_Baseline cpus=2 interactive
 > abaqus cae noGUI=../scripts/setup_optimization.py
