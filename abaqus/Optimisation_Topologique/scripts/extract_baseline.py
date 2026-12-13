@@ -26,7 +26,7 @@ for i, fr in enumerate(modal_step.frames):
     })
 
 # 2. Static steps
-for sname in ['Step_Poids', 'Step_ChocX', 'Step_ChocY']:
+for sname in ['Step_Poids', 'Step_ChocX', 'Step_ChocY', 'Step_Torsion']:
     st = odb.steps[sname]
     fr = st.frames[-1]
 

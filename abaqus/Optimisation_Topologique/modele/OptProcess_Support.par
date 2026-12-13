@@ -1,4 +1,4 @@
-! Optimisation topologique 2.5D treillis monobloc (25% vol, f1 >= 50 Hz)
+! Optimisation topologique 2.5D treillis monobloc Methode C (32% vol, f1 >= 50 Hz)
 !
 ! Optimization Process name: OptProcess_Support
 ! Model name: Model-1
@@ -18,6 +18,19 @@ DRESP
   DEF_TYPE = SYSTEM
   TYPE = DYN_FREQ
   LC_SET = ALL, 1, 1
+END_
+! ----------------------------------------------------------------
+! 
+! Design Response: DR_SE_Tors
+! 
+DRESP
+  ID_NAME = DR_SE_Tors
+  LIST = NO_LIST
+  DEF_TYPE = SYSTEM
+  TYPE = STRAIN_ENERGY
+  EL_GROUP = ALL_ELEMENTS
+  GROUP_OPER = SUM
+  LC_SET = ALL, 5, 1
 END_
 ! ----------------------------------------------------------------
 ! 
@@ -84,9 +97,10 @@ END_
 ! 
 OBJ_FUNC
   ID_NAME = Obj_Rigidite_MultiCas
-  DRESP = DR_SE_X, 0.000157534
-  DRESP = DR_SE_Y, 0.000691157
-  DRESP = DR_SE_Z, 0.00194922
+  DRESP = DR_SE_X, 0.000172255
+  DRESP = DR_SE_Y, 0.000640969
+  DRESP = DR_SE_Z, 0.00187412
+  DRESP = DR_SE_Tors, 0.000526528
   TARGET = MIN
 END_
 ! ----------------------------------------------------------------
@@ -107,7 +121,7 @@ CONSTRAINT
   ID_NAME = Const_Volume
   DRESP = DR_Volume
   MAGNITUDE = REL
-  LE_VALUE = 0.25
+  LE_VALUE = 0.32
 END_
 ! ----------------------------------------------------------------
 ! 

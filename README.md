@@ -43,10 +43,13 @@ projet-support-batterie-ev/
 │       ├── scripts/                             # Scripts Python reproductibles (build, Tosca, extraction, rendus)
 │       ├── images/                              # Captures Abaqus/CAE & courbes de convergence
 │       ├── resultats/                           # JSON & CSV extraits
-│       └── guide_optimisation_topologique_abaqus.md
+│       ├── cao/                                 # Modèle CATIA V5 (.CATPart), export STEP (.stp) & captures 3D
+│       └── notes/                               # Notes, journal d'avancement, guide Abaqus, choix profilé & bilan CAO (INDEX.md)
 ├── docs/                                        # Tous les PDF, DOCX et guides documentaires du projet
+├── notes/                                       # Mémoire interconnectée du projet (notes/INDEX.md)
 ├── source projet/                               # Archives sources brutes (STEP, DXF, Excel QFD, normes)
 ├── README.md
+├── agent.md                                     # Règles d'organisation & mémoire pour l'équipe et les agents IA
 └── CONTRIBUTING.md                              # Règles de synchronisation Git de l'équipe
 ```
 
@@ -56,7 +59,7 @@ projet-support-batterie-ev/
 | :--- | :--- | :--- | :--- |
 | **V1 — Simulation initiale** | [abaqus/V1_Simulation_Initiale/](abaqus/V1_Simulation_Initiale/) | Farid El Abisisi | [Modèle CAE initial](abaqus/V1_Simulation_Initiale/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) aux **dimensions d'origine** *(anciennement nommé « Simulation_finale_1450x1259 »)* |
 | **V2 — Structure renforcée** | [abaqus/V2_Structure_Renforcee_Grille_130mm/](abaqus/V2_Structure_Renforcee_Grille_130mm/) | Farid El Abisisi | [Modèle CAE renforcé](abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_4_Cas.cae) (épaisseur, largeur et hauteur augmentées, grille 130 mm), [CAO support](abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_Support.step) et [assemblage STEP](abaqus/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_Assemblage.step) |
-| **Optimisation topologique** | [abaqus/Optimisation_Topologique/](abaqus/Optimisation_Topologique/) | Radouane Elarfaoui | Tout le pôle optimisation : [modèle `.cae` & `.par`](abaqus/Optimisation_Topologique/modele/), [scripts](abaqus/Optimisation_Topologique/scripts/), [images](abaqus/Optimisation_Topologique/images/), [résultats](abaqus/Optimisation_Topologique/resultats/) et [guide pas à pas](abaqus/Optimisation_Topologique/guide_optimisation_topologique_abaqus.md) |
+| **Optimisation topologique** | [abaqus/Optimisation_Topologique/](abaqus/Optimisation_Topologique/) | Radouane Elarfaoui | Tout le pôle optimisation : [modèle `.cae` & `.par`](abaqus/Optimisation_Topologique/modele/), [scripts](abaqus/Optimisation_Topologique/scripts/), [images](abaqus/Optimisation_Topologique/images/), [résultats](abaqus/Optimisation_Topologique/resultats/), [CAO CATIA V5](abaqus/Optimisation_Topologique/cao/) et [notes & guides](abaqus/Optimisation_Topologique/notes/INDEX.md) |
 | **CAO & variantes** | *(à venir sur `Arkhis-cao-variantes`)* | Arkhis M'hammed | CAO paramétrée et reconstruction des variantes |
 
 ### 2. Documents, rapports et sources (`docs/` et `source projet/`)
@@ -68,6 +71,7 @@ projet-support-batterie-ev/
 - [docs/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf](docs/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) — Comparaison dimensionnelle V1 vs V2
 - [docs/Rapport_final_methodologie_Abaqus_M357.docx](docs/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
 - [docs/RESTAURER_RESULTAT_ABAQUS.md](docs/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
+- [notes/INDEX.md](notes/INDEX.md) — Base mémoire interconnectée du projet (synthèses techniques, décisions et liens croisés)
 - [source projet/](source%20projet/) — CAO d’origine (`Assemblage_M357_boulonne.step`, `Plan_Assemblage_M357_Complet.dxf`), tableurs QFD et documents sources
 
 ---

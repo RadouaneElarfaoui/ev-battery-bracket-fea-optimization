@@ -21,11 +21,12 @@ m = mdb.models['Model-1']
 # Coordonnees des 12 zones de fixation (R = 22 mm) + appui central (R = 60 mm)
 PTS_A = [(-575.0, -565.0), (0.0, -565.0), (575.0, -565.0),
          (-575.0,  565.0), (0.0,  565.0), (575.0,  565.0)]
-PTS_B = [(-520.0, -720.0), (0.0, -720.0), (520.0, -720.0),
-         (-520.0,  720.0), (0.0,  720.0), (520.0,  720.0)]
+XB_RAD = 732.74  # 720 * 575 / 565 : aligne radialement avec Centre et A
+PTS_B = [(-XB_RAD, -720.0), (0.0, -720.0), (XB_RAD, -720.0),
+         (-XB_RAD,  720.0), (0.0,  720.0), (XB_RAD,  720.0)]
 PT_CENTRE = (0.0, 0.0)
 R_PAD = 22.0
-R_CENTRE = 60.0
+R_CENTRE = 30.0
 
 # 1. PART : Support_Plein (1600 x 1575 mm)
 s = m.ConstrainedSketch(name='__profile__', sheetSize=2500.0)
@@ -39,22 +40,32 @@ t = p.MakeSketchTransform(sketchPlane=p.faces[0], sketchUpEdge=up_edge,
                           sketchPlaneSide=SIDE1, origin=(0.0, 0.0, 0.0))
 s_part = m.ConstrainedSketch(name='__partition__', sheetSize=2500.0, transform=t)
 p.projectReferencesOntoSketch(sketch=s_part, filter=COPLANAR_EDGES)
+s_part.rectangle(point1=(-760.0, -748.0), point2=(760.0, 748.0))
+s_part.rectangle(point1=(-704.0, -692.0), point2=(704.0, 692.0))
 for (cx, cy) in PTS_A + PTS_B:
     s_part.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD, cy))
 s_part.CircleByCenterPerimeter(center=PT_CENTRE, point1=(R_CENTRE, 0.0))
 p.PartitionFaceBySketch(sketchUpEdge=up_edge, faces=p.faces[:], sketch=s_part)
 del m.sketches['__partition__']
 
+assert len(p.faces) == 16, "Expected 16 faces after partitioning, got %d" % len(p.faces)
+
 faces_A = p.faces.findAt(*[((cx, cy, 0.0),) for (cx, cy) in PTS_A])
 faces_B = p.faces.findAt(*[((cx, cy, 0.0),) for (cx, cy) in PTS_B])
 face_C = p.faces.findAt(((0.0, 0.0, 0.0),))
-design_face = p.faces.findAt(((300.0, 0.0, 0.0),))
+face_cadre = p.faces.findAt(((732.0, 0.0, 0.0),))
+design_faces = p.faces.findAt(((300.0, 0.0, 0.0),), ((780.0, 0.0, 0.0),))
+faces_A_diag1 = p.faces.findAt(((-575.0, -565.0, 0.0),), ((575.0, 565.0, 0.0),))
+faces_A_diag2 = p.faces.findAt(((575.0, -565.0, 0.0),), ((-575.0, 565.0, 0.0),))
 
 p.Set(faces=faces_A, name='Set_A')
 p.Set(faces=faces_B, name='Set_B')
 p.Set(faces=face_C, name='Set_Centre')
-p.Set(faces=faces_A + faces_B + face_C, name='Set_Frozen_AB')
-p.Set(faces=design_face, name='Set_Design')
+p.Set(faces=face_cadre, name='Set_Cadre')
+p.Set(faces=faces_A_diag1, name='Set_A_Diag1')
+p.Set(faces=faces_A_diag2, name='Set_A_Diag2')
+p.Set(faces=faces_A + faces_B + face_C + face_cadre, name='Set_Frozen_AB')
+p.Set(faces=design_faces, name='Set_Design')
 p.Set(faces=p.faces[:], name='Set_All')
 
 # 2. PROPERTY : Al_6010_T6 + coque 30 mm
@@ -90,6 +101,8 @@ a.engineeringFeatures.PointMassInertia(
 
 # Couplage batterie vers les 6 attaches A + l'appui central (Set_Centre)
 a.Surface(side1Faces=inst.sets['Set_A'].faces + inst.sets['Set_Centre'].faces, name='Surf_A')
+a.Surface(side1Faces=inst.sets['Set_A_Diag1'].faces, name='Surf_A_Diag1')
+a.Surface(side1Faces=inst.sets['Set_A_Diag2'].faces, name='Surf_A_Diag2')
 m.Coupling(
     name='Coupling_Batterie_A', controlPoint=a.sets['Set_RP_Batterie'],
     surface=a.surfaces['Surf_A'], influenceRadius=WHOLE_SURFACE,
@@ -103,6 +116,7 @@ m.FrequencyStep(name='Step_Modal', previous='Initial', eigensolver=LANCZOS,
 m.StaticStep(name='Step_Poids', previous='Step_Modal')
 m.StaticStep(name='Step_ChocX', previous='Step_Poids')
 m.StaticStep(name='Step_ChocY', previous='Step_ChocX')
+m.StaticStep(name='Step_Torsion', previous='Step_ChocY')
 
 for k in list(m.fieldOutputRequests.keys()):
     del m.fieldOutputRequests[k]
@@ -129,8 +143,15 @@ m.loads['CF_Bat_ChocX'].deactivate('Step_ChocY')
 
 m.Gravity(name='Grav_ChocY', createStepName='Step_ChocY',
           region=inst.sets['Set_All'], comp2=147150.0, comp3=-9810.0, distributionType=UNIFORM, field='')
+m.loads['Grav_ChocY'].deactivate('Step_Torsion')
 m.ConcentratedForce(name='CF_Bat_ChocY', createStepName='Step_ChocY',
                     region=a.sets['Set_RP_Batterie'], cf2=48559.5, cf3=-3237.3)
+m.loads['CF_Bat_ChocY'].deactivate('Step_Torsion')
+
+m.Pressure(name='Press_Tors_Pos', createStepName='Step_Torsion',
+           region=a.surfaces['Surf_A_Diag1'], magnitude=3.288325, distributionType=UNIFORM)
+m.Pressure(name='Press_Tors_Neg', createStepName='Step_Torsion',
+           region=a.surfaces['Surf_A_Diag2'], magnitude=-3.288325, distributionType=UNIFORM)
 
 # 5. MESH
 p.seedPart(size=25.0, deviationFactor=0.1, minSizeFactor=0.1)
@@ -138,6 +159,14 @@ circle_edges = p.edges.findAt(
     *[((cx + R_PAD, cy, 0.0),) for (cx, cy) in PTS_A + PTS_B] + [((R_CENTRE, 0.0, 0.0),)]
 )
 p.seedEdgeBySize(edges=circle_edges, size=10.0, deviationFactor=0.1,
+                 minSizeFactor=0.1, constraint=FINER)
+frame_edges = p.edges.findAt(
+    ((-760.0, 0.0, 0.0),), ((760.0, 0.0, 0.0),),
+    ((0.0, -748.0, 0.0),), ((0.0, 748.0, 0.0),),
+    ((-704.0, 0.0, 0.0),), ((704.0, 0.0, 0.0),),
+    ((0.0, -692.0, 0.0),), ((0.0, 692.0, 0.0),)
+)
+p.seedEdgeBySize(edges=frame_edges, size=15.0, deviationFactor=0.1,
                  minSizeFactor=0.1, constraint=FINER)
 p.setMeshControls(regions=p.faces[:], elemShape=QUAD_DOMINATED, technique=FREE)
 elemType1 = mesh.ElemType(elemCode=S4R, elemLibrary=STANDARD,
@@ -148,7 +177,7 @@ p.generateMesh()
 
 mdb.Job(
     name='Job_Baseline', model='Model-1',
-    description='Calcul de reference plaque pleine 30mm avec appui central',
+    description='Calcul de reference plaque pleine 45mm Method C monobloc radial',
     type=ANALYSIS, memory=90, memoryUnits=PERCENTAGE, getMemoryFromAnalysis=True,
     resultsFormat=ODB, numThreadsPerMpiProcess=1, multiprocessingMode=DEFAULT,
     numCpus=2, numDomains=2, numGPUs=0
