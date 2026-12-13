@@ -1,0 +1,638 @@
+{
+  "status_completed": true,
+  "mesh": {
+    "element_type": "C3D10",
+    "elements": 149617,
+    "nodes": 298936
+  },
+  "mass_kg": {
+    "support_from_dat_or_rf": 24.2295,
+    "support_from_step_poids_rf": 24.2294,
+    "battery_kg": 330.0,
+    "total_system_kg": 354.2295
+  },
+  "modal_frequencies_Hz": [
+    {
+      "mode": 1,
+      "frequency_Hz": 34.038,
+      "description": "Mode         1: Value =   45739.     Freq =   34.038     (cycles/time)"
+    },
+    {
+      "mode": 2,
+      "frequency_Hz": 57.634,
+      "description": "Mode         2: Value =  1.31135E+05 Freq =   57.634     (cycles/time)"
+    },
+    {
+      "mode": 3,
+      "frequency_Hz": 82.63,
+      "description": "Mode         3: Value =  2.69545E+05 Freq =   82.630     (cycles/time)"
+    },
+    {
+      "mode": 4,
+      "frequency_Hz": 90.029,
+      "description": "Mode         4: Value =  3.19982E+05 Freq =   90.029     (cycles/time)"
+    },
+    {
+      "mode": 5,
+      "frequency_Hz": 106.02,
+      "description": "Mode         5: Value =  4.43748E+05 Freq =   106.02     (cycles/time)"
+    },
+    {
+      "mode": 6,
+      "frequency_Hz": 129.38,
+      "description": "Mode         6: Value =  6.60842E+05 Freq =   129.38     (cycles/time)"
+    },
+    {
+      "mode": 7,
+      "frequency_Hz": 170.09,
+      "description": "Mode         7: Value =  1.14209E+06 Freq =   170.09     (cycles/time)"
+    },
+    {
+      "mode": 8,
+      "frequency_Hz": 172.36,
+      "description": "Mode         8: Value =  1.17288E+06 Freq =   172.36     (cycles/time)"
+    },
+    {
+      "mode": 9,
+      "frequency_Hz": 175.54,
+      "description": "Mode         9: Value =  1.21648E+06 Freq =   175.54     (cycles/time)"
+    },
+    {
+      "mode": 10,
+      "frequency_Hz": 180.42,
+      "description": "Mode        10: Value =  1.28501E+06 Freq =   180.42     (cycles/time)"
+    }
+  ],
+  "steps": {
+    "Step_Poids": {
+      "RF_sum_N": [
+        -0.0,
+        0.0,
+        3474.99
+      ],
+      "expected_applied_N": [
+        0.0,
+        0.0,
+        -3474.99
+      ],
+      "equilibrium_error_pct": 2.9e-05,
+      "bolt_sum_check_diff_N": 0.0026,
+      "U_max_mm": 0.536,
+      "U_max_support_mm": 0.536,
+      "U_RP_mm": [
+        0.0,
+        0.0,
+        -0.21
+      ],
+      "U_RP_mag_mm": 0.21,
+      "S_VM_max_MPa": 34.477,
+      "S_VM_max_elem": 35188,
+      "S_VM_max_coords_mm": [
+        19.61,
+        -704.71,
+        -26.5
+      ],
+      "S_VM_p995_MPa": 11.449,
+      "S_VM_p999_MPa": 17.44,
+      "safety_factor_global": 10.5,
+      "safety_factor_p999": 20.757,
+      "exceeds_HAZ_105_MPa_global": false,
+      "exceeds_HAZ_114_MPa_global": false,
+      "exceeds_HAZ_105_MPa_p999": false,
+      "exceeds_HAZ_114_MPa_p999": false,
+      "ALLSE_Nmm": 356.956,
+      "bolts_B1_to_B6": {
+        "B1": {
+          "RF_N": [
+            136.59,
+            147.81,
+            460.64
+          ],
+          "V_shear_N": 201.25,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0087,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0087
+        },
+        "B2": {
+          "RF_N": [
+            0.58,
+            203.29,
+            816.17
+          ],
+          "V_shear_N": 203.29,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0088,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0088
+        },
+        "B3": {
+          "RF_N": [
+            -136.19,
+            147.3,
+            460.76
+          ],
+          "V_shear_N": 200.61,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0086,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0086
+        },
+        "B4": {
+          "RF_N": [
+            136.26,
+            -146.98,
+            460.71
+          ],
+          "V_shear_N": 200.43,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0086,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0086
+        },
+        "B5": {
+          "RF_N": [
+            0.04,
+            -202.92,
+            815.8
+          ],
+          "V_shear_N": 202.92,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0087,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0087
+        },
+        "B6": {
+          "RF_N": [
+            -137.29,
+            -148.51,
+            460.91
+          ],
+          "V_shear_N": 202.24,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0087,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0087
+        }
+      },
+      "max_bolt_EC3_interaction": 0.0088,
+      "critical_bolt": "B2"
+    },
+    "Step_ChocX": {
+      "RF_sum_N": [
+        -97299.63,
+        0.0,
+        3474.99
+      ],
+      "expected_applied_N": [
+        97299.76,
+        0.0,
+        -3474.99
+      ],
+      "equilibrium_error_pct": 0.00013,
+      "bolt_sum_check_diff_N": 0.1546,
+      "U_max_mm": 1.6808,
+      "U_max_support_mm": 1.6808,
+      "U_RP_mm": [
+        0.7343,
+        0.0,
+        -0.2104
+      ],
+      "U_RP_mag_mm": 0.7638,
+      "S_VM_max_MPa": 298.556,
+      "S_VM_max_elem": 35188,
+      "S_VM_max_coords_mm": [
+        19.61,
+        -704.71,
+        -26.5
+      ],
+      "S_VM_p995_MPa": 99.224,
+      "S_VM_p999_MPa": 146.744,
+      "safety_factor_global": 1.213,
+      "safety_factor_p999": 2.467,
+      "exceeds_HAZ_105_MPa_global": true,
+      "exceeds_HAZ_114_MPa_global": true,
+      "exceeds_HAZ_105_MPa_p999": true,
+      "exceeds_HAZ_114_MPa_p999": true,
+      "ALLSE_Nmm": 35013.332,
+      "bolts_B1_to_B6": {
+        "B1": {
+          "RF_N": [
+            -19182.51,
+            -8193.35,
+            -3127.16
+          ],
+          "V_shear_N": 20859.04,
+          "N_tension_N": 3127.16,
+          "V_over_FvRd": 0.8991,
+          "N_over_FtRd": 0.0749,
+          "EC3_interaction": 0.9526
+        },
+        "B2": {
+          "RF_N": [
+            -10018.04,
+            203.93,
+            812.16
+          ],
+          "V_shear_N": 10020.12,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.4319,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.4319
+        },
+        "B3": {
+          "RF_N": [
+            -19449.23,
+            8485.27,
+            4051.47
+          ],
+          "V_shear_N": 21219.62,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.9146,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.9146
+        },
+        "B4": {
+          "RF_N": [
+            -19180.41,
+            8192.0,
+            -3128.91
+          ],
+          "V_shear_N": 20856.58,
+          "N_tension_N": 3128.91,
+          "V_over_FvRd": 0.899,
+          "N_over_FtRd": 0.0749,
+          "EC3_interaction": 0.9525
+        },
+        "B5": {
+          "RF_N": [
+            -10015.53,
+            -199.7,
+            816.08
+          ],
+          "V_shear_N": 10017.52,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.4318,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.4318
+        },
+        "B6": {
+          "RF_N": [
+            -19454.07,
+            -8488.16,
+            4051.36
+          ],
+          "V_shear_N": 21225.21,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.9149,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.9149
+        }
+      },
+      "max_bolt_EC3_interaction": 0.9526,
+      "critical_bolt": "B1"
+    },
+    "Step_ChocY": {
+      "RF_sum_N": [
+        -0.0,
+        -52124.88,
+        3474.99
+      ],
+      "expected_applied_N": [
+        0.0,
+        52124.87,
+        -3474.99
+      ],
+      "equilibrium_error_pct": 2.3e-05,
+      "bolt_sum_check_diff_N": 0.0046,
+      "U_max_mm": 0.7455,
+      "U_max_support_mm": 0.7455,
+      "U_RP_mm": [
+        0.0,
+        0.2413,
+        -0.2102
+      ],
+      "U_RP_mag_mm": 0.32,
+      "S_VM_max_MPa": 131.937,
+      "S_VM_max_elem": 83004,
+      "S_VM_max_coords_mm": [
+        -709.12,
+        715.1,
+        -26.5
+      ],
+      "S_VM_p995_MPa": 42.035,
+      "S_VM_p999_MPa": 62.443,
+      "safety_factor_global": 2.744,
+      "safety_factor_p999": 5.797,
+      "exceeds_HAZ_105_MPa_global": true,
+      "exceeds_HAZ_114_MPa_global": true,
+      "exceeds_HAZ_105_MPa_p999": false,
+      "exceeds_HAZ_114_MPa_p999": false,
+      "ALLSE_Nmm": 6431.017,
+      "bolts_B1_to_B6": {
+        "B1": {
+          "RF_N": [
+            -1719.11,
+            -7279.9,
+            -701.51
+          ],
+          "V_shear_N": 7480.13,
+          "N_tension_N": 701.51,
+          "V_over_FvRd": 0.3224,
+          "N_over_FtRd": 0.0168,
+          "EC3_interaction": 0.3344
+        },
+        "B2": {
+          "RF_N": [
+            -2.04,
+            -11005.06,
+            -981.08
+          ],
+          "V_shear_N": 11005.06,
+          "N_tension_N": 981.08,
+          "V_over_FvRd": 0.4744,
+          "N_over_FtRd": 0.0235,
+          "EC3_interaction": 0.4911
+        },
+        "B3": {
+          "RF_N": [
+            1722.63,
+            -7278.39,
+            -701.58
+          ],
+          "V_shear_N": 7479.47,
+          "N_tension_N": 701.58,
+          "V_over_FvRd": 0.3224,
+          "N_over_FtRd": 0.0168,
+          "EC3_interaction": 0.3344
+        },
+        "B4": {
+          "RF_N": [
+            1994.55,
+            -7572.86,
+            1623.27
+          ],
+          "V_shear_N": 7831.12,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.3375,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.3375
+        },
+        "B5": {
+          "RF_N": [
+            -1.86,
+            -11411.41,
+            2612.12
+          ],
+          "V_shear_N": 11411.41,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.4919,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.4919
+        },
+        "B6": {
+          "RF_N": [
+            -1994.17,
+            -7577.26,
+            1623.77
+          ],
+          "V_shear_N": 7835.27,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.3377,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.3377
+        }
+      },
+      "max_bolt_EC3_interaction": 0.4919,
+      "critical_bolt": "B5"
+    },
+    "Step_Torsion": {
+      "RF_sum_N": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "expected_applied_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "equilibrium_error_pct": 9e-06,
+      "bolt_sum_check_diff_N": 0.0055,
+      "U_max_mm": 0.6711,
+      "U_max_support_mm": 0.6711,
+      "U_RP_mm": [
+        0.0,
+        0.0,
+        0.0003
+      ],
+      "U_RP_mag_mm": 0.0003,
+      "S_VM_max_MPa": 127.316,
+      "S_VM_max_elem": 144389,
+      "S_VM_max_coords_mm": [
+        -713.42,
+        -703.85,
+        -26.5
+      ],
+      "S_VM_p995_MPa": 43.004,
+      "S_VM_p999_MPa": 64.424,
+      "safety_factor_global": 2.843,
+      "safety_factor_p999": 5.619,
+      "exceeds_HAZ_105_MPa_global": true,
+      "exceeds_HAZ_114_MPa_global": true,
+      "exceeds_HAZ_105_MPa_p999": false,
+      "exceeds_HAZ_114_MPa_p999": false,
+      "ALLSE_Nmm": 6347.292,
+      "bolts_B1_to_B6": {
+        "B1": {
+          "RF_N": [
+            710.25,
+            263.09,
+            3997.82
+          ],
+          "V_shear_N": 757.41,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0326,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0326
+        },
+        "B2": {
+          "RF_N": [
+            -877.73,
+            -0.44,
+            0.19
+          ],
+          "V_shear_N": 877.73,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0378,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0378
+        },
+        "B3": {
+          "RF_N": [
+            710.41,
+            -263.47,
+            -3997.96
+          ],
+          "V_shear_N": 757.69,
+          "N_tension_N": 3997.96,
+          "V_over_FvRd": 0.0327,
+          "N_over_FtRd": 0.0957,
+          "EC3_interaction": 0.101
+        },
+        "B4": {
+          "RF_N": [
+            -709.45,
+            265.07,
+            -3997.91
+          ],
+          "V_shear_N": 757.35,
+          "N_tension_N": 3997.91,
+          "V_over_FvRd": 0.0326,
+          "N_over_FtRd": 0.0957,
+          "EC3_interaction": 0.101
+        },
+        "B5": {
+          "RF_N": [
+            879.16,
+            1.73,
+            -0.69
+          ],
+          "V_shear_N": 879.16,
+          "N_tension_N": 0.69,
+          "V_over_FvRd": 0.0379,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0379
+        },
+        "B6": {
+          "RF_N": [
+            -712.64,
+            -265.98,
+            3998.55
+          ],
+          "V_shear_N": 760.66,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.0328,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.0328
+        }
+      },
+      "max_bolt_EC3_interaction": 0.101,
+      "critical_bolt": "B3"
+    },
+    "Step_Combine": {
+      "RF_sum_N": [
+        -97299.78,
+        -52124.91,
+        3474.98
+      ],
+      "expected_applied_N": [
+        97299.76,
+        52124.87,
+        -3474.99
+      ],
+      "equilibrium_error_pct": 4.5e-05,
+      "bolt_sum_check_diff_N": 0.0414,
+      "U_max_mm": 2.133,
+      "U_max_support_mm": 2.133,
+      "U_RP_mm": [
+        0.7343,
+        0.2414,
+        -0.2106
+      ],
+      "U_RP_mag_mm": 0.8011,
+      "S_VM_max_MPa": 357.722,
+      "S_VM_max_elem": 25069,
+      "S_VM_max_coords_mm": [
+        18.27,
+        704.81,
+        -26.5
+      ],
+      "S_VM_p995_MPa": 106.008,
+      "S_VM_p999_MPa": 160.156,
+      "safety_factor_global": 1.012,
+      "safety_factor_p999": 2.26,
+      "exceeds_HAZ_105_MPa_global": true,
+      "exceeds_HAZ_114_MPa_global": true,
+      "exceeds_HAZ_105_MPa_p999": true,
+      "exceeds_HAZ_114_MPa_p999": true,
+      "ALLSE_Nmm": 41088.879,
+      "bolts_B1_to_B6": {
+        "B1": {
+          "RF_N": [
+            -21038.2,
+            -15621.07,
+            -4289.31
+          ],
+          "V_shear_N": 26203.5,
+          "N_tension_N": 4289.31,
+          "V_over_FvRd": 1.1295,
+          "N_over_FtRd": 0.1027,
+          "EC3_interaction": 1.2028
+        },
+        "B2": {
+          "RF_N": [
+            -10020.67,
+            -11004.43,
+            -985.1
+          ],
+          "V_shear_N": 14883.25,
+          "N_tension_N": 985.1,
+          "V_over_FvRd": 0.6415,
+          "N_over_FtRd": 0.0236,
+          "EC3_interaction": 0.6584
+        },
+        "B3": {
+          "RF_N": [
+            -17590.41,
+            1059.57,
+            2889.13
+          ],
+          "V_shear_N": 17622.3,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.7596,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.7596
+        },
+        "B4": {
+          "RF_N": [
+            -17322.12,
+            766.12,
+            -1966.35
+          ],
+          "V_shear_N": 17339.05,
+          "N_tension_N": 1966.35,
+          "V_over_FvRd": 0.7474,
+          "N_over_FtRd": 0.0471,
+          "EC3_interaction": 0.781
+        },
+        "B5": {
+          "RF_N": [
+            -10017.42,
+            -11408.18,
+            2612.4
+          ],
+          "V_shear_N": 15182.07,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 0.6544,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 0.6544
+        },
+        "B6": {
+          "RF_N": [
+            -21310.93,
+            -15916.9,
+            5214.22
+          ],
+          "V_shear_N": 26598.94,
+          "N_tension_N": 0.0,
+          "V_over_FvRd": 1.1465,
+          "N_over_FtRd": 0.0,
+          "EC3_interaction": 1.1465
+        }
+      },
+      "max_bolt_EC3_interaction": 1.2028,
+      "critical_bolt": "B1"
+    }
+  }
+}

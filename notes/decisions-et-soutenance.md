@@ -49,6 +49,17 @@ liens:
 - **Variante allégée 2 sections** : cadre `RHS 56 × 55 × 3,0 mm` + croix en X et colonne `RHS 56 × 55 × 4,0 mm` $\rightarrow$ **$22{,}09\text{ kg}$ ($-45{,}3\,\%$ vs V1)** à fréquence modale $f_1$ identique.
 - **Disqualification des profilés ouverts (`C`, `U`, `I/H`, `OmegaOuvert`)** : $J \approx 3\,100\text{ mm}^4$ ($\sim 155\times$ trop faible), $\sigma_{VM} > 1\,160\text{ MPa}$ sous `Step_Torsion` ($n \approx 0{,}30$) et mode de torsion à $f_2 = 33{,}0\text{ Hz} < 50\text{ Hz}$.
 
+## 8. Validation EF 3D Abaqus (`C3D10`) du STEP CATIA V5 (`V3.0`) et plan correctif **V3.1**
+- **Rapport détaillé** : [06_validation_ef_3d_abaqus.md](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md) (`Job_Validation_3D`, `149 617` éléments `C3D10`, `298 936` nœuds, `896 820` équations, masse vérifiée **`24,23 kg`** soit **`-40,04 %` vs V1**).
+- **Acquis confirmés en 3D** : équilibre $\sum RF \le 0{,}00013\,\%$, déplacements largement conformes ($u_{\max} = 1{,}681\text{ mm}$ sous $28g$ $X$ et $2{,}133\text{ mm}$ en combiné $\le 3{,}0\text{ mm}$), et tenue en base vérifiée sur le champ courant (`p99.9` $= 146{,}7\text{ MPa}$ en $28g$ $X$ $\rightarrow n_{p99.9} = 2{,}47$ ; `160,2 MPa` en combiné $\rightarrow n_{p99.9} = 2{,}26$).
+- **Écarts identifiés honnêtement sur la V3.0 brute (sans goussets)** :
+  1. **Modal ($f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$)** : la souplesse locale des parois `4,0 mm` aux jonctions non goussetées (`Set_Centre`, `B2`/`B5`), le cisaillement des tubes `56×55×4` et le bras de levier réel du CG pack (`Z = +112,002 mm`) font chuter le 1ᵉʳ mode de pompage vertical $Z$ sous $50\text{ Hz}$ (`95,7 %` de masse effective), alors que les modes 2–10 sont à `57,63–180,42 Hz`.
+  2. **Pics locaux et ZAT** : un pic singulier localisé en bord d'encastrement `B2`/`B5` (`Z = -26,5 mm`) atteint `298,6 MPa` ($28g$ $X$) et `357,7 MPa` (combiné), et dépasse localement la limite ZAT (`105–114 MPa`).
+  3. **Vis `B1–B6` (M10 cl. 10.9)** : tous les cas ONU R100 séparés passent (`max 0,953 <= 1,0` en `28g X` ; `0,492` en `15g Y` ; `0,101` en torsion), mais le cas enveloppe simultané `Step_Combine` dépasse `1,0` en `B1` (`1,203`) et `B6` (`1,147`).
+- **Décisions pour la V3.1** :
+  - Ajouter des **goussets/platines de nœuds (`4–6 mm`)** à `Set_Centre`, `B1–B6` et `A1–A6`, une **traverse médiane / entretoisement sous `Set_Centre`–`A2–A5`** ou un épaississement local `t = 5–6 mm` des bras internes afin de remonter **$f_1 > 50\text{ Hz}$** tout en restant **`<= 27–28 kg`** (très sous la cible `34,35 kg`).
+  - Passer les fixations châssis `B1–B6` en **`M12 cl. 10.9`** (ratio combiné abaissé à `0,828 <= 1,0`) si la sollicitation simultanée `28g X + 15g Y` est retenue au cahier des charges.
+
 ## Journal des ajouts
 - **2026-12-03** : Compilation des décisions de modélisation et des arguments clés pour l'oral.
 - **2026-12-03** : Décision d'aligner colinéairement **B1–B6** sur **A1–A6** à $X = \pm 575\text{ mm}$ et mise à jour des résultats (cycle 35).
@@ -56,6 +67,7 @@ liens:
 - **2026-12-04** : Validation de la **Méthode C monobloc** sur l'Option 2 radiale (`R_CENTRE = 30 mm` + `Set_Cadre` + `Step_Torsion` + vol $\le 32\,\%$) : treillis 100 % relié, $\sigma_{VM,\max}(28g) = 30{,}25\text{ MPa}$, $u_{\max} = 0{,}342\text{ mm}$, $f_1 = 59{,}27\text{ Hz} > 50\text{ Hz}$ ; capitalisation des pièges Abaqus/Tosca et mise à jour des sections 1–4.
 - **2026-12-07** : Choix final du profilé CAO 3D pour l'Option 2 Méthode C ([04_choix_profil_cao_3d.md](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)) : sélection du **`RHS 56 × 55 × 4,0 mm`** ($24{,}85\text{--}25{,}26\text{ kg}$, $-37{,}5\text{ à }-38{,}5\,\%$ vs V1, entretoises `OD 20 / ID 11 mm`) devant le bi-chambre `2Cell 56×55×3,5+w3,0` ($26{,}56\text{ kg}$, Classe 1 EC9), et option allégée 2 sections ($22{,}09\text{ kg}$).
 - **2026-12-13** : Reconstruction CAO 3D réalisée dans CATIA V5 et documentée dans le répertoire dédié ([05_cao_3d_catia_support.md](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)) : solide creux `RHS 56 × 55 × 4,0 mm` (`8 973 982,59 mm³`, `24,23 kg`, `-40,04 %` vs V1), export STEP `BREP_WITH_VOIDS`, captures 3D et vues en coupe `Z=0` / `X=0` ; création de [abaqus/Optimisation_Topologique/notes/INDEX.md](../abaqus/Optimisation_Topologique/notes/INDEX.md).
+- **2026-12-13** : Commit Étape 1 (`b0a14d9`) puis validation EF 3D Abaqus (`C3D10`, `149 617` éléments) documentée dans [06_validation_ef_3d_abaqus.md](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md) : masse `24,23 kg` et $u_{\max} \le 2{,}133\text{ mm}$ confirmés, mais $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, pics locaux `B2`/`B5` (`298,6`/`357,7 MPa`) et `EC3 = 1,203` en `Step_Combine` sur M10 $\rightarrow$ ajout de la Section 8 avec plan correctif **V3.1** (goussets `4–6 mm`, traverse/renforts `<= 27–28 kg`, `M12 cl. 10.9`).
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)
@@ -65,3 +77,4 @@ liens:
 - [Optimisation topologique](optimisation-topologique.md)
 - [Choix du profilé CAO 3D](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)
 - [Modèle CAO 3D CATIA V5](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)
+- [Validation EF 3D Abaqus (C3D10)](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md)

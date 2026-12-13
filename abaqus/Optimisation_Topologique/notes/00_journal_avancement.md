@@ -13,6 +13,7 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 | **2026-12-04** | Option 2 & **Méthode C monobloc** | Alignement radial (`±732,74 mm`), puis **Méthode C** (`R30`, `Set_Cadre` `56 mm`, `Step_Torsion`, 32 % vol) | **100 % monobloc**, **$f_1 = 59,27\text{ Hz} > 50\text{ Hz}$**, `30,25 MPa` | [03_resultats](03_resultats_optimisation_topologique.md) |
 | **2026-12-07** | Choix scientifique du profilé | Étude comparative 7 familles / 59 géométries (RDM, Bredt, Ashby, EC9, ZAT, écrasement M10, matrice 100 %) | **`RHS 56 × 55 × 4,0 mm`** retenu (`85,0 %`, entretoises `OD20/ID11`) | [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md) |
 | **2026-12-13** | Reconstruction CAO 3D CATIA V5 | Construction sérielle dans CATIA V5 (`CP1`–`CP6`), export `.CATPart`/`.stp`, 3 vues + 3 coupes 3D, rangement `notes/` | **`24,23 kg`** (**$-40,04\,\%$ vs V1**), écart volume `< 0,0002 %` | [05_cao_3d_catia_support.md](05_cao_3d_catia_support.md) |
+| **2026-12-13** | Commit Étape 1 & Validation EF 3D (`C3D10`) | Commit `b0a14d9` (49 fichiers) + calcul Abaqus 3D `Job_Validation_3D` (`149 617 C3D10`, 6 steps) sur le STEP CATIA | **`24,23 kg`**, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V3.1** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
 
 ---
 
@@ -69,10 +70,23 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 
 ---
 
+### 6. 2026-12-13 — Étape 1 (commit `b0a14d9`) & Étape 2 : Validation EF 3D Abaqus (`C3D10`)
+- **Commit propre Étape 1 (`b0a14d9`)** sur `Elarfaoui-optimisation-topologique` (49 fichiers modifiés/ajoutés, arbre propre sans fichiers temporaires Abaqus).
+- **Modèle EF 3D solide (`validation_3d/scripts/build_validation_3d.py`)** à partir de [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp) :
+  - **`149 617` éléments quadratiques `C3D10`**, **`298 936` nœuds**, **`896 820` équations**, masse vérifiée **`24,23 kg`** (`-40,04 %` vs V1), `RP-1` en `(0 ; 0 ; +112,002) mm` couplé `DISTRIBUTING` sur `A1–A6` + `Set_Centre`, encastrements `Set_B_All` (`B1–B6`).
+  - Résolution complète (`Job_Validation_3D`, `THE ANALYSIS HAS COMPLETED SUCCESSFULLY`, erreur d'équilibre $\le 0{,}00013\,\%$) sur 6 steps (`Step_Modal`, `Step_Poids`, `Step_ChocX`, `Step_ChocY`, `Step_Torsion`, `Step_Combine`).
+- **Principaux résultats & diagnostic honnête ([06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md))** :
+  - **Déplacements validés** : $u_{\max} = 1{,}681\text{ mm}$ ($28g$ $X$) et $2{,}133\text{ mm}$ (combiné) $\le 3{,}0\text{ mm}$.
+  - **Modal** : **$f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$** (pompage vertical $Z$ à `95,7 %` de masse effective) dû à la déformation locale des parois `4,0 mm` aux nœuds sans goussets ni traverse médiane et au bras de levier du CG (`+112,002 mm`) ; $f_2 \dots f_{10} \in [57{,}63\,;\,180{,}42]\text{ Hz}$.
+  - **Contraintes & ZAT** : champ courant `p99.9` conforme en base (`146,7 MPa` en `28g X`, $n_{p99.9} = 2{,}47$ ; `160,2 MPa` en combiné, $n_{p99.9} = 2{,}26$), mais pic local singulier en bord d'encastrement `B2`/`B5` (`Z = -26,5 mm`) à `298,6 MPa` (`28g X`) et `357,7 MPa` (`Combine`), dépassant aussi la limite ZAT (`105–114 MPa`).
+  - **Vis M10×70 cl. 10.9 (`B1–B6`)** : tous les cas ONU R100 séparés passent (`max 0,953 <= 1,0` en `28g X`), mais `Step_Combine` dépasse en `B1` (`1,203`) et `B6` (`1,147`).
+  - **Plan d'action V3.1** : ajout de goussets `4–6 mm` (`Set_Centre`, `B1–B6`, `A1–A6`), traverse médiane ou épaississement local `t = 5–6 mm` sur les bras internes (masse projetée `<= 27–28 kg`), et passage à `M12 cl. 10.9` sur `B1–B6` si le combiné simultané est requis.
+
+---
+
 ## Prochaines étapes à mener
 
-- [ ] **Note `06` — Simulation EF 3D finale dans Abaqus** à partir de [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp) :
-  - Extraction des surfaces moyennes (maillage `S4R`, graine $8\text{--}10\text{ mm}$) ou modèle mixte/sous-modèle boulonné.
-  - Vérification des 5 steps (`Step_Modal` $f_1 > 50\text{ Hz}$, `Step_Poids`, `Step_ChocX` $28g$, `Step_ChocY` $15g$, `Step_Torsion` $\pm 5\text{ kN}$), des contraintes en ZAT et des efforts `RF` dans les 12 vis M10.
-- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$).
-- [ ] **Synchronisation Git & soutenance** : commit propre sur `Elarfaoui-optimisation-topologique`, PR vers `main`, tableau comparatif final **V1 vs V2 vs V3/CAO 3D**.
+- [x] **Note `06` — Validation EF 3D dans Abaqus** à partir de [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp) (`149 617 C3D10`, 6 steps, vis EC3, captures PNG et plan correctif V3.1).
+- [ ] **Itération V3.1 (`f1 > 50 Hz`, goussets & M12)** : intégrer goussets/traverse médiane/renforts locaux, revalider $f_1 > 50\text{ Hz}$, pics locaux $< 241{,}3\text{ MPa}$ et ZAT ($<= 27\text{--}28\text{ kg}$).
+- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$) sur la géométrie V3.1.
+- [ ] **Synchronisation Git & soutenance** : commit propre Étape 2 sur `Elarfaoui-optimisation-topologique`, PR vers `main`, tableau comparatif final **V1 vs V2 vs Topo 2,5D vs V3.0 / V3.1**.
