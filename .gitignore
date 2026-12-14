@@ -23,10 +23,13 @@ abaqus/Optimisation_Topologique/modele/*.inp
 abaqus/Optimisation_Topologique/modele/OptProcess_Support/
 abaqus/Optimisation_Topologique/validation_3d/modele/*.inp
 abaqus/Optimisation_Topologique/validation_3d/modele/temp-*.sat
+abaqus/Optimisation_Topologique/validation_3d_v31/modele/*.inp
+abaqus/Optimisation_Topologique/validation_3d_v31/modele/temp-*.sat
 
 # --- Logs temporaires de scripts ---
 abaqus/Optimisation_Topologique/resultats/*_log.txt
 abaqus/Optimisation_Topologique/validation_3d/resultats/*_log.txt
+abaqus/Optimisation_Topologique/validation_3d_v31/resultats/*_log.txt
 
 # --- CAO / Office temporaires ---
 ~$*

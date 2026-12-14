@@ -1,7 +1,7 @@
 ---
 type: index
 tags: [memoire, index, moc, m357]
-derniere_maj: 2026-12-13
+derniere_maj: 2026-12-14
 liens:
   - cahier-des-charges.md
   - pack-batterie.md
@@ -37,7 +37,7 @@ Ce dossier constitue la **base mémoire persistante et interconnectée** du proj
 | [optimisation-topologique.md](optimisation-topologique.md) | `calcul-ef` | Modèle coque `S4R` 45 mm, Option 2 Méthode C monobloc (30/30/20/20, Vol $\le 32\,\%$, `Set_Cadre` + `Step_Torsion`), Cycle 35 : $f_1 = 59{,}27\text{ Hz}$, $30{,}25\text{ MPa}$ ([notes pôle topo](../abaqus/Optimisation_Topologique/notes/INDEX.md)) | `cahier-des-charges`, `pack-batterie`, `materiaux`, `decisions-et-soutenance`, `equipe-git` |
 | [simulations-v1-v2.md](simulations-v1-v2.md) | `calcul-ef` | V1 initiale (117 801 `C3D10`) & V2 grille 130 mm (203 474 `C3D10`), archive LFS 3,17 Go, bonnes pratiques `.odb` | `cahier-des-charges`, `pack-batterie`, `materiaux`, `equipe-git` |
 | [equipe-git.md](equipe-git.md) | `organisation` | Rôles M357, branches Git, arborescence `abaqus/` (`cao/`, `notes/`) + `docs/` + `notes/`, règles Git LFS & persistance `.md` | `optimisation-topologique`, `simulations-v1-v2` |
-| [decisions-et-soutenance.md](decisions-et-soutenance.md) | `journal-decisions` | Comparatif des 4 campagnes, continuité monobloc Méthode C, choix du profilé ([04](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)), modèle CATIA ([05](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)), validation EF 3D `validation_3d/` ([06](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md)) & plan V3.1 | `cahier-des-charges`, `pack-batterie`, `optimisation-topologique` |
+| [decisions-et-soutenance.md](decisions-et-soutenance.md) | `journal-decisions` | Comparatif des 4 campagnes, continuité monobloc Méthode C, choix du profilé ([04](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)), CAO CATIA ([05](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)), validation EF 3D V3.0 ([06](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md)) & **V3.1 validée** ([07](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md)) | `cahier-des-charges`, `pack-batterie`, `optimisation-topologique` |
 
 ---
 

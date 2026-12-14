@@ -1,7 +1,7 @@
 ---
 type: journal-decisions
 tags: [soutenance, decisions, justifications, tosca, abaqus]
-derniere_maj: 2026-12-13
+derniere_maj: 2026-12-14
 liens:
   - INDEX.md
   - cahier-des-charges.md
@@ -60,6 +60,14 @@ liens:
   - Ajouter des **goussets/platines de nœuds (`4–6 mm`)** à `Set_Centre`, `B1–B6` et `A1–A6`, une **traverse médiane / entretoisement sous `Set_Centre`–`A2–A5`** ou un épaississement local `t = 5–6 mm` des bras internes afin de remonter **$f_1 > 50\text{ Hz}$** tout en restant **`<= 27–28 kg`** (très sous la cible `34,35 kg`).
   - Passer les fixations châssis `B1–B6` en **`M12 cl. 10.9`** (ratio combiné abaissé à `0,828 <= 1,0`) si la sollicitation simultanée `28g X + 15g Y` est retenue au cahier des charges.
 
+## 9. Itération V3.1 validée (`H = 80 mm`, `Al 6010-T6`, `M12 cl. 10.9`)
+- **Rapport complet** : [07_iteration_v31_cao_validation_3d.md](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md) (`Job_Validation_3D_V31`, `126 914` `C3D10`, `227 594` nœuds).
+- **Preuve du plafond `55 mm`** : 12 pré-calculs `C3D10` (`C1–C5`, `P0–P7`) ont démontré que même un treillis V3.0 100 % plein de `55 mm` (`90,64 kg`) plafonne à `53,10 Hz` (et les treillis creux sous `34,35 kg` à `48–49 Hz`), justifiant une **rehausse modérée à `80,0 mm`** (`-38,5 %` plus compact que V2 `130 mm`).
+- **Résultats V3.1 (`H8`)** :
+  - **Masse** : **`32,03 kg`** (**`-20,75 %` vs V1 `40,41 kg`**, `-2,22 kg` vs V2 `34,25 kg`), vérifiée à `+0,0012 %` entre oracle, CATIA V5 (`11 861 523 mm³`) et Abaqus ;
+  - **Modal** : **$f_1 = 52{,}04\text{ Hz} > 50{,}0\text{ Hz}$** (`94,8 %` de masse effective en $Z$, contre `34,04 Hz` en V3.0) ;
+  - **Statique & boulonnerie** : $u_{\max} = 1{,}248\text{ mm}$ (`28g X`) et `1,718 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ; $\sigma_{VM,\max} = 210{,}59\text{ MPa}$ (`n = 1,72 >= 1,5`) en `28g X` (`p99.9 = 106,6 MPa`) ; **vis `M12 cl. 10.9` `B1–B6` conformes EC3 dans tous les cas (`max = 0,828 <= 1,0` en `Step_Combine`)**.
+
 ## Journal des ajouts
 - **2026-12-03** : Compilation des décisions de modélisation et des arguments clés pour l'oral.
 - **2026-12-03** : Décision d'aligner colinéairement **B1–B6** sur **A1–A6** à $X = \pm 575\text{ mm}$ et mise à jour des résultats (cycle 35).
@@ -68,6 +76,7 @@ liens:
 - **2026-12-07** : Choix final du profilé CAO 3D pour l'Option 2 Méthode C ([04_choix_profil_cao_3d.md](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)) : sélection du **`RHS 56 × 55 × 4,0 mm`** ($24{,}85\text{--}25{,}26\text{ kg}$, $-37{,}5\text{ à }-38{,}5\,\%$ vs V1, entretoises `OD 20 / ID 11 mm`) devant le bi-chambre `2Cell 56×55×3,5+w3,0` ($26{,}56\text{ kg}$, Classe 1 EC9), et option allégée 2 sections ($22{,}09\text{ kg}$).
 - **2026-12-13** : Reconstruction CAO 3D réalisée dans CATIA V5 et documentée dans le répertoire dédié ([05_cao_3d_catia_support.md](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)) : solide creux `RHS 56 × 55 × 4,0 mm` (`8 973 982,59 mm³`, `24,23 kg`, `-40,04 %` vs V1), export STEP `BREP_WITH_VOIDS`, captures 3D et vues en coupe `Z=0` / `X=0` ; création de [abaqus/Optimisation_Topologique/notes/INDEX.md](../abaqus/Optimisation_Topologique/notes/INDEX.md).
 - **2026-12-13** : Commit Étape 1 (`b0a14d9`) puis validation EF 3D Abaqus (`C3D10`, `149 617` éléments) documentée dans [06_validation_ef_3d_abaqus.md](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md) : masse `24,23 kg` et $u_{\max} \le 2{,}133\text{ mm}$ confirmés, mais $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, pics locaux `B2`/`B5` (`298,6`/`357,7 MPa`) et `EC3 = 1,203` en `Step_Combine` sur M10 $\rightarrow$ ajout de la Section 8 avec plan correctif **V3.1** (goussets `4–6 mm`, traverse/renforts `<= 27–28 kg`, `M12 cl. 10.9`).
+- **2026-12-14** : Commit Étape 2 (`09814f0`), preuve physique du plafond `h = 55 mm` (`21` pré-calculs `C1–P7–H9`) et validation complète **V3.1 (`H8`, `H = 80 mm`, `M12`)** dans [07_iteration_v31_cao_validation_3d.md](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md) (`32,03 kg`, `f1 = 52,04 Hz`, `210,59 MPa` en `28g X`, `EC3 <= 0,828`) $\rightarrow$ ajout de la Section 9.
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)
@@ -78,3 +87,4 @@ liens:
 - [Choix du profilé CAO 3D](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)
 - [Modèle CAO 3D CATIA V5](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)
 - [Validation EF 3D Abaqus (C3D10)](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md)
+- [Itération V3.1 (`H = 80 mm`, `M12`)](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md)

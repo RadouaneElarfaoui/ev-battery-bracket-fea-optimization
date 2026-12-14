@@ -18,7 +18,7 @@ Les noms officiels des membres et leurs responsabilités sont issus du document 
 
 | Membre | Branche personnelle | Dossiers dont il est propriétaire | Rôle |
 | :--- | :--- | :--- | :--- |
-| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `abaqus/Optimisation_Topologique/` (`modele/`, `scripts/`, `images/`, `resultats/`, `cao/`, `validation_3d/`, `notes/`) | Calculs EF, optimisation topologique (Tosca) & reconstruction/validation CAO 3D |
+| **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `abaqus/Optimisation_Topologique/` (`modele/`, `scripts/`, `images/`, `resultats/`, `cao/`, `validation_3d/`, `validation_3d_v31/`, `notes/`) | Calculs EF, optimisation topologique (Tosca) & reconstruction/validation CAO 3D |
 | **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `abaqus/V1_Simulation_Initiale/`, `abaqus/V2_Structure_Renforcee_Grille_130mm/`, `source projet/`, ses rapports dans `docs/` | Chef de projet, V1 initiale & V2 grille renforcée |
 | **Arkhis M'hammed** | `Arkhis-cao-variantes` | Dossier dédié à la CAO et aux variantes (ex. `cao/` ou `abaqus/V4_CAO_Variantes/`) | CAO paramétrée & variantes géométriques |
 | **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `agent.md`, `docs/`, `notes/`, `.gitignore`, `.gitattributes` | Branche globale propre réunissant le travail validé |
@@ -40,8 +40,9 @@ projet-support-batterie-ev/
 │       ├── images/                            # Captures Abaqus/CAE & courbes de convergence
 │       ├── resultats/                         # JSON & CSV extraits
 │       ├── cao/                               # Modèle CATIA V5 (.CATPart), export STEP (.stp) & captures 3D/coupes
-│       ├── validation_3d/                     # Validation EF 3D Abaqus (C3D10) du STEP CATIA (modele/, scripts/, resultats/, images/)
-│       └── notes/                             # Notes complètes du pôle (INDEX.md, 00 à 06 : journal, guide, choix profilé, CAO, EF 3D)
+│       ├── validation_3d/                     # Validation EF 3D V3.0 (C3D10) du STEP CATIA (modele/, scripts/, resultats/, images/)
+│       ├── validation_3d_v31/                 # Validation EF 3D V3.1 validée (H=80mm, M12) (modele/, scripts/, resultats/, images/)
+│       └── notes/                             # Notes complètes du pôle (INDEX.md, 00 à 07 : journal, guide, choix profilé, CAO, EF 3D)
 ├── docs/                                      # TOUS les PDF, DOCX et guides (jamais dans abaqus/ ni à la racine)
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
 ├── source projet/                             # Archives sources brutes (STEP, DXF, Excel QFD, normes)

@@ -13,7 +13,8 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 | **2026-12-04** | Option 2 & **Méthode C monobloc** | Alignement radial (`±732,74 mm`), puis **Méthode C** (`R30`, `Set_Cadre` `56 mm`, `Step_Torsion`, 32 % vol) | **100 % monobloc**, **$f_1 = 59,27\text{ Hz} > 50\text{ Hz}$**, `30,25 MPa` | [03_resultats](03_resultats_optimisation_topologique.md) |
 | **2026-12-07** | Choix scientifique du profilé | Étude comparative 7 familles / 59 géométries (RDM, Bredt, Ashby, EC9, ZAT, écrasement M10, matrice 100 %) | **`RHS 56 × 55 × 4,0 mm`** retenu (`85,0 %`, entretoises `OD20/ID11`) | [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md) |
 | **2026-12-13** | Reconstruction CAO 3D CATIA V5 | Construction sérielle dans CATIA V5 (`CP1`–`CP6`), export `.CATPart`/`.stp`, 3 vues + 3 coupes 3D, rangement `notes/` | **`24,23 kg`** (**$-40,04\,\%$ vs V1**), écart volume `< 0,0002 %` | [05_cao_3d_catia_support.md](05_cao_3d_catia_support.md) |
-| **2026-12-13** | Commit Étape 1 & Validation EF 3D (`C3D10`) | Commit `b0a14d9` (49 fichiers) + calcul Abaqus 3D `Job_Validation_3D` (`149 617 C3D10`, 6 steps) sur le STEP CATIA | **`24,23 kg`**, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V3.1** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
+| **2026-12-13** | Commit Étape 1 & Validation EF 3D V3.0 | Commit `b0a14d9` + `09814f0` (`Job_Validation_3D`, `149 617 C3D10`, 6 steps) sur le STEP CATIA V3.0 | `24,23 kg`, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V3.1** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
+| **2026-12-14** | **Itération V3.1 (`H = 80 mm`, `M12`)** | Preuve plafond `h=55` (`21` pré-calculs `C1–P7–H9`), CAO CATIA V3.1 (`H8`) & EF 3D fine (`126 914 C3D10`) | **`32,03 kg` (`-20,75 %` vs V1)**, **`f1 = 52,04 Hz > 50 Hz`**, **`n >= 1,72`** R100, **`EC3 <= 0,828`** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md) |
 
 ---
 
@@ -84,9 +85,23 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 
 ---
 
+### 7. 2026-12-14 — Itération V3.1 (`H = 80 mm`, `M12`) : pré-dimensionnement, CAO CATIA V5 & validation EF 3D fine
+- **Preuve physique du plafond `h = 55 mm`** (`12` modèles `C1–C5` et `P0–P7`) : même un treillis V3.0 **100 % plein de `55 mm` (`90,64 kg`) plafonne à `53,10 Hz`** ; les configurations creuses sous `34,35 kg` atteignent au mieux `48,3–48,6 Hz`. Choix retenu avec l'utilisateur : rehausse modérée à **`H = 80,0 mm` en `Al 6010-T6`** (`-38,5 %` plus bas que V2 `130 mm`).
+- **Sélection `H8` (`H1–H9`) & reconstruction CATIA V5** :
+  - `RHS 56 × 80 mm` (`tw = 3,0 mm`, `tf = 4,0 mm`), colonne centrale `72 mm`, noyau central plein `R = 50 mm`, 12 entretoises élargies `R = 26 mm` (`OD 52 mm`, supprimant l'interstice `0,26 mm` en `B3`), `M12 cl. 10.9` sur `B1–B6`.
+  - [Support_Batterie_M357_V3_1_Renforce.CATPart](../cao/Support_Batterie_M357_V3_1_Renforce.CATPart) & `.stp` vérifiés : **`11 861 523,32 mm³`** (`+0,00120 %` vs oracle, **`32,0261 kg`**), `COG = (0,0,0)`, audit STEP `BREP_WITH_VOIDS`, 6 captures 3D/coupes.
+- **Validation EF 3D fine ([07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md))** (`Job_Validation_3D_V31`, **`126 914` `C3D10`**, `Failed = 0`) :
+  - **$M = 32{,}03\text{ kg}$** (`-20,75 %` vs V1 `40,41 kg`, `-2,22 kg` vs V2 `34,25 kg`) ;
+  - **$f_1 = 52{,}04\text{ Hz} > 50{,}0\text{ Hz}$** (`94,8 %` masse $Z$) ;
+  - $u_{\max} = 1{,}248\text{ mm}$ (`ChocX`) / `1,718 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ;
+  - $\sigma_{VM,\max} = 210{,}59\text{ MPa}$ (`ChocX`, $n = 1{,}72 \ge 1{,}5$, `p99.9 = 106,6 MPa`), `90,04 MPa` (`ChocY`), `81,95 MPa` (`Torsion`), `247,46 MPa` ponctuel (`p99.9 = 118,8 MPa`) en `Combine` ;
+  - **Vis `M12 cl. 10.9`** : **100 % conforme EC3 dans tous les cas** (`max = 0,828 <= 1,0` en `Step_Combine`).
+
+---
+
 ## Prochaines étapes à mener
 
-- [x] **Note `06` — Validation EF 3D dans Abaqus** à partir de [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp) (`149 617 C3D10`, 6 steps, vis EC3, captures PNG et plan correctif V3.1).
-- [ ] **Itération V3.1 (`f1 > 50 Hz`, goussets & M12)** : intégrer goussets/traverse médiane/renforts locaux, revalider $f_1 > 50\text{ Hz}$, pics locaux $< 241{,}3\text{ MPa}$ et ZAT ($<= 27\text{--}28\text{ kg}$).
-- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$) sur la géométrie V3.1.
-- [ ] **Synchronisation Git & soutenance** : commit propre Étape 2 sur `Elarfaoui-optimisation-topologique`, PR vers `main`, tableau comparatif final **V1 vs V2 vs Topo 2,5D vs V3.0 / V3.1**.
+- [x] **Note `06` — Validation EF 3D V3.0** (`149 617 C3D10`, diagnostic complet et plan correctif V3.1).
+- [x] **Note `07` — Itération V3.1 (`H = 80 mm`, `M12`)** : validée CAO CATIA V5 (`32,03 kg`) et EF 3D fine ($f_1 = 52{,}04\text{ Hz} > 50\text{ Hz}$, $n \ge 1{,}72$ R100, `EC3 <= 0,828`).
+- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$) sur `Support_M357_Validation_3D_V31.cae`.
+- [ ] **Synchronisation Git & soutenance** : PR vers `main` et planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1**.
