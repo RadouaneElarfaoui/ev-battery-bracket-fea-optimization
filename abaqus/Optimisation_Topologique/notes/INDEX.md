@@ -15,7 +15,8 @@ Ce dossier regroupe **toutes les notes techniques, guides, résultats et journau
 | **04** | [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md) | **Choix scientifique du profilé CAO 3D** : 7 familles / 59 géométries, Bredt, Ashby, Eurocode 9, écrasement M10, matrice 100 % $\rightarrow$ **`RHS 56 × 55 × 4,0 mm`** | Validé (`2026-12-07`) |
 | **05** | [05_cao_3d_catia_support.md](05_cao_3d_catia_support.md) | **Modèle CAO 3D CATIA V5 (`CP1`–`CP6`)** : construction sérielle, export `.CATPart`/`.stp`, vues extérieures et coupes 3D `Z=0` / `X=0` (`24,23 kg`) | Validé (`2026-12-13`) |
 | **06** | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) | **Validation EF 3D Abaqus (`C3D10`) V3.0** : STEP CATIA (`24,23 kg`), `149 617 C3D10`, `Step_Modal` ($f_1 = 34{,}04\text{ Hz}$), 5 cas statiques, vis M10 EC3 & plan **V3.1** | Validé (`2026-12-13`) |
-| **07** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md) | **Itération V3.1 (`H = 80 mm`, `M12`)** : preuve plafond `55 mm`, 21 pré-calculs `H1–H9`, CAO CATIA (`32,03 kg`) & EF 3D fine ($f_1 = 52{,}04\text{ Hz}$, `EC3 <= 0,828`) | **Validé (`2026-12-14`)** |
+| **07** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md) | **Itération V3.1 (`H = 80 mm`, `M12`)** : preuve plafond `55 mm`, 21 pré-calculs `H1–H9`, CAO CATIA (`32,03 kg`) & EF 3D fine ($f_1 = 52{,}04\text{ Hz}$, `EC3 <= 0,828`) | Validé (`2026-12-14`) |
+| **08** | [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) | **Étude de convergence de maillage V3.1 (`M1`–`M5_Val`)** : `22k` $\rightarrow$ `127k C3D10`, courbes, Richardson / GCI & vigilance asymptotique sur $f_1$ | **À jour (`2026-12-14`)** |
 
 ---
 
@@ -34,7 +35,7 @@ Ce dossier regroupe **toutes les notes techniques, guides, résultats et journau
 
 ## 3. Organisation du répertoire `abaqus/Optimisation_Topologique/`
 
-- [notes/](.) : toutes les notes et synthèses Markdown (`INDEX.md`, `00` à `07`).
+- [notes/](.) : toutes les notes et synthèses Markdown (`INDEX.md`, `00` à `08`).
 - [../modele/](../modele/) : modèle Abaqus/CAE (`Support_Batterie_TopoOpt.cae`) et fichier Tosca (`OptProcess_Support.par`).
 - [../scripts/](../scripts/) : scripts Python reproductibles (`build_model.py`, `setup_optimization.py`, extraction et figures).
 - [../resultats/](../resultats/) : données chiffrées extraites (`baseline_results.json`, `opt_summary.json`, `opt_history.csv`).
@@ -47,8 +48,9 @@ Ce dossier regroupe **toutes les notes techniques, guides, résultats et journau
 
 ## 4. Prochaines étapes (suite du pôle)
 
-1. **Choc transitoire ONU R100 (Annexe 9C)** : simulation dynamique temporelle $a_X(t)$, $a_Y(t)$ ($100\text{--}120\text{ ms}$) sur le modèle 3D **V3.1** validé (`Support_M357_Validation_3D_V31.cae`).
-2. **Synchronisation Git & soutenance** : finaliser sur `Elarfaoui-optimisation-topologique`, ouvrir la Pull Request vers `main` et préparer les planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1**.
+1. **Vérification asymptotique coque `S4R` (ou recalibrage `V3.2` `H = 85–88 mm`)** : suite à l'étude de convergence [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) (asymptote Richardson de $f_1$ à `47,7–49,5 Hz` sur `C3D10` mono-couche), vérifier $f_{1,\infty}$ sans verrouillage d'épaisseur et rehausser légèrement si nécessaire pour garantir $f_{1,\infty} > 50\text{ Hz}$.
+2. **Choc transitoire ONU R100 (Annexe 9C)** : simulation dynamique temporelle $a_X(t)$, $a_Y(t)$ ($100\text{--}120\text{ ms}$) sur le modèle 3D validé.
+3. **Synchronisation Git & soutenance** : finaliser sur `Elarfaoui-optimisation-topologique`, ouvrir la Pull Request vers `main` et préparer les planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1** + courbes de convergence.
 
 ---
 

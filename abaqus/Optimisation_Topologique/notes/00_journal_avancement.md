@@ -15,6 +15,7 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 | **2026-12-13** | Reconstruction CAO 3D CATIA V5 | Construction sérielle dans CATIA V5 (`CP1`–`CP6`), export `.CATPart`/`.stp`, 3 vues + 3 coupes 3D, rangement `notes/` | **`24,23 kg`** (**$-40,04\,\%$ vs V1**), écart volume `< 0,0002 %` | [05_cao_3d_catia_support.md](05_cao_3d_catia_support.md) |
 | **2026-12-13** | Commit Étape 1 & Validation EF 3D V3.0 | Commit `b0a14d9` + `09814f0` (`Job_Validation_3D`, `149 617 C3D10`, 6 steps) sur le STEP CATIA V3.0 | `24,23 kg`, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V3.1** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
 | **2026-12-14** | **Itération V3.1 (`H = 80 mm`, `M12`)** | Preuve plafond `h=55` (`21` pré-calculs `C1–P7–H9`), CAO CATIA V3.1 (`H8`) & EF 3D fine (`126 914 C3D10`) | **`32,03 kg` (`-20,75 %` vs V1)**, **`f1 = 52,04 Hz > 50 Hz`**, **`n >= 1,72`** R100, **`EC3 <= 0,828`** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md) |
+| **2026-12-14** | **Convergence de maillage V3.1** | `6` niveaux `C3D10` (`22 110` $\rightarrow$ `126 914` élém.), courbes & Richardson / GCI (`M1–M5_Val`) | **`EC3` convergé à `0,024 %` (`0,828`)**, `p99.9` à `106,6 MPa`, asymptote $f_1$ à `47,7–49,5 Hz` (vigilance) | [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) |
 
 ---
 
@@ -99,9 +100,19 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 
 ---
 
+### 8. 2026-12-14 — Étude de convergence de maillage V3.1 (`22k` $\rightarrow$ `127k` `C3D10`)
+- **6 niveaux complets** (`M1` à `M5_Val`, `22 110` $\rightarrow$ `126 914` éléments, `Failed = 0`) documentés dans [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) avec courbes PNG et analyse Richardson/GCI :
+  - `EC3 M12` convergé à `< 0,16 %` sur toute la plage (`Δ_M4→M5 = 0,024 %`, asymptote `0,829 <= 1,0`).
+  - `p99.9` en `ChocX` stabilisé à `106,65 MPa` (`Δ_M4→M5 = -0,63 %`).
+  - Grandeurs globales (`f1`, `u_max`, `ALLSE`) marquées par la souplesse croissante des parois minces `3–4 mm` en `C3D10` mono-couche : $f_1$ passe de `58,54` à `52,04 Hz` (asymptote Richardson `49,52 Hz` en $p=2$ sur `seed`, `47,70 Hz` en fit linéaire $\rightarrow$ vérification coque `S4R` ou recalibrage `H = 85–88 mm` recommandés).
+
+---
+
 ## Prochaines étapes à mener
 
 - [x] **Note `06` — Validation EF 3D V3.0** (`149 617 C3D10`, diagnostic complet et plan correctif V3.1).
 - [x] **Note `07` — Itération V3.1 (`H = 80 mm`, `M12`)** : validée CAO CATIA V5 (`32,03 kg`) et EF 3D fine ($f_1 = 52{,}04\text{ Hz} > 50\text{ Hz}$, $n \ge 1{,}72$ R100, `EC3 <= 0,828`).
-- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$) sur `Support_M357_Validation_3D_V31.cae`.
+- [x] **Note `08` — Étude de convergence de maillage V3.1** (`6` niveaux `22k–127k`, courbes + Richardson/GCI).
+- [ ] **Vérification asymptotique `S4R` / éventuelle `V3.2` (`H = 85–88 mm`)** pour garantir $f_{1,\infty} > 50\text{ Hz}$.
+- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$).
 - [ ] **Synchronisation Git & soutenance** : PR vers `main` et planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1**.

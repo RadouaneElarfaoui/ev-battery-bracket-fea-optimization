@@ -42,7 +42,7 @@ projet-support-batterie-ev/
 │       ├── cao/                               # Modèle CATIA V5 (.CATPart), export STEP (.stp) & captures 3D/coupes
 │       ├── validation_3d/                     # Validation EF 3D V3.0 (C3D10) du STEP CATIA (modele/, scripts/, resultats/, images/)
 │       ├── validation_3d_v31/                 # Validation EF 3D V3.1 validée (H=80mm, M12) (modele/, scripts/, resultats/, images/)
-│       └── notes/                             # Notes complètes du pôle (INDEX.md, 00 à 07 : journal, guide, choix profilé, CAO, EF 3D)
+│       └── notes/                             # Notes complètes du pôle (INDEX.md, 00 à 08 : journal, guide, choix profilé, CAO, EF 3D, convergence)
 ├── docs/                                      # TOUS les PDF, DOCX et guides (jamais dans abaqus/ ni à la racine)
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
 ├── source projet/                             # Archives sources brutes (STEP, DXF, Excel QFD, normes)
