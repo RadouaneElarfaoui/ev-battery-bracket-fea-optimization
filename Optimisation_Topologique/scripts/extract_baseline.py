@@ -7,7 +7,7 @@ import os
 import math
 from odbAccess import openOdb
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique"
 ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Baseline.odb")
 OUT_JSON = os.path.join(BASE_DIR, "resultats", "baseline_results.json")
 
@@ -26,7 +26,7 @@ for i, fr in enumerate(modal_step.frames):
     })
 
 # 2. Static steps
-for sname in ['Step_Poids', 'Step_ChocX', 'Step_ChocY']:
+for sname in ['Step_Poids', 'Step_ChocX', 'Step_ChocY', 'Step_Torsion']:
     st = odb.steps[sname]
     fr = st.frames[-1]
 

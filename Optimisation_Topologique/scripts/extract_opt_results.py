@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Extraction de l'historique d'optimisation (TOSCA_POST/*.tab) et des grandeurs
-mecaniques finales du cycle 16 (Job_Baseline_016.odb).
+mecaniques finales du dernier cycle (Job_Baseline_*.odb).
 """
 import csv
 import glob
@@ -10,7 +10,7 @@ import math
 import os
 from odbAccess import openOdb
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique"
 OPT_DIR = os.path.join(BASE_DIR, "modele", "OptProcess_Support")
 POST_DIR = os.path.join(OPT_DIR, "TOSCA_POST")
 odb_files = sorted(glob.glob(os.path.join(OPT_DIR, "SAVE.odb", "Job_Baseline_*.odb")))
@@ -29,30 +29,45 @@ def read_tab(fname):
             rows[int(parts[0])] = parts[1:]
     return rows
 
-t_obj = read_tab("001_OBJ_FUNC_REPORT_1.tab")   # obj, se_x, se_y, se_z
+t_obj = read_tab("001_OBJ_FUNC_REPORT_1.tab")   # obj, se_x, se_y, se_z[, se_tors]
 t_freq = read_tab("002_CONSTR_VAL_REPORT_1.tab") # target, f1_Hz
 t_vol = read_tab("003_CONSTR_VAL_REPORT_1.tab")  # target, vol_frac
-t_vabs = read_tab("006_VAR_DRESP_VAL_REPORT.tab") # vol_mm3
+
+var_tabs = sorted(glob.glob(os.path.join(POST_DIR, "*_VAR_DRESP_VAL_REPORT.tab")))
+t_vabs = None
+for vt in var_tabs:
+    rows = read_tab(os.path.basename(vt))
+    if rows:
+        first_vals = next(iter(rows.values()))
+        if first_vals and first_vals[0] > 1.0e6:
+            t_vabs = rows
+            break
+if t_vabs is None:
+    fallback = "007_VAR_DRESP_VAL_REPORT.tab" if os.path.exists(os.path.join(POST_DIR, "007_VAR_DRESP_VAL_REPORT.tab")) else "006_VAR_DRESP_VAL_REPORT.tab"
+    t_vabs = read_tab(fallback)
 
 cycles = sorted(t_obj.keys())
 history = []
 with open(HIST_CSV, 'w', newline='') as f:
     w = csv.writer(f)
-    w.writerow(["cycle", "objective", "SE_X_Nmm", "SE_Y_Nmm", "SE_Z_Nmm",
+    w.writerow(["cycle", "objective", "SE_X_Nmm", "SE_Y_Nmm", "SE_Z_Nmm", "SE_Tors_Nmm",
                 "f1_Hz", "vol_fraction", "vol_mm3", "mass_support_kg"])
     for c in cycles:
-        obj, sex, sey, sez = t_obj[c]
+        vals_obj = t_obj[c]
+        obj, sex, sey, sez = vals_obj[:4]
+        setors = vals_obj[4] if len(vals_obj) >= 5 else 0.0
         f1 = t_freq[c][1]
         vfrac = t_vol[c][1]
         vmm3 = t_vabs[c][0]
         mass_kg = vmm3 * 2.70e-9 * 1000.0
-        row = [c, round(obj, 6), round(sex, 3), round(sey, 3), round(sez, 3),
+        row = [c, round(obj, 6), round(sex, 3), round(sey, 3), round(sez, 3), round(setors, 3),
                round(f1, 3), round(vfrac, 5), round(vmm3, 1), round(mass_kg, 2)]
         w.writerow(row)
         history.append({
             "cycle": c, "objective": row[1], "SE_X_Nmm": row[2],
-            "SE_Y_Nmm": row[3], "SE_Z_Nmm": row[4], "f1_Hz": row[5],
-            "vol_fraction": row[6], "vol_mm3": row[7], "mass_support_kg": row[8]
+            "SE_Y_Nmm": row[3], "SE_Z_Nmm": row[4], "SE_Tors_Nmm": row[5],
+            "f1_Hz": row[6], "vol_fraction": row[7], "vol_mm3": row[8],
+            "mass_support_kg": row[9]
         })
 
 # Inspect final cycle ODB
@@ -86,7 +101,9 @@ for k in odb.rootAssembly.nodeSets.keys():
         break
 
 step_res = {}
-for sname in ['Step_Poids', 'Step_ChocX', 'Step_ChocY']:
+for sname in ['Step_Poids', 'Step_ChocX', 'Step_ChocY', 'Step_Torsion']:
+    if sname not in odb.steps:
+        continue
     st = odb.steps[sname]
     fr = st.frames[-1]
     rf_sum = [0.0, 0.0, 0.0]

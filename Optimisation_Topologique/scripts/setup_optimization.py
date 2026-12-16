@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
 """
-Configuration de l'optimisation topologique monobloc (avec appui central Set_Centre)
+Configuration de l'optimisation topologique monobloc (Methode C : reequilibrage + torsion + cadre fige)
 pour le support batterie M357 et generation de OptProcess_Support.par.
 """
+import json
 import os
 from abaqus import mdb, openMdb
 from abaqusConstants import *
 import optimization
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique"
 WORK_DIR = os.path.join(BASE_DIR, "modele")
 CAE_PATH = os.path.join(WORK_DIR, "Support_Batterie_TopoOpt.cae")
+BASE_JSON = os.path.join(BASE_DIR, "resultats", "baseline_results.json")
 LOG_OUT = os.path.join(BASE_DIR, "resultats", "setup_opt_log.txt")
 
 os.chdir(WORK_DIR)
@@ -47,6 +49,10 @@ task.SingleTermDesignResponse(
     stepOptions=(('Step_Poids', '', 1, 1),)
 )
 task.SingleTermDesignResponse(
+    name='DR_SE_Tors', identifier='STRAIN_ENERGY', operation=SUM,
+    stepOptions=(('Step_Torsion', '', 1, 1),)
+)
+task.SingleTermDesignResponse(
     name='DR_Volume', identifier='VOLUME', operation=SUM
 )
 task.SingleTermDesignResponse(
@@ -54,11 +60,19 @@ task.SingleTermDesignResponse(
     stepOptions=(('Step_Modal', '', 1, 1),)
 )
 
-# 3. Objective Function : 35% Choc X (28g), 35% Choc Y (15g), 30% Poids/Flexion Z
-# Normalises par ALLSE de Job_Baseline (45mm + appui central)
-w_x = 0.35 / 2221.746
-w_y = 0.35 / 506.397
-w_z = 0.30 / 153.908
+# 3. Objective Function : 30% Choc X (28g), 30% Choc Y (15g), 20% Poids/Flexion Z, 20% Torsion
+# Normalises par ALLSE de baseline_results.json
+with open(BASE_JSON, 'r') as f:
+    _base = json.load(f)
+se_x0 = float(_base['steps']['Step_ChocX']['ALLSE_Nmm'])
+se_y0 = float(_base['steps']['Step_ChocY']['ALLSE_Nmm'])
+se_z0 = float(_base['steps']['Step_Poids']['ALLSE_Nmm'])
+se_t0 = float(_base['steps']['Step_Torsion']['ALLSE_Nmm'])
+
+w_x = 0.30 / se_x0
+w_y = 0.30 / se_y0
+w_z = 0.20 / se_z0
+w_t = 0.20 / se_t0
 
 task.ObjectiveFunction(
     name='Obj_Rigidite_MultiCas',
@@ -66,15 +80,16 @@ task.ObjectiveFunction(
         (OFF, 'DR_SE_X', w_x, 0.0, ''),
         (OFF, 'DR_SE_Y', w_y, 0.0, ''),
         (OFF, 'DR_SE_Z', w_z, 0.0, ''),
+        (OFF, 'DR_SE_Tors', w_t, 0.0, ''),
     ),
     target=MINIMIZE
 )
 
-# 4. Contraintes : Volume <= 25% du plein ET f1 >= 50 Hz
+# 4. Contraintes : Volume <= 32% du plein ET f1 >= 50 Hz
 task.OptimizationConstraint(
     name='Const_Volume',
     designResponse='DR_Volume',
-    restrictionValue=0.25,
+    restrictionValue=0.32,
     restrictionMethod=RELATIVE_LESS_THAN_EQUAL
 )
 task.OptimizationConstraint(
@@ -110,7 +125,7 @@ optProc = mdb.OptimizationProcess(
     task='Opt_Support_Treillis',
     prototypeJob='Job_Baseline',
     maxDesignCycle=35,
-    description='Optimisation topologique 2.5D treillis monobloc (25% vol, f1 >= 50 Hz)'
+    description='Optimisation topologique 2.5D treillis monobloc Methode C (32% vol, f1 >= 50 Hz)'
 )
 optProc.Job(name='Job_Baseline', model='Model-1', numCpus=2, numDomains=2)
 

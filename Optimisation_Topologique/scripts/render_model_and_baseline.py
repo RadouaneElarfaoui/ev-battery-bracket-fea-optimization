@@ -4,7 +4,7 @@ from abaqus import mdb, openMdb, session
 from abaqusConstants import *
 import visualization
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique"
 CAE_PATH = os.path.join(BASE_DIR, "modele", "Support_Batterie_TopoOpt.cae")
 ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Baseline.odb")
 IMG_DIR = os.path.join(BASE_DIR, "images")

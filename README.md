@@ -40,12 +40,16 @@ projet-support-batterie-ev/
 │   ├── V1_Simulation_Initiale/                  # V1 : simulation initiale (dimensions d'origine — Farid El Abisisi)
 │   ├── V2_Structure_Renforcee_Grille_130mm/     # V2 : structure renforcée, grille 130 mm (Farid El Abisisi)
 │   └── V3_Structure_Renforcee_130mm/            # V3 : parois renforcées 130 mm + études de convergence (Farid El Abisisi)
-├── Optimisation_Topologique/                    # Optimisation topologique (Radouane Elarfaoui)
+├── Optimisation_Topologique/                    # Optimisation topologique, CAO CATIA & validation 3D (Radouane Elarfaoui)
+│   ├── cao/                                     # CATIA V5 (.CATPart), STEP V3.0 (24,23 kg) & V3.1 S9_Sweet_H80 (31,99 kg)
 │   ├── modele/                                  # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
 │   ├── scripts/                                 # Scripts Python reproductibles (build, Tosca, extraction, rendus)
 │   ├── images/                                  # Captures Abaqus/CAE & courbes de convergence
 │   ├── resultats/                               # JSON & CSV extraits
-│   └── guide_optimisation_topologique_abaqus.md
+│   ├── validation_3d/                           # Validation EF 3D C3D10 de la V3.0
+│   ├── validation_3d_v31/                       # Validation EF 3D C3D10 & convergence 6 niveaux V3.1 (S9_Sweet_H80)
+│   └── notes/                                   # Notes complètes (00 à 08 + INDEX.md)
+├── notes/                                       # Base mémoire globale interconnectée (.md)
 ├── Rapports/                                    # Tous les PDF, DOCX et guides documentaires du projet
 ├── source projet/                               # Archives sources brutes (STEP, DXF, Excel QFD, normes)
 ├── README.md
@@ -60,7 +64,8 @@ projet-support-batterie-ev/
 | **V1 — Simulation initiale** | [Simulations/V1_Simulation_Initiale/](Simulations/V1_Simulation_Initiale/) | Farid El Abisisi | [Modèle CAE initial](Simulations/V1_Simulation_Initiale/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) aux **dimensions d'origine** |
 | **V2 — Structure renforcée** | [Simulations/V2_Structure_Renforcee_Grille_130mm/](Simulations/V2_Structure_Renforcee_Grille_130mm/) | Farid El Abisisi | [Modèle CAE renforcé](Simulations/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_4_Cas.cae) (grille 130 mm) |
 | **V3 — Parois renforcées 130 mm** | [Simulations/V3_Structure_Renforcee_130mm/](Simulations/V3_Structure_Renforcee_130mm/) | Farid El Abisisi | [Modèle CAE V3](Simulations/V3_Structure_Renforcee_130mm/M357_Grille_130mm_Parois_Renforcees.cae) et études de convergence (`Convergence_Locale_10_5_3_2mm/`, `Convergence_M1_17p75mm/`) |
-| **Optimisation topologique** | [Optimisation_Topologique/](Optimisation_Topologique/) | Radouane Elarfaoui | Tout le pôle optimisation : [modèle `.cae` & `.par`](Optimisation_Topologique/modele/), [scripts](Optimisation_Topologique/scripts/), [images](Optimisation_Topologique/images/), [résultats](Optimisation_Topologique/resultats/) et [guide pas à pas](Optimisation_Topologique/guide_optimisation_topologique_abaqus.md) |
+| **Optimisation topologique & V3.1** | [Optimisation_Topologique/](Optimisation_Topologique/) | Radouane Elarfaoui | Tosca (`f1 = 59,27 Hz`), CAO CATIA V3.0 (`24,23 kg`) & **V3.1 `S9_Sweet_H80` (`31,99 kg`, `f1 = 56,91 Hz`, `n >= 1,99`, `EC3 = 0,789`)** — [index des notes](Optimisation_Topologique/notes/INDEX.md) |
+| **Mémoire projet (`notes/`)** | [notes/](notes/INDEX.md) | Équipe M357 | Base de connaissances interconnectée et [journal des décisions](notes/decisions-et-soutenance.md) |
 | **CAO & variantes** | *(à venir sur `Arkhis-cao-variantes`)* | Arkhis M'hammed | CAO paramétrée et reconstruction des variantes |
 
 ### 2. Rapports et sources (`Rapports/` et `source projet/`)

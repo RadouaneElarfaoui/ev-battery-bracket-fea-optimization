@@ -11,7 +11,7 @@ from abaqusConstants import *
 import visualization
 import displayGroupOdbToolset as dgo
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique"
 SAVE_DIR = os.path.join(BASE_DIR, "modele", "OptProcess_Support", "SAVE.odb")
 IMG_DIR = os.path.join(BASE_DIR, "images")
 LOG_FILE = os.path.join(BASE_DIR, "resultats", "render_opt_log.txt")

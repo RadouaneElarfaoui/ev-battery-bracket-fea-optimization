@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\abaqus\Optimisation_Topologique"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique"
 HIST_CSV = os.path.join(BASE_DIR, "resultats", "opt_history.csv")
 OUT_PNG = os.path.join(BASE_DIR, "images", "etape9_courbes_convergence.png")
 
@@ -38,9 +38,9 @@ ax1.legend(loc='upper right', fontsize=9.5)
 # 2. Fraction volumique (%)
 ax2 = axes[1]
 ax2.plot(cycles, vfrac, 's-', color='#2ca02c', linewidth=2.2, markersize=5, label='Fraction volumique (%)')
-ax2.axhline(25.0, color='#d62728', linestyle='--', linewidth=1.6, label='Contrainte cible max = 25,0 %')
+ax2.axhline(32.0, color='#d62728', linestyle='--', linewidth=1.6, label='Contrainte cible max = 32,0 %')
 ax2.set_ylabel('Volume conserve (%)', fontsize=11, fontweight='bold')
-ax2.set_ylim(10.0, 30.0)
+ax2.set_ylim(15.0, 40.0)
 ax2.grid(True, linestyle='--', alpha=0.5)
 ax2.legend(loc='lower right', fontsize=9.5)
 
