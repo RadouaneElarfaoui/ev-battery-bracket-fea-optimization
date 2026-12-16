@@ -14,7 +14,7 @@ Ce fichier définit les règles officielles du dépôt **`projet-support-batteri
 
 ## 2. Organisation des branches et des dossiers (« Chacun sa branche, chacun sa zone »)
 
-Les noms officiels des membres et leurs responsabilités sont issus du document de cadrage (`Rapports/M357_Cadrage_Sujet3_Version_finale (2).pdf`) :
+Les noms officiels des membres et leurs responsabilités sont issus du document de cadrage (`Rapports/05 - Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf`) :
 
 | Membre | Branche personnelle | Dossiers dont il est propriétaire | Rôle |
 | :--- | :--- | :--- | :--- |
@@ -31,7 +31,7 @@ Ne jamais casser cette séparation :
 
 ```text
 projet-support-batterie-ev/
-├── CAO/                                       # Fichiers CAO (.step) de V1, V2, V3 et Plans_Techniques_DXF_PDF/
+├── CAO/                                       # 01_Modeles_STEP_V1_V2_V3/, 02_SolidWorks_Modeles_et_Plans/, 03_Plans_Techniques_DXF_PDF/, 04_CATIA_V31_Renforcee_H90/
 ├── Simulations/                               # Toutes les simulations Abaqus (.cae & .odb, 1 dossier par version)
 │   ├── V1_Simulation_Initiale/                # V1 : dimensions initiales (Farid El Abisisi)
 │   ├── V2_Structure_Renforcee_Grille_130mm/   # V2 : structure renforcée, grille 130 mm (Farid El Abisisi)
@@ -45,9 +45,9 @@ projet-support-batterie-ev/
 │   ├── validation_3d/                         # Validation EF 3D C3D10 V3.0
 │   ├── validation_3d_v31/                     # Validation EF 3D C3D10 & convergence 6 niveaux V3.1
 │   └── notes/                                 # Notes complètes (00 à 08 + INDEX.md)
-├── Rapports/                                  # TOUS les PDF, DOCX et guides (jamais dans Simulations/ ni à la racine)
+├── Rapports/                                  # 01 à 06 : rapports finaux, soutenance (Presentation_Finale/), conception, guides Abaqus, cadrage, captures
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
-├── source projet/                             # Archives sources brutes (STEP, DXF, Excel QFD, normes)
+├── source projet/                             # 01_Choix_Materiaux_Granta_QFD/, 02_Cadrage_et_Normes/, 03_CAO_Sources_Initiales/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── agent.md
@@ -88,7 +88,7 @@ projet-support-batterie-ev/
   GIT_LFS_SKIP_SMUDGE=1 git merge origin/main
   ```
 
-*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/RESTAURER_RESULTAT_ABAQUS.md](Rapports/RESTAURER_RESULTAT_ABAQUS.md).)*
+*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/04 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/04%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md).)*
 
 ### Commandes standard — Envoyer mon travail (`ma branche` → GitHub → `main`)
 
