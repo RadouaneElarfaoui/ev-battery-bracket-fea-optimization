@@ -49,7 +49,6 @@ Desktop.ini
 
 # --- Fichiers lourds locaux, doublons et temporaires ---
 *.inp
-_Local_Non_Sync/
 tmp/
 Comparaison_K1_K2_K3_CAE_ODB/
 Convergence_K3_Fichiers_Complets/
