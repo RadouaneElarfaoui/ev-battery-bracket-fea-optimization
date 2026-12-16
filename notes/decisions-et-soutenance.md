@@ -1,7 +1,7 @@
 ---
 type: journal-decisions
 tags: [soutenance, decisions, justifications, tosca, abaqus]
-derniere_maj: 2026-12-14
+derniere_maj: 2026-12-16
 liens:
   - INDEX.md
   - cahier-des-charges.md
@@ -60,13 +60,20 @@ liens:
   - Ajouter des **goussets/platines de nœuds (`4–6 mm`)** à `Set_Centre`, `B1–B6` et `A1–A6`, une **traverse médiane / entretoisement sous `Set_Centre`–`A2–A5`** ou un épaississement local `t = 5–6 mm` des bras internes afin de remonter **$f_1 > 50\text{ Hz}$** tout en restant **`<= 27–28 kg`** (très sous la cible `34,35 kg`).
   - Passer les fixations châssis `B1–B6` en **`M12 cl. 10.9`** (ratio combiné abaissé à `0,828 <= 1,0`) si la sollicitation simultanée `28g X + 15g Y` est retenue au cahier des charges.
 
-## 9. Itération V3.1 validée (`H = 80 mm`, `Al 6010-T6`, `M12 cl. 10.9`)
-- **Rapport complet** : [07_iteration_v31_cao_validation_3d.md](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md) (`Job_Validation_3D_V31`, `126 914` `C3D10`, `227 594` nœuds).
-- **Preuve du plafond `55 mm`** : 12 pré-calculs `C3D10` (`C1–C5`, `P0–P7`) ont démontré que même un treillis V3.0 100 % plein de `55 mm` (`90,64 kg`) plafonne à `53,10 Hz` (et les treillis creux sous `34,35 kg` à `48–49 Hz`), justifiant une **rehausse modérée à `80,0 mm`** (`-38,5 %` plus compact que V2 `130 mm`).
-- **Résultats V3.1 (`H8`)** :
-  - **Masse** : **`32,03 kg`** (**`-20,75 %` vs V1 `40,41 kg`**, `-2,22 kg` vs V2 `34,25 kg`), vérifiée à `+0,0012 %` entre oracle, CATIA V5 (`11 861 523 mm³`) et Abaqus ;
-  - **Modal** : **$f_1 = 52{,}04\text{ Hz} > 50{,}0\text{ Hz}$** (`94,8 %` de masse effective en $Z$, contre `34,04 Hz` en V3.0) ;
-  - **Statique, boulonnerie & convergence maillage** : $u_{\max} = 1{,}248\text{ mm}$ (`28g X`) et `1,718 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ; $\sigma_{VM,\max} = 210{,}59\text{ MPa}$ (`n = 1,72 >= 1,5`) en `28g X` (`p99.9 = 106,6 MPa`) ; **vis `M12 cl. 10.9` `B1–B6` conformes EC3 dans tous les cas (`max = 0,828 <= 1,0` en `Step_Combine`)**. L'étude de convergence sur 6 maillages (`22k–127k` `C3D10`, [08_etude_convergence_maillage_v31.md](../abaqus/Optimisation_Topologique/notes/08_etude_convergence_maillage_v31.md)) confirme la convergence immédiate de `EC3` (`GCI = 0,09 %`) et de `p99.9` (`-0,63 %`), tout en signalant que l'asymptote Richardson de $f_1$ (`47,7–49,5 Hz`) justifie une vérification coque `S4R` ou une légère rehausse à `85–88 mm`.
+## 9. Itération V3.1 reconstruite (`S9_Sweet_H80`, 4 renforts d'angle, `Al 6010-T6`, `M12 cl. 10.9`)
+- **Rapport complet** : [07_iteration_v31_cao_validation_3d.md](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md) (`Job_Validation_3D_V31`, `104 193` `C3D10`, `186 829` nœuds).
+- **Preuve du plafond `55 mm` et refonte suivant le croquis** : 12 pré-calculs `C3D10` (`C1–C5`, `P0–P7`) ont prouvé qu'un treillis `55 mm` 100 % plein (`90,64 kg`) plafonne à `53,10 Hz` (et les treillis creux sous `34,35 kg` à `48–49 Hz`), justifiant `H = 80,0 mm` (`-38,5 %` vs V2 `130 mm`). L'audit asymptotique hybride (`S4R+C3D4`) de la 1ʳᵉ V3.1 (`H8`) ayant révélé `f1_hyb = 46,894 Hz < 50 Hz` et un pic local Combiné à `245,9 MPa`, la V3.1 a été **reconstruite (`S9_Sweet_H80`)** avec **4 contrefiches d'angle (`44 mm`)** fidèles au croquis et au treillis Tosca, `tf = 4,3 mm`, `col = 76 mm`, `w_side = 36 mm` et bossages `A R20 / B R26`.
+- **Résultats V3.1 (`S9_Sweet_H80`) — 100 % conformes** :
+  - **Masse** : **`31,9902 kg`** (**`-20,84 %` vs V1 `40,41 kg`**, `-2,26 kg` vs V2 `34,25 kg`, `-2,36 kg` vs V3.0), vérifiée à `+0,0028 %` entre oracle, CATIA V5 (`11 848 266 mm³`) et STEP Abaqus (`11 848 228 mm³`) ;
+  - **Modal** : **$f_{1,\text{C3D10}} = 56{,}906\text{ Hz} > 50\text{ Hz}$**, asymptote Richardson $p=2$ à `52,42–55,38 Hz`, **et vérification continue hybride `S4R+C3D4` à `50,095 Hz` brut / `51,243 Hz` calibré $> 50\text{ Hz}$** ;
+  - **Statique, boulonnerie & convergence maillage** : $u_{\max} = 0{,}7488\text{ mm}$ (`28g X`) et `0,8219 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ; $\sigma_{\text{VM,max}} = 175{,}91\text{ MPa}$ ($n = 2{,}058$) en Choc X et `181,57 MPa` (**$n_{\text{global}} = 1{,}994 \ge 1{,}50$**) en `Step_Combine` (`p99.9 = 89,38 MPa < ZAT`, $n_{p99,9} = 4{,}05$) ; **vis `M12 cl. 10.9` `B1–B6` conformes EC3 dans tous les cas (`max = 0,7893 <= 1,0` en `Step_Combine`)**. L'étude de convergence sur 6 maillages (`20k–104k C3D10`, [08_etude_convergence_maillage_v31.md](../abaqus/Optimisation_Topologique/notes/08_etude_convergence_maillage_v31.md)) confirme des variations `M4 -> M5_Val` toutes `< 1,6 %` (`EC3 GCI = 0,28 %`).
+
+| Version | Masse | $f_1$ modal | $u_{\max}$ Combine | $\sigma_{\max}$ Combine ($n$) | EC3 vis Combine | Conformité globale |
+| :--- |---:|---:|---:|---:|---:|:---:|
+| **V1** (grille initiale) | `40,41 kg` | — | `2,87 mm` *(28g X)* | `130,7 MPa` ($2{,}77$) | — | Référence |
+| **V2** (grille `130 mm`) | `34,25 kg` | — | — | — | — | Référence allégée (`-15,2 %`) |
+| **V3.0** (`RHS 56×55×4`) | `24,23 kg` | `34,04 Hz` *(<50)* | `2,13 mm` | `357,7 MPa` ($1{,}01$) | `1,203` (`M10`) | Diagnostique |
+| **V3.1 `S9_Sweet_H80`** | **`31,99 kg`** | **`56,91 Hz`** *(`50,1–51,2` hyb.)* | **`0,82 mm`** | **`181,6 MPa` ($1{,}994$)** | **`0,789` (`M12`)** | **✅ 100 % CONFORME** |
 
 ## Journal des ajouts
 - **2026-12-03** : Compilation des décisions de modélisation et des arguments clés pour l'oral.
@@ -76,7 +83,8 @@ liens:
 - **2026-12-07** : Choix final du profilé CAO 3D pour l'Option 2 Méthode C ([04_choix_profil_cao_3d.md](../abaqus/Optimisation_Topologique/notes/04_choix_profil_cao_3d.md)) : sélection du **`RHS 56 × 55 × 4,0 mm`** ($24{,}85\text{--}25{,}26\text{ kg}$, $-37{,}5\text{ à }-38{,}5\,\%$ vs V1, entretoises `OD 20 / ID 11 mm`) devant le bi-chambre `2Cell 56×55×3,5+w3,0` ($26{,}56\text{ kg}$, Classe 1 EC9), et option allégée 2 sections ($22{,}09\text{ kg}$).
 - **2026-12-13** : Reconstruction CAO 3D réalisée dans CATIA V5 et documentée dans le répertoire dédié ([05_cao_3d_catia_support.md](../abaqus/Optimisation_Topologique/notes/05_cao_3d_catia_support.md)) : solide creux `RHS 56 × 55 × 4,0 mm` (`8 973 982,59 mm³`, `24,23 kg`, `-40,04 %` vs V1), export STEP `BREP_WITH_VOIDS`, captures 3D et vues en coupe `Z=0` / `X=0` ; création de [abaqus/Optimisation_Topologique/notes/INDEX.md](../abaqus/Optimisation_Topologique/notes/INDEX.md).
 - **2026-12-13** : Commit Étape 1 (`b0a14d9`) puis validation EF 3D Abaqus (`C3D10`, `149 617` éléments) documentée dans [06_validation_ef_3d_abaqus.md](../abaqus/Optimisation_Topologique/notes/06_validation_ef_3d_abaqus.md) : masse `24,23 kg` et $u_{\max} \le 2{,}133\text{ mm}$ confirmés, mais $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, pics locaux `B2`/`B5` (`298,6`/`357,7 MPa`) et `EC3 = 1,203` en `Step_Combine` sur M10 $\rightarrow$ ajout de la Section 8 avec plan correctif **V3.1** (goussets `4–6 mm`, traverse/renforts `<= 27–28 kg`, `M12 cl. 10.9`).
-- **2026-12-14** : Commit Étape 2 (`09814f0`), preuve physique du plafond `h = 55 mm` (`21` pré-calculs `C1–P7–H9`), validation complète **V3.1 (`H8`, `H = 80 mm`, `M12`)** ([07_iteration_v31_cao_validation_3d.md](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md), commit `b9a8710`) puis étude de convergence de maillage 6 niveaux (`22k–127k` `C3D10`, courbes + Richardson/GCI dans [08_etude_convergence_maillage_v31.md](../abaqus/Optimisation_Topologique/notes/08_etude_convergence_maillage_v31.md)).
+- **2026-12-14** : Commit Étape 2 (`09814f0`), preuve physique du plafond `h = 55 mm` (`21` pré-calculs `C1–P7–H9`), 1ʳᵉ validation V3.1 `H8` (`b9a8710`) & convergence (`fda2d11`).
+- **2026-12-16** : Audit continu hybride `S4R+C3D4` sur `H8` (`f1_hyb = 46,89 Hz < 50 Hz`), pré-dimensionnement `S0..S10` et **refonte complète de la V3.1 selon le croquis à 4 renforts d'angle (`S9_Sweet_H80`)** : reconstruction CATIA V5 (`31,9902 kg`), audit STEP, validation 3D (`104 193 C3D10`, $f_1 = 56{,}91\text{ Hz}$, hybride `50,10–51,24 Hz`, $n \ge 1{,}994$ dans tous les 5 cas, `EC3 = 0,789`), convergence 6 niveaux (< 1,6 % de variation `M4 -> M5_Val`) dans [07_iteration_v31_cao_validation_3d.md](../abaqus/Optimisation_Topologique/notes/07_iteration_v31_cao_validation_3d.md) et [08_etude_convergence_maillage_v31.md](../abaqus/Optimisation_Topologique/notes/08_etude_convergence_maillage_v31.md).
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)

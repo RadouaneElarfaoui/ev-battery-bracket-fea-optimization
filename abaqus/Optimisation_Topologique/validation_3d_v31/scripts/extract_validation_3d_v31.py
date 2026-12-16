@@ -84,7 +84,7 @@ else:
     m_supp_kg = m_supp_from_rf_kg
 
 res = {
-    "version": "V3.1 (H8 : RHS 56x80, tw=3.0, tf=4.0, col=72, hub R50, boss R26, M12 B1-B6)",
+    "version": "V3.1 (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, hub R55/R50, boss A R20 / B R26, M12 B1-B6)",
     "status_completed": sta_completed,
     "bolt_spec_chassis": BOLT_SPEC,
     "mesh": {

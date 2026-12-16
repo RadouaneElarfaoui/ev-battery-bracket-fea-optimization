@@ -14,8 +14,8 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 | **2026-12-07** | Choix scientifique du profilé | Étude comparative 7 familles / 59 géométries (RDM, Bredt, Ashby, EC9, ZAT, écrasement M10, matrice 100 %) | **`RHS 56 × 55 × 4,0 mm`** retenu (`85,0 %`, entretoises `OD20/ID11`) | [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md) |
 | **2026-12-13** | Reconstruction CAO 3D CATIA V5 | Construction sérielle dans CATIA V5 (`CP1`–`CP6`), export `.CATPart`/`.stp`, 3 vues + 3 coupes 3D, rangement `notes/` | **`24,23 kg`** (**$-40,04\,\%$ vs V1**), écart volume `< 0,0002 %` | [05_cao_3d_catia_support.md](05_cao_3d_catia_support.md) |
 | **2026-12-13** | Commit Étape 1 & Validation EF 3D V3.0 | Commit `b0a14d9` + `09814f0` (`Job_Validation_3D`, `149 617 C3D10`, 6 steps) sur le STEP CATIA V3.0 | `24,23 kg`, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V3.1** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
-| **2026-12-14** | **Itération V3.1 (`H = 80 mm`, `M12`)** | Preuve plafond `h=55` (`21` pré-calculs `C1–P7–H9`), CAO CATIA V3.1 (`H8`) & EF 3D fine (`126 914 C3D10`) | **`32,03 kg` (`-20,75 %` vs V1)**, **`f1 = 52,04 Hz > 50 Hz`**, **`n >= 1,72`** R100, **`EC3 <= 0,828`** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md) |
-| **2026-12-14** | **Convergence de maillage V3.1** | `6` niveaux `C3D10` (`22 110` $\rightarrow$ `126 914` élém.), courbes & Richardson / GCI (`M1–M5_Val`) | **`EC3` convergé à `0,024 %` (`0,828`)**, `p99.9` à `106,6 MPa`, asymptote $f_1$ à `47,7–49,5 Hz` (vigilance) | [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) |
+| **2026-12-14** | Itération V3.1 (`H8` initiale, `M12`) | Preuve plafond `h=55` (`21` pré-calculs `C1–P7–H9`), 1ʳᵉ CAO `H8` & convergence `6` niveaux | `32,03 kg`, `EC3 = 0,828`, mais pic Combiné `245,9 MPa` (`n=1,472`) & $f_{1,\text{hyb}} = 46{,}89\text{ Hz} < 50\text{ Hz}$ | *(remplacée le 2026-12-16)* |
+| **2026-12-16** | **Refonte V3.1 (`S9_Sweet_H80`, 4 renforts)** | Pré-dim. `S0..S10`, reconstruction **CATIA V5**, audit STEP, validation 3D (`104 193 C3D10`) & convergence `6` niveaux | **`31,99 kg`**, **$f_1 = 56,91\text{ Hz}$** (*hybride* `50,10–51,24 Hz`), **$n_{\min} = 1,994 \ge 1,5$**, **`EC3 = 0,789 <= 1`** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md), [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) |
 
 ---
 
@@ -108,11 +108,26 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 
 ---
 
+### 9. 2026-12-16 — Refonte V3.1 selon croquis utilisateur (`S9_Sweet_H80`, 4 renforts d'angle) : 100 % conforme
+- **Diagnostic asymptotique initial sur `H8` & décision de refonte** :
+  - L'étude de convergence continue hybride (`S4R` + noyaux `C3D4`, `13 499 S4R + 80 598 C3D4`) a confirmé que l'ancienne `V3.1 H8` avait une fréquence continue réelle $f_{1,\text{hyb}} = 46{,}894\text{ Hz} < 50\text{ Hz}$ ainsi qu'un pic local à `245,9 MPa` ($n = 1{,}472 < 1{,}50$) en `Step_Combine`.
+  - Conformément au souhait de l'utilisateur de **refaire la V3.1 sans créer de V3.2** en suivant plus fidèlement le treillis filtré Tosca et son croquis (**4 contrefiches d'angle**), une campagne de 10 variantes (`S1..S10` + calibration `S0_Ref_H8`) a sélectionné **`S9_Sweet_H80`** (`H = 80 mm`, `tw = 3,0`, `tf = 4,3`, `w_side = 36`, `w_rail = 56`, `w_col = 76`, `w_diag = 56`, `4 × w_brace = 44 mm`, noyau `R55/R50`, bossages `A R20 / B R26`).
+- **Reconstruction CATIA V5 & audit STEP** :
+  - Reconstruction sérielle complète `CP1..CP6` dans CATIA V5 (`+0,00277 %` vs oracle) ; [Support_Batterie_M357_V3_1_Renforce.CATPart](../cao/Support_Batterie_M357_V3_1_Renforce.CATPart) & `.stp` vérifiés sous Abaqus (`1 cell`, `11 848 228,29 mm³`, **`31,9902 kg`**, `COG = (0,0,0)`), avec 6 captures 3D et coupes `Z=0`/`X=0`.
+- **Validation EF 3D fine ([07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md))** (`Job_Validation_3D_V31`, **`104 193 C3D10`**, `Failed = 0`, `R_PAD_A = 22,0 mm`) :
+  - **$M = 31{,}9902\text{ kg}$** (`-20,84 %` vs V1 `40,41 kg`, `-2,36 kg` vs V3.0) ;
+  - **$f_{1,\text{C3D10}} = 56{,}906\text{ Hz}$** (`+13,8 %` au-dessus de `50 Hz`) et **$f_{1,\text{hyb}} = 50{,}095\text{ Hz}$ brut / `51,243 Hz` calibré $> 50\text{ Hz}$** ;
+  - **$n_{\text{global}} \ge 1{,}994 \ge 1{,}50$ dans TOUS les 5 cas** (`2,058` en Choc X, `6,159` en Choc Y, `4,608` en Torsion, **`1,994` en `Step_Combine`** avec $\sigma_{\max} = 181{,}57\text{ MPa}$ et $\sigma_{p99,9} = 89{,}38\text{ MPa}$) ;
+  - $U_{\max} = 0{,}7488\text{ mm}$ (`ChocX`) / `0,8219 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ; **`EC3 M12 <= 0,7893 <= 1,000`** (`B1`).
+- **Convergence de maillage 6 niveaux ([08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md))** (`20 371` $\rightarrow$ `104 193 C3D10`, `Failed = 0`) :
+  - Variations `M4 -> M5_Val` `< 1,6 %` (`|Δf1| = 0,75 %`, `|ΔU| = 0,74 %`, `|ΔEC3| = 0,06 %`) ; **toutes les asymptotes Richardson `C3D10` ($52{,}42\text{--}55{,}38\text{ Hz}$) et continue hybride ($50{,}10\text{--}51{,}24\text{ Hz}$) restent $> 50\text{ Hz}$**.
+
+---
+
 ## Prochaines étapes à mener
 
 - [x] **Note `06` — Validation EF 3D V3.0** (`149 617 C3D10`, diagnostic complet et plan correctif V3.1).
-- [x] **Note `07` — Itération V3.1 (`H = 80 mm`, `M12`)** : validée CAO CATIA V5 (`32,03 kg`) et EF 3D fine ($f_1 = 52{,}04\text{ Hz} > 50\text{ Hz}$, $n \ge 1{,}72$ R100, `EC3 <= 0,828`).
-- [x] **Note `08` — Étude de convergence de maillage V3.1** (`6` niveaux `22k–127k`, courbes + Richardson/GCI).
-- [ ] **Vérification asymptotique `S4R` / éventuelle `V3.2` (`H = 85–88 mm`)** pour garantir $f_{1,\infty} > 50\text{ Hz}$.
-- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$).
-- [ ] **Synchronisation Git & soutenance** : PR vers `main` et planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1**.
+- [x] **Note `07` — V3.1 reconstruite (`S9_Sweet_H80`, 4 renforts d'angle, `M12`)** : **100 % conforme** (`31,99 kg`, `f1 = 56,91 Hz`, `f1_hyb > 50 Hz`, `n >= 1,994`, `EC3 <= 0,789`).
+- [x] **Note `08` — Étude de convergence V3.1 & asymptote hybride** (`6` niveaux `20k–104k C3D10` + référence hybride continue `S4R+C3D4`).
+- [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$) sur le modèle 3D validé.
+- [ ] **Synchronisation Git & soutenance** : commit & push sur `Elarfaoui-optimisation-topologique` (quand demandé), PR vers `main` et planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1**.

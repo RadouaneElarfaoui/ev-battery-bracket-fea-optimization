@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Construction du modele EF 3D solide de validation V3.1 (CATIA STEP -> Abaqus C3D10)
-Support de batterie M357 V3.1 (RHS 56 x 80, tw=3.0 mm, tf=4.0 mm, col=72 mm,
-noyau plein R50, 12 bossages R26, B1..B6 en M12 cl. 10.9, Al 6010-T6).
+Support de batterie M357 V3.1 (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56,
+4 renforts d'angle 44, noyau R55/R50, bossages A R20 / B R26, vis B1..B6 en M12 cl. 10.9, Al 6010-T6).
 Unites coherentes : mm - N - s - tonne - MPa
 """
 import os
@@ -55,13 +55,15 @@ PTS_B = [
     (-XB_RAD,  720.0), (0.0,  720.0), (XB_RAD,  720.0)
 ]
 PT_CENTRE = (0.0, 0.0)
-R_PAD = 22.0
+R_PAD_A = 22.0   # identique V3.0 / pre-dimensionnement (diametre rondelle M10)
+R_PAD_B = 22.0   # strictement inscrit dans r_boss_b = 26.0 mm
 R_CENTRE = 30.0
 R_BORE_A = 5.5   # M10 pack
 R_BORE_B = 6.5   # M12 cl. 10.9 chassis
 Z_TOP = 40.0
 Z_BOT = -40.0
 Z_RP = Z_TOP + 84.502  # 124.502 mm (bras de levier physique constant = 84.502 mm)
+P_TORSION_MPA = 5000.0 / (math.pi * (R_PAD_A ** 2 - R_BORE_A ** 2))
 
 # 1. IMPORT STEP
 print("Import STEP:", STEP_PATH)
@@ -77,7 +79,7 @@ p = m.PartFromGeometryFile(
 assert len(p.cells) == 1, "Expected 1 solid cell, got %d" % len(p.cells)
 mp_init = p.getMassProperties()
 vol_init = float(mp_init['volume'])
-print("Volume importe : %.2f mm3 (attendu ~1.18615e7 mm3)" % vol_init)
+print("Volume importe : %.2f mm3 (attendu ~1.1848e7 mm3)" % vol_init)
 assert 11.75e6 < vol_init < 11.98e6, "Unexpected imported volume: %.2f" % vol_init
 
 # 2. PARTITIONNEMENT DES FACES SUPERIEURE (Z=+40.0) ET INFERIEURE (Z=-40.0)
@@ -97,7 +99,7 @@ t_top = p.MakeSketchTransform(
 )
 s_top = m.ConstrainedSketch(name='__part_top__', sheetSize=2500.0, transform=t_top)
 for (cx, cy) in PTS_A:
-    s_top.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD, cy))
+    s_top.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD_A, cy))
 s_top.CircleByCenterPerimeter(center=PT_CENTRE, point1=(R_CENTRE, 0.0))
 p.PartitionFaceBySketch(
     sketchUpEdge=d_y_axis, faces=p.faces[top_face.index:top_face.index + 1], sketch=s_top
@@ -117,7 +119,7 @@ t_bot = p.MakeSketchTransform(
 )
 s_bot = m.ConstrainedSketch(name='__part_bot__', sheetSize=2500.0, transform=t_bot)
 for (cx, cy) in PTS_B:
-    s_bot.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD, cy))
+    s_bot.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD_B, cy))
 p.PartitionFaceBySketch(
     sketchUpEdge=d_y_axis, faces=p.faces[bot_face.index:bot_face.index + 1], sketch=s_bot
 )
@@ -130,13 +132,13 @@ def face_array_from_list(face_list):
     pts = tuple((f.pointOn[0],) for f in face_list)
     return p.faces.findAt(*pts)
 
-def get_annular_face(cx, cy, z_val, r_bore):
+def get_annular_face(cx, cy, z_val, r_bore, r_pad):
     matches = []
     for f in p.faces:
         pt = f.pointOn[0]
         if abs(pt[2] - z_val) < 0.02 and abs(f.getNormal(pt)[2]) > 0.99:
             r = math.hypot(pt[0] - cx, pt[1] - cy)
-            if r_bore < r < R_PAD and f.getSize() < 1600.0:
+            if r_bore < r < r_pad and f.getSize() < 1600.0:
                 matches.append(f)
     assert len(matches) == 1, "Expected 1 annular face at (%.2f, %.2f, %.2f), got %d" % (cx, cy, z_val, len(matches))
     return matches[0]
@@ -154,7 +156,7 @@ def get_bore_faces(cx, cy, r_bore):
 # Sets B1..B6 et Set_B_All (M12 : R_BORE_B = 6.5 mm)
 b_all_faces = []
 for idx, (cx, cy) in enumerate(PTS_B, start=1):
-    f_ann = get_annular_face(cx, cy, Z_BOT, R_BORE_B)
+    f_ann = get_annular_face(cx, cy, Z_BOT, R_BORE_B, R_PAD_B)
     f_bores = get_bore_faces(cx, cy, R_BORE_B)
     f_list = [f_ann] + f_bores
     b_all_faces.extend(f_list)
@@ -166,7 +168,7 @@ p.Set(faces=face_array_from_list(b_all_faces), name='Set_B_All')
 # Sets A1..A6 (M10 : R_BORE_A = 5.5 mm), A_TopAnnular, A_Diag1, A_Diag2
 a_ann_faces = []
 for idx, (cx, cy) in enumerate(PTS_A, start=1):
-    f_ann = get_annular_face(cx, cy, Z_TOP, R_BORE_A)
+    f_ann = get_annular_face(cx, cy, Z_TOP, R_BORE_A, R_PAD_A)
     f_bores = get_bore_faces(cx, cy, R_BORE_A)
     a_ann_faces.append(f_ann)
     sname = 'Set_A%d' % idx
@@ -251,7 +253,7 @@ m.Coupling(
 # 6. STEPS, FIELD OUTPUTS, BC & LOADS
 m.FrequencyStep(
     name='Step_Modal', previous='Initial', eigensolver=LANCZOS,
-    numEigen=10, vectors=18, maxIterations=30
+    numEigen=6, vectors=12, maxIterations=30
 )
 m.StaticStep(name='Step_Poids', previous='Step_Modal')
 m.StaticStep(name='Step_ChocX', previous='Step_Poids')
@@ -313,13 +315,13 @@ m.loads['CF_Bat_ChocY'].deactivate('Step_Torsion')
 
 m.Pressure(
     name='Press_Tors_Pos', createStepName='Step_Torsion',
-    region=a.surfaces['Surf_A_Diag1'], magnitude=3.507547,
+    region=a.surfaces['Surf_A_Diag1'], magnitude=P_TORSION_MPA,
     distributionType=UNIFORM
 )
 m.loads['Press_Tors_Pos'].deactivate('Step_Combine')
 m.Pressure(
     name='Press_Tors_Neg', createStepName='Step_Torsion',
-    region=a.surfaces['Surf_A_Diag2'], magnitude=-3.507547,
+    region=a.surfaces['Surf_A_Diag2'], magnitude=-P_TORSION_MPA,
     distributionType=UNIFORM
 )
 m.loads['Press_Tors_Neg'].deactivate('Step_Combine')
@@ -354,7 +356,7 @@ def try_mesh(global_seed, dev_factor=0.05, min_factor=0.05):
     p.deleteMesh(regions=p.cells[:])
     p.seedPart(size=global_seed, deviationFactor=dev_factor, minSizeFactor=min_factor)
     p.seedEdgeBySize(
-        edges=bore_edges, size=4.0, deviationFactor=dev_factor,
+        edges=bore_edges, size=4.5, deviationFactor=dev_factor,
         minSizeFactor=min_factor, constraint=FINER
     )
     p.generateMesh()
@@ -370,17 +372,18 @@ def try_mesh(global_seed, dev_factor=0.05, min_factor=0.05):
     return len(p.elements), len(p.nodes), n_fail
 
 mesh_ok = False
-n_elems, n_nodes = 0, 0
-for g_seed, df, mf in [(15.5, 0.05, 0.05), (16.5, 0.05, 0.05), (17.5, 0.05, 0.05)]:
+n_elems, n_nodes, chosen_seed = 0, 0, 19.0
+for g_seed, df, mf in [(18.5, 0.05, 0.05), (19.0, 0.05, 0.05), (19.5, 0.05, 0.05)]:
     ne, nn, nf = try_mesh(g_seed, df, mf)
-    if ne > 0 and ne <= 135000 and nf == 0:
-        n_elems, n_nodes = ne, nn
+    if ne > 0 and ne <= 106000 and nf == 0:
+        n_elems, n_nodes, chosen_seed = ne, nn, g_seed
         mesh_ok = True
         break
 
 if not mesh_ok:
-    n_elems, n_nodes, nf = try_mesh(16.5, 0.05, 0.05)
-    print("Fallback seed=16.5 -> Elems:", n_elems, "Nodes:", n_nodes, "Failed:", nf)
+    n_elems, n_nodes, nf = try_mesh(19.5, 0.05, 0.05)
+    chosen_seed = 19.5
+    print("Fallback seed=19.5 -> Elems:", n_elems, "Nodes:", n_nodes, "Failed:", nf)
 
 assert n_elems > 0, "Mesh generation failed!"
 a.regenerate()
@@ -388,8 +391,8 @@ a.regenerate()
 # 8. JOB & SAUVEGARDE CAE
 mdb.Job(
     name='Job_Validation_3D_V31', model='Model-1',
-    description='Validation EF 3D solide C3D10 du support M357 V3.1 (H=80mm, M12)',
-    type=ANALYSIS, memory=75, memoryUnits=PERCENTAGE, getMemoryFromAnalysis=True,
+    description='Validation EF 3D solide C3D10 du support M357 V3.1 S9_Sweet_H80 (H=80, 4 renforts, M12)',
+    type=ANALYSIS, memory=70, memoryUnits=PERCENTAGE, getMemoryFromAnalysis=True,
     resultsFormat=ODB, numThreadsPerMpiProcess=1, multiprocessingMode=DEFAULT,
     numCpus=2, numDomains=2, numGPUs=0
 )
@@ -397,7 +400,7 @@ mdb.jobs['Job_Validation_3D_V31'].writeInput(consistencyChecking=OFF)
 mdb.saveAs(pathName=CAE_PATH)
 
 print("CAE sauvegarde :", CAE_PATH)
-print("Elements :", n_elems, "| Nodes :", n_nodes, "| Masse (kg) :", round(mass_kg, 4))
+print("Elements :", n_elems, "| Nodes :", n_nodes, "| Seed :", chosen_seed, "| Masse (kg) :", round(mass_kg, 4))
 sys.stdout = sys.__stdout__
 sys.stderr = sys.__stderr__
 _logf.close()

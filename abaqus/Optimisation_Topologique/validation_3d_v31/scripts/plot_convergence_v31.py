@@ -152,34 +152,46 @@ plt.rcParams.update({
 })
 
 elems_k = elems / 1000.0
+hyb_ref = data.get("hybrid_continuum_reference", {})
+x_min = max(0.0, float(np.min(elems_k)) - 8.0)
+x_max = float(np.max(elems_k)) + 10.0
 
 # --- FIGURE 1 : 2x2 Grandeurs globales & Taux de variation ---
 fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.2), dpi=300)
 fig.suptitle(
-    "Étude de convergence de maillage 3D (C3D10) — Support M357 V3.1 (H = 80 mm, 32,03 kg)",
-    fontsize=13, fontweight='bold', y=0.98
+    "Étude de convergence de maillage 3D (C3D10) — Support M357 V3.1 S9_Sweet_H80 (H = 80 mm, 31,99 kg)",
+    fontsize=12.5, fontweight='bold', y=0.98
 )
 
 # 1.1 f1 (Hz)
 ax = axes[0, 0]
 r_f1 = metrics_summary["richardson_and_gci"][0]
-ax.plot(elems_k, f1, 'o-', color='#1f4e78', lw=2.2, ms=7, label='f1 (Step_Modal)')
+ax.plot(elems_k, f1, 'o-', color='#1f4e78', lw=2.2, ms=7, label='f1 C3D10 (Step_Modal)')
 ax.axhline(50.0, color='#c00000', ls='--', lw=1.6, label='Seuil minimal ONU R100 (50,0 Hz)')
-ax.axhline(r_f1["richardson_p2_seed_asympt"], color='#2e75b6', ls=':', lw=1.6,
+if "f1_hyb_raw_Hz" in hyb_ref:
+    f_raw = float(hyb_ref["f1_hyb_raw_Hz"])
+    ax.axhline(f_raw, color='#548235', ls='-.', lw=1.6,
+               label='Asymptote continue hybride S4R+C3D4 = %.2f Hz' % f_raw)
+if "f1_hyb_calibrated_Hz" in hyb_ref:
+    f_cal = float(hyb_ref["f1_hyb_calibrated_Hz"])
+    ax.axhline(f_cal, color='#70ad47', ls=':', lw=1.6,
+               label='Hybride calibrée (delta H_S1) = %.2f Hz' % f_cal)
+ax.axhline(r_f1["richardson_p2_seed_asympt"], color='#2e75b6', ls=':', lw=1.4,
            label='Richardson p=2 (seed) = %.2f Hz' % r_f1["richardson_p2_seed_asympt"])
 for x, y, nm in zip(elems_k, f1, names):
     ax.annotate('%s\n%.2f' % (nm, y), (x, y), textcoords='offset points', xytext=(0, 8),
                 ha='center', fontsize=8, color='#1f4e78')
+y_f1_min = min(48.0, float(np.min(f1)) - 2.0, float(hyb_ref.get("f1_hyb_raw_Hz", 50.0)) - 2.0)
+y_f1_max = max(float(np.max(f1)) + 4.0, 66.0)
 ax.set_title("1. Première fréquence propre f1 vs Nombre d'éléments")
 ax.set_xlabel("Nombre d'éléments C3D10 (× 1 000)")
 ax.set_ylabel("Fréquence propre f1 (Hz)")
-ax.set_xlim(15.0, 136.0)
-ax.set_ylim(47.0, 62.5)
-ax.legend(loc='upper right')
+ax.set_xlim(x_min, x_max)
+ax.set_ylim(y_f1_min, y_f1_max)
+ax.legend(loc='upper right', fontsize=8)
 
 # 1.2 U_max (mm)
 ax = axes[0, 1]
-r_u = metrics_summary["richardson_and_gci"][1]
 ax.plot(elems_k, u_cx, 's-', color='#2e75b6', lw=2.2, ms=6.5, label='Step_ChocX (28g X)')
 ax.plot(elems_k, u_cb, 'D-', color='#ed7d31', lw=2.0, ms=6.0, label='Step_Combine (28g X + 15g Y)')
 ax.axhline(3.0, color='#c00000', ls='--', lw=1.5, label='Seuil flèche admissible (3,00 mm)')
@@ -190,40 +202,50 @@ for x, y in zip(elems_k, u_cb):
 ax.set_title("2. Déplacement maximal U_max vs Nombre d'éléments")
 ax.set_xlabel("Nombre d'éléments C3D10 (× 1 000)")
 ax.set_ylabel("Déplacement maximal U_max (mm)")
-ax.set_xlim(15.0, 136.0)
-ax.set_ylim(0.75, 3.25)
+ax.set_xlim(x_min, x_max)
+ax.set_ylim(max(0.0, float(np.min(u_cx)) - 0.35), max(3.2, float(np.max(u_cb)) + 0.45))
 ax.legend(loc='upper left', bbox_to_anchor=(0.02, 0.88))
 
 # 1.3 ALLSE (N.mm)
 ax = axes[1, 0]
 r_e = metrics_summary["richardson_and_gci"][3]
-ax.plot(elems_k, allse_cx / 1000.0, 'o-', color='#548235', lw=2.2, ms=6.5, label='ALLSE Step_ChocX (kN·mm)')
-ax.plot(elems_k, allse_cb / 1000.0, '^-', color='#7f6000', lw=1.8, ms=6.0, label='ALLSE Step_Combine (kN·mm)')
+allse_cx_k = allse_cx / 1000.0
+allse_cb_k = allse_cb / 1000.0
+ax.plot(elems_k, allse_cx_k, 'o-', color='#548235', lw=2.2, ms=6.5, label='ALLSE Step_ChocX (kN·mm)')
+ax.plot(elems_k, allse_cb_k, '^-', color='#7f6000', lw=1.8, ms=6.0, label='ALLSE Step_Combine (kN·mm)')
 ax.axhline(r_e["richardson_p2_seed_asympt"] / 1000.0, color='#385723', ls=':', lw=1.6,
            label='Richardson p=2 ChocX = %.2f kN·mm' % (r_e["richardson_p2_seed_asympt"] / 1000.0))
-for x, y in zip(elems_k, allse_cx / 1000.0):
+for x, y in zip(elems_k, allse_cx_k):
     ax.annotate('%.2f' % y, (x, y), textcoords='offset points', xytext=(0, -13), ha='center', fontsize=8, color='#385723')
+for x, y in zip(elems_k, allse_cb_k):
+    ax.annotate('%.2f' % y, (x, y), textcoords='offset points', xytext=(0, 7), ha='center', fontsize=8, color='#7f6000')
 ax.set_title("3. Énergie globale de déformation ALLSE vs Nombre d'éléments")
 ax.set_xlabel("Nombre d'éléments C3D10 (× 1 000)")
 ax.set_ylabel("Énergie ALLSE (kN·mm)")
-ax.set_xlim(15.0, 136.0)
-ax.set_ylim(21.0, 35.5)
+ax.set_xlim(x_min, x_max)
+ax.set_ylim(float(np.min(allse_cx_k)) - 2.5, float(np.max(allse_cb_k)) + 3.0)
 ax.legend(loc='lower right')
 
 # 1.4 Ecart relatif successif (%)
 ax = axes[1, 1]
 ex_k = elems_k[1:]
-ax.plot(ex_k, [abs(v) for v in metrics_summary["successive_variations_pct"]["f1_Hz"][1:]], 'o-', lw=2.0, label='|Δf1 / f1| (%)')
-ax.plot(ex_k, [abs(v) for v in metrics_summary["successive_variations_pct"]["U_max_ChocX_mm"][1:]], 's-', lw=2.0, label='|ΔU_max / U_max| ChocX (%)')
-ax.plot(ex_k, [abs(v) for v in metrics_summary["successive_variations_pct"]["ALLSE_ChocX_Nmm"][1:]], '^-', lw=2.0, label='|ΔALLSE / ALLSE| ChocX (%)')
-ax.plot(ex_k, [abs(v) for v in metrics_summary["successive_variations_pct"]["S_VM_p999_ChocX_MPa"][1:]], 'd--', lw=1.8, label='|Δσ_p99.9 / σ_p99.9| ChocX (%)')
-ax.plot(ex_k, [abs(v) for v in metrics_summary["successive_variations_pct"]["EC3_Combine"][1:]], 'x:', lw=1.8, color='#7030a0', label='|ΔEC3 / EC3| Combine (%)')
+s_f1 = [abs(v) for v in metrics_summary["successive_variations_pct"]["f1_Hz"][1:]]
+s_u = [abs(v) for v in metrics_summary["successive_variations_pct"]["U_max_ChocX_mm"][1:]]
+s_e = [abs(v) for v in metrics_summary["successive_variations_pct"]["ALLSE_ChocX_Nmm"][1:]]
+s_vm = [abs(v) for v in metrics_summary["successive_variations_pct"]["S_VM_p999_ChocX_MPa"][1:]]
+s_ec3 = [abs(v) for v in metrics_summary["successive_variations_pct"]["EC3_Combine"][1:]]
+ax.plot(ex_k, s_f1, 'o-', lw=2.0, label='|Δf1 / f1| (%)')
+ax.plot(ex_k, s_u, 's-', lw=2.0, label='|ΔU_max / U_max| ChocX (%)')
+ax.plot(ex_k, s_e, '^-', lw=2.0, label='|ΔALLSE / ALLSE| ChocX (%)')
+ax.plot(ex_k, s_vm, 'd--', lw=1.8, label='|Δσ_p99.9 / σ_p99.9| ChocX (%)')
+ax.plot(ex_k, s_ec3, 'x:', lw=1.8, color='#7030a0', label='|ΔEC3 / EC3| Combine (%)')
 ax.axhline(2.0, color='#c00000', ls='--', lw=1.3, label='Repère Δ = 2,0 %')
+y_var_max = max(5.0, max(s_f1 + s_u + s_e + s_vm + s_ec3) + 1.5)
 ax.set_title("4. Variation relative successive entre maillages (%)")
 ax.set_xlabel("Nombre d'éléments du maillage raffiné (× 1 000)")
 ax.set_ylabel("Variation relative absolue (%)")
-ax.set_xlim(28.0, 136.0)
-ax.set_ylim(0.0, 9.0)
+ax.set_xlim(max(5.0, float(np.min(ex_k)) - 8.0), x_max)
+ax.set_ylim(0.0, y_var_max)
 ax.legend(loc='upper right', fontsize=8)
 
 plt.tight_layout(rect=[0, 0, 1, 0.95])
@@ -234,19 +256,21 @@ plt.close(fig)
 # --- FIGURE 2 : 1x2 Contraintes (p99.5, p99.9, max) & Boulonnerie EC3 M12 ---
 fig2, axes2 = plt.subplots(1, 2, figsize=(13.5, 5.4), dpi=300)
 fig2.suptitle(
-    "Convergence des contraintes Von Mises et des réactions boulonnerie M12 (V3.1 C3D10)",
+    "Convergence des contraintes Von Mises et des réactions boulonnerie M12 (V3.1 S9_Sweet_H80 C3D10)",
     fontsize=12.5, fontweight='bold', y=0.98
 )
 
 # 2.1 Contraintes Von Mises
 ax = axes2[0]
-ax.plot(elems_k, vmmax_cb, 'r^--', lw=1.8, ms=6.5, label='σ_VM,max Combine (coin vif sans congé)')
+ax.plot(elems_k, vmmax_cb, 'r^--', lw=1.8, ms=6.5, label='σ_VM,max Combine (coin vif)')
 ax.plot(elems_k, vmmax_cx, 'o-', color='#c55a11', lw=2.2, ms=6.5, label='σ_VM,max ChocX 28g (pic global)')
 ax.plot(elems_k, vm999_cb, 's--', color='#2e75b6', lw=1.8, ms=5.5, label='σ_VM,p99.9 Combine')
 ax.plot(elems_k, vm999_cx, 's-', color='#1f4e78', lw=2.2, ms=5.5, label='σ_VM,p99.9 ChocX 28g')
 ax.plot(elems_k, vm995_cx, 'd:', color='#548235', lw=1.8, ms=5.0, label='σ_VM,p99.5 ChocX 28g')
 ax.axhline(241.3, color='#c00000', ls='--', lw=1.5, label='σ_adm = Re / 1,5 (241,3 MPa)')
 ax.axhspan(105.0, 114.0, color='#ffd966', alpha=0.30, label='Bande ZAT soudée (105–114 MPa)')
+for x, y in zip(elems_k, vmmax_cb):
+    ax.annotate('%.1f' % y, (x, y), textcoords='offset points', xytext=(0, 7), ha='center', fontsize=7.5, color='#c00000')
 for x, y in zip(elems_k, vmmax_cx):
     ax.annotate('%.1f' % y, (x, y), textcoords='offset points', xytext=(0, -13), ha='center', fontsize=7.5, color='#833c0c')
 for x, y in zip(elems_k, vm999_cx):
@@ -254,14 +278,14 @@ for x, y in zip(elems_k, vm999_cx):
 ax.set_title("1. Contraintes Von Mises (champ courant vs pic local)")
 ax.set_xlabel("Nombre d'éléments C3D10 (× 1 000)")
 ax.set_ylabel("Contrainte de Von Mises (MPa)")
-ax.set_xlim(15.0, 136.0)
-ax.set_ylim(50.0, 330.0)
+ax.set_xlim(x_min, x_max)
+ax.set_ylim(40.0, max(275.0, float(np.max(vmmax_cb)) + 55.0))
 ax.legend(loc='upper center', ncol=2, fontsize=7.5, framealpha=0.95)
 
 # 2.2 Eurocode 3 M12 cl. 10.9
 ax = axes2[1]
 ax.plot(elems_k, ec3_cb, 'o-', color='#7030a0', lw=2.2, ms=7, label='EC3 max Step_Combine (B1)')
-ax.plot(elems_k, ec3_cx, 's-', color='#2e75b6', lw=2.2, ms=6.5, label='EC3 max Step_ChocX (B4/B1)')
+ax.plot(elems_k, ec3_cx, 's-', color='#2e75b6', lw=2.2, ms=6.5, label='EC3 max Step_ChocX (B1)')
 ax.axhline(1.0, color='#c00000', ls='--', lw=1.6, label='Limite Eurocode 3 (1,000)')
 for x, y in zip(elems_k, ec3_cb):
     ax.annotate('%.4f' % y, (x, y), textcoords='offset points', xytext=(0, 8), ha='center', fontsize=8, color='#7030a0')
@@ -270,8 +294,8 @@ for x, y in zip(elems_k, ec3_cx):
 ax.set_title("2. Stabilité de la boulonnerie châssis M12 cl. 10.9 (EC3)")
 ax.set_xlabel("Nombre d'éléments C3D10 (× 1 000)")
 ax.set_ylabel("Ratio d'interaction Eurocode 3")
-ax.set_xlim(15.0, 136.0)
-ax.set_ylim(0.50, 1.08)
+ax.set_xlim(x_min, x_max)
+ax.set_ylim(max(0.40, float(np.min(ec3_cx)) - 0.12), 1.08)
 ax.legend(loc='lower right')
 
 plt.tight_layout(rect=[0, 0, 1, 0.93])

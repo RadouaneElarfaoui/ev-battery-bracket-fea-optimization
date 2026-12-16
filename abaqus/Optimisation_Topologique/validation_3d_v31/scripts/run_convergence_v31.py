@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Etude de convergence de maillage (C3D10) du support V3.1 (H8 : 1520 x 1496 x 80 mm).
-Execute M1..M4 + optionnel M6 dans scratch/convergence_v31/ en supprimant
-immediatement les fichiers binaires apres extraction, et integre le point M5
-(126 914 elements) deja valide dans validation_3d_v31_results.json.
+Etude de convergence de maillage (C3D10) du support V3.1 (S9_Sweet_H80 : 1520 x 1496 x 80 mm).
+Execute M1..M4 dans scratch/convergence_v31/ en supprimant
+immediatement les fichiers binaires apres extraction, et integre le point M5_Val
+deja valide dans validation_3d_v31_results.json.
 Executer via : abaqus cae noGUI=run_convergence_v31.py
 """
 import glob
@@ -39,7 +39,8 @@ PTS_B = [
     (-XB_RAD,  720.0), (0.0,  720.0), (XB_RAD,  720.0)
 ]
 PT_CENTRE = (0.0, 0.0)
-R_PAD = 22.0
+R_PAD_A = 22.0
+R_PAD_B = 22.0
 R_CENTRE = 30.0
 R_BORE_A = 5.5
 R_BORE_B = 6.5
@@ -67,7 +68,7 @@ top_face = [f for f in p.faces if abs(f.pointOn[0][2] - Z_TOP) < 0.02 and abs(f.
 t_top = p.MakeSketchTransform(sketchPlane=top_face, sketchUpEdge=d_y_axis, sketchPlaneSide=SIDE1, origin=(0.0, 0.0, Z_TOP))
 s_top = m.ConstrainedSketch(name='__pt_top__', sheetSize=2500.0, transform=t_top)
 for (cx, cy) in PTS_A:
-    s_top.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD, cy))
+    s_top.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD_A, cy))
 s_top.CircleByCenterPerimeter(center=PT_CENTRE, point1=(R_CENTRE, 0.0))
 p.PartitionFaceBySketch(sketchUpEdge=d_y_axis, faces=p.faces[top_face.index:top_face.index + 1], sketch=s_top)
 del m.sketches['__pt_top__']
@@ -76,18 +77,18 @@ bot_face = [f for f in p.faces if abs(f.pointOn[0][2] - Z_BOT) < 0.02 and abs(f.
 t_bot = p.MakeSketchTransform(sketchPlane=bot_face, sketchUpEdge=d_y_axis, sketchPlaneSide=SIDE2, origin=(0.0, 0.0, Z_BOT))
 s_bot = m.ConstrainedSketch(name='__pt_bot__', sheetSize=2500.0, transform=t_bot)
 for (cx, cy) in PTS_B:
-    s_bot.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD, cy))
+    s_bot.CircleByCenterPerimeter(center=(cx, cy), point1=(cx + R_PAD_B, cy))
 p.PartitionFaceBySketch(sketchUpEdge=d_y_axis, faces=p.faces[bot_face.index:bot_face.index + 1], sketch=s_bot)
 del m.sketches['__pt_bot__']
 
 def farr(fl):
     return p.faces.findAt(*tuple((f.pointOn[0],) for f in fl))
 
-def get_ann(cx, cy, z_val, r_bore):
+def get_ann(cx, cy, z_val, r_bore, r_pad):
     matches = [
         f for f in p.faces
         if abs(f.pointOn[0][2] - z_val) < 0.02 and abs(f.getNormal(f.pointOn[0])[2]) > 0.99
-        and r_bore < math.hypot(f.pointOn[0][0] - cx, f.pointOn[0][1] - cy) < R_PAD
+        and r_bore < math.hypot(f.pointOn[0][0] - cx, f.pointOn[0][1] - cy) < r_pad
         and f.getSize() < 1600.0
     ]
     assert len(matches) == 1
@@ -104,14 +105,14 @@ def get_bores(cx, cy, r_bore):
 
 b_all = []
 for idx, (cx, cy) in enumerate(PTS_B, start=1):
-    fl = [get_ann(cx, cy, Z_BOT, R_BORE_B)] + get_bores(cx, cy, R_BORE_B)
+    fl = [get_ann(cx, cy, Z_BOT, R_BORE_B, R_PAD_B)] + get_bores(cx, cy, R_BORE_B)
     b_all.extend(fl)
     p.Set(faces=farr(fl), name='Set_B%d' % idx)
 p.Set(faces=farr(b_all), name='Set_B_All')
 
 a_ann = []
 for idx, (cx, cy) in enumerate(PTS_A, start=1):
-    fa = get_ann(cx, cy, Z_TOP, R_BORE_A)
+    fa = get_ann(cx, cy, Z_TOP, R_BORE_A, R_PAD_A)
     a_ann.append(fa)
     p.Set(faces=farr([fa] + get_bores(cx, cy, R_BORE_A)), name='Set_A%d' % idx)
 p.Set(faces=farr(a_ann), name='Set_A_TopAnnular')
@@ -389,8 +390,8 @@ def load_m5_reference():
     return {
         'level': 'M5_Val',
         'source': 'validation_3d_v31_results.json',
-        'seed_mm': 16.5,
-        'bore_seed_mm': 4.0,
+        'seed_mm': 19.0,
+        'bore_seed_mm': 4.5,
         'deviation_factor': 0.05,
         'elements': n_el,
         'nodes': n_nd,
@@ -407,11 +408,11 @@ def load_m5_reference():
 
 
 LEVELS = [
-    ('M1',  40.0, 10.0, 0.10, 0.10),
-    ('M2',  30.0,  8.0, 0.08, 0.08),
-    ('M2b', 26.0,  7.0, 0.07, 0.07),
-    ('M3',  23.0,  6.0, 0.06, 0.06),
-    ('M4',  19.0,  5.0, 0.05, 0.05),
+    ('M1',  42.0, 10.0, 0.10, 0.10),
+    ('M2',  33.0,  8.0, 0.08, 0.08),
+    ('M2b', 28.5,  7.0, 0.07, 0.07),
+    ('M3',  24.5,  6.0, 0.06, 0.06),
+    ('M4',  21.5,  5.0, 0.05, 0.05),
 ]
 
 results_list = [load_m5_reference()]
@@ -420,9 +421,17 @@ errors_list = []
 def save_out():
     sorted_pts = sorted(results_list, key=lambda x: x['elements'])
     payload = {
-        'model': 'Support_Batterie_M357_V3_1_Renforce (H8 : H=80mm, tw=3.0, tf=4.0, col=72, boss R26, M12)',
+        'model': 'Support_Batterie_M357_V3_1_Renforce (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, boss A R20/B R26, M12)',
         'volume_mm3': round(vol_mm3, 2),
         'mass_support_kg': round(mass_supp_kg, 4),
+        'hybrid_continuum_reference': {
+            'source': 'scratch/presize_v31_sketch/presize_sketch_results.json (S9_Sweet_H80)',
+            'f1_hyb_raw_Hz': 50.095,
+            'f1_hyb_calibrated_Hz': 51.243,
+            'shell_elems': 13641,
+            'core_c3d4_elems': 9897,
+            'mass_hyb_kg': 32.671,
+        },
         'levels': sorted_pts,
         'errors': errors_list,
     }

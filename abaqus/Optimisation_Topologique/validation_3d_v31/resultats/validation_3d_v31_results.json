@@ -1,116 +1,96 @@
 {
-  "version": "V3.1 (H8 : RHS 56x80, tw=3.0, tf=4.0, col=72, hub R50, boss R26, M12 B1-B6)",
+  "version": "V3.1 (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, hub R55/R50, boss A R20 / B R26, M12 B1-B6)",
   "status_completed": true,
   "bolt_spec_chassis": "M12 cl. 10.9",
   "mesh": {
     "element_type": "C3D10",
-    "elements": 126914,
-    "nodes": 227594
+    "elements": 104193,
+    "nodes": 186829
   },
   "mass_kg": {
-    "support_from_dat_or_rf": 32.0259,
-    "support_from_step_poids_rf": 32.0259,
+    "support_from_dat_or_rf": 31.9902,
+    "support_from_step_poids_rf": 31.9897,
     "battery_kg": 330.0,
-    "total_system_kg": 362.0259
+    "total_system_kg": 361.9902
   },
   "modal_frequencies_Hz": [
     {
       "mode": 1,
-      "frequency_Hz": 52.038,
-      "description": "Mode         1: Value =  1.06905E+05 Freq =   52.038     (cycles/time)"
+      "frequency_Hz": 56.906,
+      "description": "Mode         1: Value =  1.27843E+05 Freq =   56.906     (cycles/time)"
     },
     {
       "mode": 2,
-      "frequency_Hz": 75.425,
-      "description": "Mode         2: Value =  2.24588E+05 Freq =   75.425     (cycles/time)"
+      "frequency_Hz": 93.682,
+      "description": "Mode         2: Value =  3.46472E+05 Freq =   93.682     (cycles/time)"
     },
     {
       "mode": 3,
-      "frequency_Hz": 91.183,
-      "description": "Mode         3: Value =  3.28240E+05 Freq =   91.183     (cycles/time)"
+      "frequency_Hz": 122.05,
+      "description": "Mode         3: Value =  5.88126E+05 Freq =   122.05     (cycles/time)"
     },
     {
       "mode": 4,
-      "frequency_Hz": 115.01,
-      "description": "Mode         4: Value =  5.22197E+05 Freq =   115.01     (cycles/time)"
+      "frequency_Hz": 122.08,
+      "description": "Mode         4: Value =  5.88409E+05 Freq =   122.08     (cycles/time)"
     },
     {
       "mode": 5,
-      "frequency_Hz": 120.71,
-      "description": "Mode         5: Value =  5.75245E+05 Freq =   120.71     (cycles/time)"
+      "frequency_Hz": 137.16,
+      "description": "Mode         5: Value =  7.42687E+05 Freq =   137.16     (cycles/time)"
     },
     {
       "mode": 6,
-      "frequency_Hz": 144.66,
-      "description": "Mode         6: Value =  8.26167E+05 Freq =   144.66     (cycles/time)"
-    },
-    {
-      "mode": 7,
-      "frequency_Hz": 179.26,
-      "description": "Mode         7: Value =  1.26858E+06 Freq =   179.26     (cycles/time)"
-    },
-    {
-      "mode": 8,
-      "frequency_Hz": 180.43,
-      "description": "Mode         8: Value =  1.28526E+06 Freq =   180.43     (cycles/time)"
-    },
-    {
-      "mode": 9,
-      "frequency_Hz": 251.67,
-      "description": "Mode         9: Value =  2.50040E+06 Freq =   251.67     (cycles/time)"
-    },
-    {
-      "mode": 10,
-      "frequency_Hz": 261.24,
-      "description": "Mode        10: Value =  2.69416E+06 Freq =   261.24     (cycles/time)"
+      "frequency_Hz": 137.51,
+      "description": "Mode         6: Value =  7.46466E+05 Freq =   137.51     (cycles/time)"
     }
   ],
   "steps": {
     "Step_Poids": {
       "RF_sum_N": [
-        -0.0,
-        -0.0,
-        3551.47
+        0.0,
+        0.0,
+        3551.12
       ],
       "expected_applied_N": [
         0.0,
         0.0,
-        -3551.47
+        -3551.12
       ],
-      "equilibrium_error_pct": 6.9e-05,
-      "bolt_sum_check_diff_N": 0.0044,
-      "U_max_mm": 0.1901,
-      "U_max_support_mm": 0.1901,
+      "equilibrium_error_pct": 0.000133,
+      "bolt_sum_check_diff_N": 0.005,
+      "U_max_mm": 0.1692,
+      "U_max_support_mm": 0.1692,
       "U_RP_mm": [
         -0.0,
         -0.0,
-        -0.0892
+        -0.0739
       ],
-      "U_RP_mag_mm": 0.0892,
-      "S_VM_max_MPa": 18.309,
-      "S_VM_max_elem": 86195,
+      "U_RP_mag_mm": 0.0739,
+      "S_VM_max_MPa": 16.224,
+      "S_VM_max_elem": 31984,
       "S_VM_max_coords_mm": [
-        19.7,
-        705.02,
-        -39.0
+        20.51,
+        704.84,
+        -38.92
       ],
-      "S_VM_p995_MPa": 6.424,
-      "S_VM_p999_MPa": 9.387,
-      "safety_factor_global": 19.772,
-      "safety_factor_p999": 38.566,
+      "S_VM_p995_MPa": 5.709,
+      "S_VM_p999_MPa": 8.148,
+      "safety_factor_global": 22.313,
+      "safety_factor_p999": 44.428,
       "exceeds_HAZ_105_MPa_global": false,
       "exceeds_HAZ_114_MPa_global": false,
       "exceeds_HAZ_105_MPa_p999": false,
       "exceeds_HAZ_114_MPa_p999": false,
-      "ALLSE_Nmm": 154.617,
+      "ALLSE_Nmm": 127.987,
       "bolts_B1_to_B6": {
         "B1": {
           "RF_N": [
-            31.76,
-            31.21,
-            463.65
+            30.26,
+            30.26,
+            461.74
           ],
-          "V_shear_N": 44.53,
+          "V_shear_N": 42.8,
           "N_tension_N": 0.0,
           "V_over_FvRd": 0.0013,
           "N_over_FtRd": 0.0,
@@ -118,23 +98,23 @@
         },
         "B2": {
           "RF_N": [
-            -0.76,
-            60.56,
-            847.77
+            -0.06,
+            57.98,
+            851.93
           ],
-          "V_shear_N": 60.57,
+          "V_shear_N": 57.98,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.0018,
+          "V_over_FvRd": 0.0017,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.0018
+          "EC3_interaction": 0.0017
         },
         "B3": {
           "RF_N": [
-            -31.37,
-            31.52,
-            464.25
+            -30.25,
+            30.24,
+            461.83
           ],
-          "V_shear_N": 44.47,
+          "V_shear_N": 42.77,
           "N_tension_N": 0.0,
           "V_over_FvRd": 0.0013,
           "N_over_FtRd": 0.0,
@@ -142,11 +122,11 @@
         },
         "B4": {
           "RF_N": [
-            31.98,
-            -31.38,
-            463.71
+            30.15,
+            -30.26,
+            461.84
           ],
-          "V_shear_N": 44.81,
+          "V_shear_N": 42.72,
           "N_tension_N": 0.0,
           "V_over_FvRd": 0.0013,
           "N_over_FtRd": 0.0,
@@ -154,486 +134,486 @@
         },
         "B5": {
           "RF_N": [
-            -0.16,
-            -60.89,
-            848.67
+            -0.05,
+            -58.07,
+            852.14
           ],
-          "V_shear_N": 60.89,
+          "V_shear_N": 58.07,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.0018,
+          "V_over_FvRd": 0.0017,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.0018
+          "EC3_interaction": 0.0017
         },
         "B6": {
           "RF_N": [
-            -31.45,
-            -31.01,
-            463.43
+            -30.06,
+            -30.15,
+            461.65
           ],
-          "V_shear_N": 44.17,
+          "V_shear_N": 42.58,
           "N_tension_N": 0.0,
           "V_over_FvRd": 0.0013,
           "N_over_FtRd": 0.0,
           "EC3_interaction": 0.0013
         }
       },
-      "max_bolt_EC3_interaction": 0.0018,
+      "max_bolt_EC3_interaction": 0.0017,
       "critical_bolt": "B5"
     },
     "Step_ChocX": {
       "RF_sum_N": [
-        -99441.25,
+        -99431.59,
         -0.0,
-        3551.48
+        3551.12
       ],
       "expected_applied_N": [
-        99441.27,
+        99431.47,
         0.0,
-        -3551.47
+        -3551.12
       ],
-      "equilibrium_error_pct": 2.5e-05,
-      "bolt_sum_check_diff_N": 0.0603,
-      "U_max_mm": 1.2475,
-      "U_max_support_mm": 1.2475,
+      "equilibrium_error_pct": 0.000126,
+      "bolt_sum_check_diff_N": 0.1457,
+      "U_max_mm": 0.7488,
+      "U_max_support_mm": 0.7488,
       "U_RP_mm": [
-        0.5826,
-        -0.0,
-        -0.0888
+        0.3682,
+        0.0001,
+        -0.0738
       ],
-      "U_RP_mag_mm": 0.5893,
-      "S_VM_max_MPa": 210.592,
-      "S_VM_max_elem": 97718,
+      "U_RP_mag_mm": 0.3755,
+      "S_VM_max_MPa": 175.906,
+      "S_VM_max_elem": 73877,
       "S_VM_max_coords_mm": [
-        705.5,
-        -652.64,
-        -34.0
+        726.78,
+        696.27,
+        -38.92
       ],
-      "S_VM_p995_MPa": 75.538,
-      "S_VM_p999_MPa": 106.649,
-      "safety_factor_global": 1.719,
-      "safety_factor_p999": 3.394,
+      "S_VM_p995_MPa": 59.092,
+      "S_VM_p999_MPa": 81.143,
+      "safety_factor_global": 2.058,
+      "safety_factor_p999": 4.461,
       "exceeds_HAZ_105_MPa_global": true,
       "exceeds_HAZ_114_MPa_global": true,
-      "exceeds_HAZ_105_MPa_p999": true,
+      "exceeds_HAZ_105_MPa_p999": false,
       "exceeds_HAZ_114_MPa_p999": false,
-      "ALLSE_Nmm": 27864.545,
+      "ALLSE_Nmm": 17782.84,
       "bolts_B1_to_B6": {
         "B1": {
           "RF_N": [
-            -19280.96,
-            -8298.04,
-            -3335.5
+            -17137.28,
+            -8723.72,
+            -3558.86
           ],
-          "V_shear_N": 20990.78,
-          "N_tension_N": 3335.5,
-          "V_over_FvRd": 0.6225,
-          "N_over_FtRd": 0.055,
-          "EC3_interaction": 0.6618
+          "V_shear_N": 19229.92,
+          "N_tension_N": 3558.86,
+          "V_over_FvRd": 0.5703,
+          "N_over_FtRd": 0.0586,
+          "EC3_interaction": 0.6122
         },
         "B2": {
           "RF_N": [
-            -11095.96,
-            60.55,
-            844.79
+            -15382.42,
+            58.48,
+            851.41
           ],
-          "V_shear_N": 11096.12,
+          "V_shear_N": 15382.53,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.3291,
+          "V_over_FvRd": 0.4562,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.3291
+          "EC3_interaction": 0.4562
         },
         "B3": {
           "RF_N": [
-            -19345.02,
-            8363.33,
-            4267.89
+            -17196.46,
+            8782.62,
+            4483.56
           ],
-          "V_shear_N": 21075.46,
+          "V_shear_N": 19309.39,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.625,
+          "V_over_FvRd": 0.5726,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.625
+          "EC3_interaction": 0.5726
         },
         "B4": {
           "RF_N": [
-            -19281.64,
-            8298.56,
-            -3336.53
+            -17134.96,
+            8720.38,
+            -3560.22
           ],
-          "V_shear_N": 20991.61,
-          "N_tension_N": 3336.53,
-          "V_over_FvRd": 0.6225,
-          "N_over_FtRd": 0.055,
-          "EC3_interaction": 0.6618
+          "V_shear_N": 19226.33,
+          "N_tension_N": 3560.22,
+          "V_over_FvRd": 0.5702,
+          "N_over_FtRd": 0.0587,
+          "EC3_interaction": 0.6121
         },
         "B5": {
           "RF_N": [
-            -11096.25,
-            -64.26,
-            849.13
+            -15378.23,
+            -55.0,
+            852.61
           ],
-          "V_shear_N": 11096.44,
+          "V_shear_N": 15378.33,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.3291,
+          "V_over_FvRd": 0.4561,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.3291
+          "EC3_interaction": 0.4561
         },
         "B6": {
           "RF_N": [
-            -19341.47,
-            -8360.12,
-            4261.7
+            -17202.11,
+            -8782.77,
+            4482.62
           ],
-          "V_shear_N": 21070.93,
+          "V_shear_N": 19314.49,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.6249,
+          "V_over_FvRd": 0.5728,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.6249
+          "EC3_interaction": 0.5728
         }
       },
-      "max_bolt_EC3_interaction": 0.6618,
-      "critical_bolt": "B4"
+      "max_bolt_EC3_interaction": 0.6122,
+      "critical_bolt": "B1"
     },
     "Step_ChocY": {
       "RF_sum_N": [
-        -0.0,
-        -53272.14,
-        3551.46
+        0.0,
+        -53266.85,
+        3551.12
       ],
       "expected_applied_N": [
         0.0,
-        53272.11,
-        -3551.47
+        53266.86,
+        -3551.12
       ],
-      "equilibrium_error_pct": 5.1e-05,
-      "bolt_sum_check_diff_N": 0.0125,
-      "U_max_mm": 0.5827,
-      "U_max_support_mm": 0.5827,
+      "equilibrium_error_pct": 2e-05,
+      "bolt_sum_check_diff_N": 0.0066,
+      "U_max_mm": 0.2579,
+      "U_max_support_mm": 0.2579,
       "U_RP_mm": [
-        -0.0,
-        0.206,
-        -0.089
+        0.0,
+        0.112,
+        -0.0738
       ],
-      "U_RP_mag_mm": 0.2245,
-      "S_VM_max_MPa": 90.037,
-      "S_VM_max_elem": 98774,
+      "U_RP_mag_mm": 0.1341,
+      "S_VM_max_MPa": 58.773,
+      "S_VM_max_elem": 32416,
       "S_VM_max_coords_mm": [
-        660.07,
-        -682.84,
-        39.0
+        708.3,
+        716.32,
+        -38.92
       ],
-      "S_VM_p995_MPa": 34.864,
-      "S_VM_p999_MPa": 46.385,
-      "safety_factor_global": 4.021,
-      "safety_factor_p999": 7.804,
+      "S_VM_p995_MPa": 25.746,
+      "S_VM_p999_MPa": 33.648,
+      "safety_factor_global": 6.159,
+      "safety_factor_p999": 10.758,
       "exceeds_HAZ_105_MPa_global": false,
       "exceeds_HAZ_114_MPa_global": false,
       "exceeds_HAZ_105_MPa_p999": false,
       "exceeds_HAZ_114_MPa_p999": false,
-      "ALLSE_Nmm": 5382.273,
+      "ALLSE_Nmm": 3032.868,
       "bolts_B1_to_B6": {
         "B1": {
           "RF_N": [
-            -1556.38,
-            -7386.33,
-            -723.72
+            -2088.6,
+            -6842.2,
+            -603.86
           ],
-          "V_shear_N": 7548.52,
-          "N_tension_N": 723.72,
-          "V_over_FvRd": 0.2239,
-          "N_over_FtRd": 0.0119,
-          "EC3_interaction": 0.2324
+          "V_shear_N": 7153.88,
+          "N_tension_N": 603.86,
+          "V_over_FvRd": 0.2122,
+          "N_over_FtRd": 0.0099,
+          "EC3_interaction": 0.2193
         },
         "B2": {
           "RF_N": [
-            0.97,
-            -11737.62,
-            -1171.96
+            -1.09,
+            -12828.89,
+            -1362.52
           ],
-          "V_shear_N": 11737.62,
-          "N_tension_N": 1171.96,
-          "V_over_FvRd": 0.3481,
-          "N_over_FtRd": 0.0193,
-          "EC3_interaction": 0.3619
+          "V_shear_N": 12828.89,
+          "N_tension_N": 1362.52,
+          "V_over_FvRd": 0.3805,
+          "N_over_FtRd": 0.0224,
+          "EC3_interaction": 0.3965
         },
         "B3": {
           "RF_N": [
-            1555.14,
-            -7386.47,
-            -724.33
+            2088.99,
+            -6842.9,
+            -604.5
           ],
-          "V_shear_N": 7548.41,
-          "N_tension_N": 724.33,
-          "V_over_FvRd": 0.2239,
-          "N_over_FtRd": 0.0119,
-          "EC3_interaction": 0.2324
+          "V_shear_N": 7154.66,
+          "N_tension_N": 604.5,
+          "V_over_FvRd": 0.2122,
+          "N_over_FtRd": 0.01,
+          "EC3_interaction": 0.2193
         },
         "B4": {
           "RF_N": [
-            1621.57,
-            -7449.4,
-            1650.9
+            2148.23,
+            -6904.73,
+            1528.24
           ],
-          "V_shear_N": 7623.85,
+          "V_shear_N": 7231.2,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.2261,
+          "V_over_FvRd": 0.2144,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.2261
+          "EC3_interaction": 0.2144
         },
         "B5": {
           "RF_N": [
-            -1.7,
-            -11863.73,
-            2870.4
+            -0.68,
+            -12945.41,
+            3066.66
           ],
-          "V_shear_N": 11863.73,
+          "V_shear_N": 12945.41,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.3518,
+          "V_over_FvRd": 0.3839,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.3518
+          "EC3_interaction": 0.3839
         },
         "B6": {
           "RF_N": [
-            -1619.59,
-            -7448.58,
-            1650.18
+            -2146.85,
+            -6902.72,
+            1527.09
           ],
-          "V_shear_N": 7622.63,
+          "V_shear_N": 7228.86,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.2261,
+          "V_over_FvRd": 0.2144,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.2261
+          "EC3_interaction": 0.2144
         }
       },
-      "max_bolt_EC3_interaction": 0.3619,
+      "max_bolt_EC3_interaction": 0.3965,
       "critical_bolt": "B2"
     },
     "Step_Torsion": {
       "RF_sum_N": [
-        -0.0,
-        -0.0,
-        0.0
+        0.0,
+        0.0,
+        -0.0
       ],
       "expected_applied_N": [
         0.0,
         0.0,
         0.0
       ],
-      "equilibrium_error_pct": 7e-06,
-      "bolt_sum_check_diff_N": 0.0023,
-      "U_max_mm": 0.3576,
-      "U_max_support_mm": 0.3576,
+      "equilibrium_error_pct": 2.3e-05,
+      "bolt_sum_check_diff_N": 0.0132,
+      "U_max_mm": 0.2625,
+      "U_max_support_mm": 0.2625,
       "U_RP_mm": [
-        0.0001,
         -0.0,
-        -0.0005
+        0.0,
+        -0.0001
       ],
-      "U_RP_mag_mm": 0.0005,
-      "S_VM_max_MPa": 81.95,
-      "S_VM_max_elem": 50311,
+      "U_RP_mag_mm": 0.0001,
+      "S_VM_max_MPa": 78.567,
+      "S_VM_max_elem": 37269,
       "S_VM_max_coords_mm": [
-        714.29,
-        701.68,
-        -39.0
+        -726.78,
+        695.16,
+        -38.92
       ],
-      "S_VM_p995_MPa": 24.668,
-      "S_VM_p999_MPa": 41.886,
-      "safety_factor_global": 4.417,
-      "safety_factor_p999": 8.642,
+      "S_VM_p995_MPa": 25.477,
+      "S_VM_p999_MPa": 37.286,
+      "safety_factor_global": 4.608,
+      "safety_factor_p999": 9.709,
       "exceeds_HAZ_105_MPa_global": false,
       "exceeds_HAZ_114_MPa_global": false,
       "exceeds_HAZ_105_MPa_p999": false,
       "exceeds_HAZ_114_MPa_p999": false,
-      "ALLSE_Nmm": 3405.897,
+      "ALLSE_Nmm": 2437.225,
       "bolts_B1_to_B6": {
         "B1": {
           "RF_N": [
-            165.77,
-            65.08,
-            3887.34
+            182.56,
+            88.93,
+            3994.14
           ],
-          "V_shear_N": 178.09,
+          "V_shear_N": 203.07,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.0053,
+          "V_over_FvRd": 0.006,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.0053
+          "EC3_interaction": 0.006
         },
         "B2": {
           "RF_N": [
-            -197.31,
-            0.18,
-            3.41
+            -191.25,
+            -0.6,
+            0.64
           ],
-          "V_shear_N": 197.31,
+          "V_shear_N": 191.25,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.0059,
+          "V_over_FvRd": 0.0057,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.0059
+          "EC3_interaction": 0.0057
         },
         "B3": {
           "RF_N": [
-            166.02,
-            -65.63,
-            -3890.95
+            183.56,
+            -92.83,
+            -3994.95
           ],
-          "V_shear_N": 178.53,
-          "N_tension_N": 3890.95,
-          "V_over_FvRd": 0.0053,
-          "N_over_FtRd": 0.0641,
-          "EC3_interaction": 0.0511
+          "V_shear_N": 205.7,
+          "N_tension_N": 3994.95,
+          "V_over_FvRd": 0.0061,
+          "N_over_FtRd": 0.0658,
+          "EC3_interaction": 0.0531
         },
         "B4": {
           "RF_N": [
-            -168.81,
-            65.76,
-            -3888.49
+            -183.37,
+            92.0,
+            -3995.23
           ],
-          "V_shear_N": 181.17,
-          "N_tension_N": 3888.49,
-          "V_over_FvRd": 0.0054,
-          "N_over_FtRd": 0.0641,
-          "EC3_interaction": 0.0511
+          "V_shear_N": 205.15,
+          "N_tension_N": 3995.23,
+          "V_over_FvRd": 0.0061,
+          "N_over_FtRd": 0.0658,
+          "EC3_interaction": 0.0531
         },
         "B5": {
           "RF_N": [
-            199.31,
-            -0.48,
-            1.64
+            192.4,
+            0.48,
+            0.89
           ],
-          "V_shear_N": 199.31,
+          "V_shear_N": 192.4,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.0059,
+          "V_over_FvRd": 0.0057,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.0059
+          "EC3_interaction": 0.0057
         },
         "B6": {
           "RF_N": [
-            -164.99,
-            -64.91,
-            3887.05
+            -183.91,
+            -87.98,
+            3994.53
           ],
-          "V_shear_N": 177.3,
+          "V_shear_N": 203.87,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.0053,
+          "V_over_FvRd": 0.006,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.0053
+          "EC3_interaction": 0.006
         }
       },
-      "max_bolt_EC3_interaction": 0.0511,
-      "critical_bolt": "B4"
+      "max_bolt_EC3_interaction": 0.0531,
+      "critical_bolt": "B3"
     },
     "Step_Combine": {
       "RF_sum_N": [
-        -99441.38,
-        -53272.14,
-        3551.47
+        -99431.55,
+        -53266.67,
+        3551.13
       ],
       "expected_applied_N": [
-        99441.27,
-        53272.11,
-        -3551.47
+        99431.47,
+        53266.86,
+        -3551.12
       ],
-      "equilibrium_error_pct": 9.9e-05,
-      "bolt_sum_check_diff_N": 0.0506,
-      "U_max_mm": 1.7177,
-      "U_max_support_mm": 1.7177,
+      "equilibrium_error_pct": 0.000179,
+      "bolt_sum_check_diff_N": 0.1973,
+      "U_max_mm": 0.8219,
+      "U_max_support_mm": 0.8219,
       "U_RP_mm": [
-        0.5826,
-        0.206,
-        -0.0887
+        0.3683,
+        0.1121,
+        -0.0737
       ],
-      "U_RP_mag_mm": 0.6243,
-      "S_VM_max_MPa": 247.455,
-      "S_VM_max_elem": 120489,
+      "U_RP_mag_mm": 0.3919,
+      "S_VM_max_MPa": 181.574,
+      "S_VM_max_elem": 31089,
       "S_VM_max_coords_mm": [
-        -695.18,
-        651.19,
-        39.0
+        726.78,
+        -695.17,
+        -38.92
       ],
-      "S_VM_p995_MPa": 86.858,
-      "S_VM_p999_MPa": 118.837,
-      "safety_factor_global": 1.463,
-      "safety_factor_p999": 3.046,
+      "S_VM_p995_MPa": 65.988,
+      "S_VM_p999_MPa": 89.384,
+      "safety_factor_global": 1.994,
+      "safety_factor_p999": 4.05,
       "exceeds_HAZ_105_MPa_global": true,
       "exceeds_HAZ_114_MPa_global": true,
-      "exceeds_HAZ_105_MPa_p999": true,
-      "exceeds_HAZ_114_MPa_p999": true,
-      "ALLSE_Nmm": 33091.465,
+      "exceeds_HAZ_105_MPa_p999": false,
+      "exceeds_HAZ_114_MPa_p999": false,
+      "ALLSE_Nmm": 20691.441,
       "bolts_B1_to_B6": {
         "B1": {
           "RF_N": [
-            -20869.13,
-            -15715.58,
-            -4522.87
+            -19256.16,
+            -15596.18,
+            -4624.46
           ],
-          "V_shear_N": 26124.7,
-          "N_tension_N": 4522.87,
-          "V_over_FvRd": 0.7748,
-          "N_over_FtRd": 0.0745,
-          "EC3_interaction": 0.828
+          "V_shear_N": 24779.84,
+          "N_tension_N": 4624.46,
+          "V_over_FvRd": 0.7349,
+          "N_over_FtRd": 0.0762,
+          "EC3_interaction": 0.7893
         },
         "B2": {
           "RF_N": [
-            -11094.23,
-            -11737.63,
-            -1174.94
+            -15383.46,
+            -12828.4,
+            -1363.04
           ],
-          "V_shear_N": 16150.98,
-          "N_tension_N": 1174.94,
-          "V_over_FvRd": 0.479,
-          "N_over_FtRd": 0.0194,
-          "EC3_interaction": 0.4928
+          "V_shear_N": 20030.45,
+          "N_tension_N": 1363.04,
+          "V_over_FvRd": 0.594,
+          "N_over_FtRd": 0.0225,
+          "EC3_interaction": 0.6101
         },
         "B3": {
           "RF_N": [
-            -17758.53,
-            945.31,
-            3079.31
+            -15077.21,
+            1909.48,
+            3417.24
           ],
-          "V_shear_N": 17783.67,
+          "V_shear_N": 15197.64,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.5274,
+          "V_over_FvRd": 0.4507,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.5274
+          "EC3_interaction": 0.4507
         },
         "B4": {
           "RF_N": [
-            -17692.06,
-            880.55,
-            -2149.34
+            -15016.89,
+            1845.93,
+            -2493.82
           ],
-          "V_shear_N": 17713.96,
-          "N_tension_N": 2149.34,
-          "V_over_FvRd": 0.5253,
-          "N_over_FtRd": 0.0354,
-          "EC3_interaction": 0.5506
+          "V_shear_N": 15129.92,
+          "N_tension_N": 2493.82,
+          "V_over_FvRd": 0.4487,
+          "N_over_FtRd": 0.0411,
+          "EC3_interaction": 0.478
         },
         "B5": {
           "RF_N": [
-            -11097.78,
-            -11867.11,
-            2870.87
+            -15378.86,
+            -12942.36,
+            3067.14
           ],
-          "V_shear_N": 16247.74,
+          "V_shear_N": 20100.09,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.4818,
+          "V_over_FvRd": 0.5961,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.4818
+          "EC3_interaction": 0.5961
         },
         "B6": {
           "RF_N": [
-            -20929.6,
-            -15777.69,
-            5448.45
+            -19318.9,
+            -15655.33,
+            5548.07
           ],
-          "V_shear_N": 26210.38,
+          "V_shear_N": 24865.83,
           "N_tension_N": 0.0,
-          "V_over_FvRd": 0.7773,
+          "V_over_FvRd": 0.7374,
           "N_over_FtRd": 0.0,
-          "EC3_interaction": 0.7773
+          "EC3_interaction": 0.7374
         }
       },
-      "max_bolt_EC3_interaction": 0.828,
+      "max_bolt_EC3_interaction": 0.7893,
       "critical_bolt": "B1"
     }
   }
