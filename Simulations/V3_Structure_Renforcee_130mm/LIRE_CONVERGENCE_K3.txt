@@ -1,0 +1,44 @@
+﻿Convergence du support K3 renforce - fichiers recuperes
+
+Ce dossier contient les fichiers Abaqus complets recuperes depuis les objets Git LFS locaux et les fichiers de calcul disponibles. Les empreintes SHA-256 des copies ont ete verifiees. Les sept CAE ont ete ouverts dans Abaqus et leurs jobs ont ete rapproches des neuf ODB.
+
+1. Convergence_Locale_10_5_3_2mm
+Quatre raffinements locaux du support renforce. Chaque dossier M_10mm, M_5mm, M_3mm et M_2mm contient un CAE, son ODB de calcul statique et son fichier INP. Les quatre calculs sont termines avec succes.
+Le graphique Courbe_Convergence_V3_10_5_3_2mm.png et le tableau convergence_results.json proviennent du projet.
+convergence_results.json mesure environ 1,3 Ko. Cette taille est normale pour un tableau de resultats au format texte.
+
+2. Convergence_Globale
+M1_17p75mm et M2_15mm contiennent chacun un CAE, les ODB statique et modal, les INP et les tableaux disponibles. Les quatre ODB correspondent a des calculs termines avec succes.
+M2_15mm fournit la reference a 303 924 elements utilisee pour le raffinement local.
+M3_12p5mm_Interrompu contient le maillage genere a 450 649 elements, les INP, les journaux du calcul arrete et son ODB partiel. Abaqus indique JOB_STATUS_TERMINATED_BY_EXTERNAL_REQUEST. Le calcul modal de ce maillage ne dispose pas de resultat termine.
+
+Nombre de fichiers Abaqus
+7 CAE et 9 ODB au total. Huit ODB correspondent a des calculs termines, et un ODB contient le calcul interrompu a 12,5 mm.
+
+Taille des fichiers et pointeurs Git LFS
+Les anciens fichiers de 132 a 134 octets contiennent la reference Git LFS du modele ou du resultat. Les copies CAE de ce dossier pesent entre 17 et 52 Mo, et les copies ODB entre 105 et 375 Mo. Les petits JSON, MSG ou STA sont des fichiers texte et leurs petites tailles sont attendues.
+
+Utilisation dans Abaqus
+Ouvrir le CAE du maillage souhaite avec File > Open, ou choisir son ODB dans le module Visualization.
+Pour un futur lancement de job, choisir le sous-dossier de ce maillage avec File > Set Work Directory. Abaqus y produira ses fichiers de calcul et de journal.
+
+Controle des ODB
+Convergence_Locale_10_5_3_2mm\M_10mm\Job_V3_Conv_10mm.odb | 305934 elements | TERMINE
+  Cas combine : von Mises aux points d'integration 203.35 MPa, extrapolee aux noeuds 250.87 MPa.
+Convergence_Locale_10_5_3_2mm\M_2mm\Job_V3_Conv_2mm.odb | 346946 elements | TERMINE
+  Cas combine : von Mises aux points d'integration 274.59 MPa, extrapolee aux noeuds 394.07 MPa.
+Convergence_Locale_10_5_3_2mm\M_3mm\Job_V3_Conv_3mm.odb | 321039 elements | TERMINE
+  Cas combine : von Mises aux points d'integration 205.21 MPa, extrapolee aux noeuds 264.42 MPa.
+Convergence_Locale_10_5_3_2mm\M_5mm\Job_V3_Conv_5mm.odb | 309679 elements | TERMINE
+  Cas combine : von Mises aux points d'integration 207.24 MPa, extrapolee aux noeuds 291.21 MPa.
+Convergence_Globale\M1_17p75mm\Renfort_4_Cas.odb | 202074 elements | TERMINE
+  Cas combine : von Mises aux points d'integration 152.14 MPa, extrapolee aux noeuds 228.49 MPa.
+Convergence_Globale\M1_17p75mm\Renfort_Modes.odb | 202074 elements | TERMINE
+  Premiere frequence : 59.325 Hz.
+Convergence_Globale\M2_15mm\Renfort_4_Cas.odb | 303924 elements | TERMINE
+  Cas combine : von Mises aux points d'integration 166.96 MPa, extrapolee aux noeuds 227.82 MPa.
+Convergence_Globale\M2_15mm\Renfort_Modes.odb | 303924 elements | TERMINE
+  Premiere frequence : 58.581 Hz.
+Convergence_Globale\M3_12p5mm_Interrompu\Renfort_4_Cas.odb | 450649 elements | INTERROMPU
+
+Ces controles attestent la recuperation et la lisibilite des fichiers. La conclusion de convergence doit etre etablie a partir de la variation des resultats entre maillages.

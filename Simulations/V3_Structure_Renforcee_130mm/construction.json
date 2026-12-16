@@ -1,0 +1,26 @@
+{
+  "area_mm2": 689384.868197276,
+  "area_mesh_mm2": 689624.7787124033,
+  "center_mm": [
+    4.1816327911871505e-14,
+    -2.3947397180920825e-14,
+    -6.913190369840086
+  ],
+  "pack_mass_kg": 330.0,
+  "bolt_nominal_mm": 145.0,
+  "bolt_axial_N_per_mm": 84000.0,
+  "loads_N": {
+    "Poids": 3237.3,
+    "Longitudinal_X_pos_28g": 90644.40000000001,
+    "Transversal_Y_pos_15g": 48559.5
+  },
+  "pressure_weight_MPa": 0.004695925526281796,
+  "models": [
+    "M357_Analyse_modale",
+    "M357_Batterie_1450x1259"
+  ],
+  "jobs": [
+    "Renfort_4_Cas",
+    "Renfort_Modes"
+  ]
+}
