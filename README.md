@@ -40,7 +40,7 @@ projet-support-batterie-ev/
 │   └── Simulation_Abaqus/                       # Modèles .cae, .odb, .inp & Images/ V1
 ├── V2_Grille_130mm/                             # Version 2 — Grille renforcée 130 mm (Farid El Abisisi)
 │   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks/ & Images/ V2
-│   └── Simulation_Abaqus/                       # Modèles .cae, .odb, .inp, Sauvegardes/ & Images/ V2
+│   └── Simulation_Abaqus/                       # Modèles .cae, .odb, .inp & Images/ V2
 ├── V3_Parois_Renforcees_130mm/                  # Version 3 — Parois renforcées 130 mm & V3.1 H90 (Farid El Abisisi)
 │   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks/, V31_CATIA_H90/ & Images/ V3
 │   └── Simulation_Abaqus/                       # Modèle V3 (15 mm), Images/ + études de convergence locale & globale
@@ -57,10 +57,10 @@ projet-support-batterie-ev/
 ├── notes/                                       # Base mémoire globale interconnectée (.md)
 ├── Presentation/                                # Supports de soutenance (Presentation_Finale/, Version 38 diapositives/, Complements/)
 ├── Rapports/                                    # Rapports, guides et captures organisés
-│   ├── Rapport final/                           # Rapport final DOCX / PDF et trame
+│   ├── Rapport final/                           # Rapport final DOCX / PDF
 │   ├── Conception et fabrication/               # Notes RDM, groupes G1-G7, boulonnerie, fabrication V3.1
-│   ├── Guides et Methodologie Abaqus/           # Guides Abaqus, procédures P1/P2, synthèses, restauration LFS & Scripts_PDF/
-│   └── Cadrage et Choix Materiaux/              # Cadrage sujet 3, rapport choix matériaux, passation & Images/ Granta/QFD
+│   ├── Guides et Methodologie Abaqus/           # Guides Abaqus, procédures P1/P2, synthèses et restauration LFS
+│   └── Cadrage et Choix Materiaux/              # Cadrage sujet 3, rapport choix matériaux & Images/ Granta/QFD
 ├── source projet/                               # Archives sources brutes classées
 │   ├── 01_Choix_Materiaux_Granta_QFD/           # Tableurs QFD, rapports et bases Granta Selector (.ces)
 │   ├── 02_Cadrage_et_Normes/                    # Cadrage DOCX/PDF, normes applicables et schémas initiaux
@@ -94,7 +94,6 @@ projet-support-batterie-ev/
 - [Rapports/Guides et Methodologie Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf) — Synthèse complète des améliorations V1 → V2 → V3
 - [Rapports/Guides et Methodologie Abaqus/Rapport_final_methodologie_Abaqus_M357.docx](Rapports/Guides%20et%20Methodologie%20Abaqus/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
 - [Rapports/Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
-- [Rapports/Guides et Methodologie Abaqus/Scripts_PDF/](Rapports/Guides%20et%20Methodologie%20Abaqus/Scripts_PDF/) — Galerie de captures et scripts Python générateurs de PDF
 - [source projet/](source%20projet/) — CAO d’origine (`03_CAO_Sources_Initiales/Assemblage_M357_boulonne.step`, `Plan_Assemblage_M357_Complet.dxf`), tableurs QFD/Granta (`01_Choix_Materiaux_Granta_QFD/`) et documents sources (`02_Cadrage_et_Normes/`)
 
 ---

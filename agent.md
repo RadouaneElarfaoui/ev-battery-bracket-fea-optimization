@@ -45,7 +45,7 @@ projet-support-batterie-ev/
 │   └── notes/                                 # Notes complètes (00 à 08 + INDEX.md)
 ├── Elements_Communs_CAO/                      # Plans techniques V1–V3 & Boulonnerie_SolidWorks/
 ├── Presentation/                              # Supports de soutenance (Presentation_Finale/, Version 38 diapositives/, Complements/)
-├── Rapports/                                  # Rapport final, Conception, Guides Abaqus (+ Scripts_PDF/), Cadrage (+ Images/)
+├── Rapports/                                  # Rapport final, Conception, Guides Abaqus, Cadrage (+ Images/)
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
 ├── source projet/                             # 01_Choix_Materiaux_Granta_QFD/, 02_Cadrage_et_Normes/, 03_CAO_Sources_Initiales/
 ├── README.md
