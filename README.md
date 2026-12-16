@@ -83,7 +83,7 @@ projet-support-batterie-ev/
 
 ### 2. Rapports, présentation et sources (`Presentation/`, `Rapports/`, `source projet/`)
 - [Presentation/](Presentation/) — Supports de soutenance (`Presentation_Finale/`, `Version 38 diapositives/`, `Complements/`)
-- [Rapports/Rapport final/Rapport final complet - M357.pdf](Rapports/Rapport%20final/Rapport%20final%20complet%20-%20M357.pdf) & [version DOCX](Rapports/Rapport%20final/M357_Rapport_de_projet_Support_Batterie_V1_V2_V3_Optimisation.docx) — Rapport final complet du projet
+- [Rapports/Rapport final/raport-finale.pdf](Rapports/Rapport%20final/raport-finale.pdf) & [version DOCX](Rapports/Rapport%20final/M357_Rapport_de_projet_Support_Batterie_V1_V2_V3_Optimisation.docx) — Rapport final complet du projet
 - [Rapports/Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf](Rapports/Cadrage%20et%20Choix%20Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
 - [Rapports/Cadrage et Choix Materiaux/Rapport_complet_choix_materiaux_CP.pdf](Rapports/Cadrage%20et%20Choix%20Materiaux/Rapport_complet_choix_materiaux_CP.pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
 - [Rapports/Conception et fabrication/Support_groupes_dimensions.pdf](Rapports/Conception%20et%20fabrication/Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7
