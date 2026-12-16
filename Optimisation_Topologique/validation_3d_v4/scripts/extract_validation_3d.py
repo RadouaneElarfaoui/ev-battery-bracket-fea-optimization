@@ -10,7 +10,7 @@ import re
 import numpy as np
 from odbAccess import openOdb
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4"
 ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D.odb")
 DAT_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D.dat")
 STA_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D.sta")

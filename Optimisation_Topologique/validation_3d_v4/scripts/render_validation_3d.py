@@ -9,7 +9,7 @@ from abaqus import session
 from abaqusConstants import *
 import visualization
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4"
 ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D.odb")
 IMG_DIR = os.path.join(BASE_DIR, "images")
 

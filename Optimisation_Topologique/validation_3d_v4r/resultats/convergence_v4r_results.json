@@ -1,9 +1,9 @@
 {
-  "model": "Support_Batterie_M357_V3_1_Renforce (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, boss A R20/B R26, M12)",
+  "model": "Support_Batterie_M357_V4_Renforce (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, boss A R20/B R26, M12)",
   "volume_mm3": 11848228.29,
   "mass_support_kg": 31.9902,
   "hybrid_continuum_reference": {
-    "source": "scratch/presize_v31_sketch/presize_sketch_results.json (S9_Sweet_H80)",
+    "source": "scratch/presize_v4r_sketch/presize_sketch_results.json (S9_Sweet_H80)",
     "f1_hyb_raw_Hz": 50.095,
     "f1_hyb_calibrated_Hz": 51.243,
     "shell_elems": 13641,
@@ -343,7 +343,7 @@
     },
     {
       "level": "M5_Val",
-      "source": "validation_3d_v31_results.json",
+      "source": "validation_3d_v4r_results.json",
       "seed_mm": 19.0,
       "bore_seed_mm": 4.5,
       "deviation_factor": 0.05,

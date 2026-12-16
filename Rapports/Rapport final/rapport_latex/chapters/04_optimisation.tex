@@ -37,8 +37,54 @@ Les deux variantes d'optimisation (\textbf{V4} et \textbf{V4 renforcée}) sont m
 \end{eqbox}
 
 \begin{remarque}
-Par rapport aux simulations du Chapitre~3 (basées sur des modèles de référence à $4$ cas statiques), la campagne d'optimisation ajoute un cas de torsion diagonale, intègre systématiquement l'inertie propre du support dans tous les pas statiques et applique un contrôle normatif Eurocode~3 sur les réactions des six ancrages châssis $B_1$--$B_6$, ainsi qu'un suivi des zones affectées thermiquement (ZAT/HAZ : $105$--$114\,\text{MPa}$).
+Par rapport aux simulations du Chapitre~3 (basées sur des modèles de référence à $4$ cas statiques), la campagne d'optimisation ajoute un cas de torsion diagonale, intègre systématiquement l'inertie propre du support dans tous les pas statiques et applique un contrôle normatif Eurocode~3 sur les réactions des six ancrages châssis $B_1$--$B_6$, ainsi qu'un suivi des zones affectées thermiquement (ZAT/HAZ : $105$--$114\,\text{MPa}$). Par ailleurs, pour correspondre au mieux aux chemins d'efforts issus de l'optimisation topologique, les quatre ancrages d'angle $B_1, B_3, B_4, B_6$ sont repositionnés en alignement radial ($X_B = \pm 732{,}74\,\text{mm}$, $Y_B = \pm 720\,\text{mm}$, angle $44{,}50^\circ$, contre $X_B = \pm 520\,\text{mm}$ dans la maquette V1--V3) et l'encombrement en plan est ramené à $1\,520 \times 1\,496\,\text{mm}$. La même appellation \textbf{V4} / \textbf{V4 renforcée} (\texttt{S9\_Sweet\_H80}) est utilisée dans les archives CAO et Abaqus du dépôt (\texttt{Optimisation\_Topologique/}).
 \end{remarque}
+
+\section{Optimisation topologique 2,5D (Abaqus/Tosca) et choix du profilé}
+
+Préalablement à la reconstruction CAO 3D des variantes allégées, une étude d'optimisation topologique 2,5D a été conduite sous \textbf{Abaqus/Tosca} (algorithme \texttt{GENERAL\_OPTIMIZATION}, méthode SIMP) sur un domaine coque plein (\texttt{S4R}/\texttt{S3}, $1\,600 \times 1\,575\,\text{mm}$, épaisseur équivalente $45\,\text{mm}$, $15\,542$ éléments). L'objectif consiste à minimiser l'énergie de déformation normalisée multi-cas sous les contraintes de volume maximal ($\le 32\,\%$) et de première fréquence propre ($f_1 \ge 50{,}0\,\text{Hz}$), avec double symétrie planaire ($XZ$ et $YZ$) et gel géométrique des zones de fixation.
+
+\begin{hypothese}{Formulation multi-cas et continuité monobloc (cadre figé et torsion)}
+Afin d'éviter qu'un choc longitudinal dominant ($28g$) ne gomme la raideur verticale et torsionnelle, la fonction objectif normalisée pondère quatre sollicitations appliquées à $100\,\%$ : \textbf{30\,\% Choc X ($28g$)}, \textbf{30\,\% Choc Y ($15g$)}, \textbf{20\,\% Poids Z ($1g$)} et \textbf{20\,\% Torsion diagonale ($\pm 5\,000\,\text{N}$ sur $A_1/A_6$ vs $A_3/A_4$)}. L'introduction d'un patin d'appui central sous le fond du pack (\texttt{Set\_Centre}, rééquilibré à $R = 30\,\text{mm}$) et d'un cadre périphérique figé (\texttt{Set\_Cadre}, largeur $56\,\text{mm}$) assure une topologie 100\,\% monobloc continue.
+\end{hypothese}
+
+Quatre campagnes successives ont permis de converger vers la topologie retenue (Tableau~\ref{tab:ch4_campagnes_topo}, Figures~\ref{fig:ch4_topo_treillis} et~\ref{fig:ch4_topo_conv}) : le passage à l'alignement radial $X_B = \pm 732{,}74\,\text{mm}$ couplé à cette \textbf{formulation monobloc (cadre figé et torsion)} atteint directement $f_1 = 59{,}27\,\text{Hz} > 50\,\text{Hz}$ au Cycle~35 et révèle un treillis composé d'un cadre périphérique, d'une croix en X à $44{,}5^\circ$ reliant $B\text{--}A\text{--}\text{Centre}\text{--}A\text{--}B$ et d'une colonne centrale triangulée.
+
+\begin{table}[H]
+  \centering
+  \caption{Comparaison des quatre campagnes Tosca SIMP conduisant au treillis monobloc}
+  \label{tab:ch4_campagnes_topo}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{3.5cm}|R{2.1cm}|R{1.4cm}|R{2.5cm}|R{1.6cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Campagne} & \textbf{Vol. / Masse 2,5D} & \textbf{Objectif} & \textbf{Choc X $28g$ ($\sigma_{\text{VM}}$ / $u_{\max}$)} & \textbf{$f_1$ (Hz)} & \textbf{Continuité} \\ \hline
+    Initial ($X_B = \pm 520\,\text{mm}$, $25\,\%$) & $24{,}98\,\%$ ($76{,}48\,\text{kg}$) & $3{,}51$ & $51{,}00\,\text{MPa}$ / $0{,}583\,\text{mm}$ & $48{,}13$ & Monobloc (croix + centre) \\ \hline
+    Option 1 (vertical $\pm 575\,\text{mm}$, $25\,\%$) & $24{,}96\,\%$ ($76{,}41\,\text{kg}$) & $3{,}27$ & $43{,}39\,\text{MPa}$ / $0{,}513\,\text{mm}$ & $46{,}93$ & Monobloc (grille + centre) \\ \hline
+    Option 2 libre (radial $\pm 732{,}74\,\text{mm}$, $25\,\%$) & $24{,}99\,\%$ ($76{,}51\,\text{kg}$) & $3{,}93$ & $44{,}56\,\text{MPa}$ / $0{,}528\,\text{mm}$ & $46{,}04$ & 5 îlots déconnectés \\ \hline
+    \textbf{Option 2 monobloc} (radial, cadre + torsion, $32\,\%$, \textbf{retenue}) & $\mathbf{31{,}85\,\%}$ ($\mathbf{97{,}52\,\text{kg}}$) & $\mathbf{1{,}74}$ & $\mathbf{30{,}25\,\text{MPa}}$ / $\mathbf{0{,}342\,\text{mm}}$ & $\mathbf{59{,}27}$ & \textbf{100\,\% monobloc continu} \\ \hline
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/topo_treillis_filtre.png}
+  \caption{Carte de densité filtrée (\texttt{MAT\_PROP\_NORMALIZED} $\ge 0{,}35$) montrant le cadre, la croix à $44{,}5^\circ$ et la colonne centrale}
+  \label{fig:ch4_topo_treillis}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+    \includegraphics[width=0.70\linewidth, height=0.50\textheight, keepaspectratio]{figures/ch4/topo_convergence.png}
+  \caption{Évolution de la fonction objectif normalisée ($-69{,}0\,\%$), de la fraction volumique ($31{,}85\,\%$) et de $f_1$ ($59{,}27\,\text{Hz}$)}
+  \label{fig:ch4_topo_conv}
+\end{figure}
+
+Pour traduire cette topologie 2,5D en profilés extrudés 3D, $59$ configurations réparties sur $7$ familles de sections (ouvertes en C/U/I/Oméga, tubulaires monocellules RHS et bi-chambres) ont été évaluées analytiquement et par modèle poutre 3D. Les profilés ouverts ont été disqualifiés en torsion ($J \approx 3\,100\,\text{mm}^4$, mode torsionnel à $33{,}0\,\text{Hz}$), tandis que le tube creux rectangulaire fermé monocellule \textbf{\texttt{RHS 56 $\times$ 55 $\times$ 4{,}0\,mm}} s'est imposé devant la section bi-chambre grâce à son absence de conflit d'âme centrale au droit des $12$ alésages et à la possibilité d'intégrer des \textbf{entretoises anti-écrasement} (\texttt{OD 20 / ID 11\,mm}) sous précharge des vis.
 
 \section{Version V4 : Variante optimisée initiale}
 
@@ -46,9 +92,7 @@ La première variante issue de l'optimisation (\textbf{V4}, voir Annexe~\ref{ann
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Maillage C3D10 de la version V4}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_maillage.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_maillage.png}
   \caption{Maillage volumique \texttt{C3D10} de la version V4 ($149\,617$ éléments, $298\,936$ nœuds)}
   \label{fig:ch4_v4_maillage}
 \end{figure}
@@ -57,66 +101,56 @@ Les résultats complets de la simulation sont regroupés dans le Tableau~\ref{ta
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Résultats EF de la version V4 ($24{,}23\,\text{kg}$)}
-    \footnotesize
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabularx}{\linewidth}{@{}L{2.8cm} R{2.0cm} R{1.9cm} R{1.6cm} R{1.8cm} R{2.1cm} X@{}}
-      \toprule
-      \textbf{Cas de charge} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{$P_{99{,}9}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$u_{\max}$ (mm)} & \textbf{$\text{EC3}_{\max}$ (Vis)} & \textbf{Statut CDC} \\
-      \midrule
-      Poids propre ($1g$) & $34{,}48$ & $17{,}44$ & $10{,}50$ & $0{,}536$ & $0{,}009$ (B2) & Conforme \\
-      Choc X ($28g$) & $298{,}56$ & $146{,}74$ & $1{,}21$ & $1{,}681$ & $0{,}953$ (B1) & Non conforme ($n < 1{,}5$) \\
-      Choc Y ($15g$) & $131{,}94$ & $62{,}44$ & $2{,}74$ & $0{,}746$ & $0{,}492$ (B5) & Conforme \\
-      Torsion ($\pm 5\,\text{kN}$) & $127{,}32$ & $64{,}42$ & $2{,}84$ & $0{,}671$ & $0{,}101$ (B3) & Conforme \\
-      Combiné ($X + Y$) & $357{,}72$ & $160{,}16$ & $1{,}01$ & $2{,}133$ & $1{,}203$ (B1) & Non conforme ($n$, EC3) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Synthèse des grandeurs statiques et boulonnerie M10 pour la version V4}
   \label{tab:ch4_v4_res}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.8cm}|R{2.0cm}|R{1.9cm}|R{1.6cm}|R{1.8cm}|R{2.1cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Cas de charge} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{$P_{99{,}9}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$u_{\max}$ (mm)} & \textbf{$\text{EC3}_{\max}$ (Vis)} & \textbf{Statut CDC} \\ \hline
+    Poids propre ($1g$) & $34{,}48$ & $17{,}44$ & $10{,}50$ & $0{,}536$ & $0{,}009$ (B2) & Conforme \\ \hline
+    Choc X ($28g$) & $298{,}56$ & $146{,}74$ & $1{,}21$ & $1{,}681$ & $0{,}953$ (B1) & Non conforme ($n < 1{,}5$) \\ \hline
+    Choc Y ($15g$) & $131{,}94$ & $62{,}44$ & $2{,}74$ & $0{,}746$ & $0{,}492$ (B5) & Conforme \\ \hline
+    Torsion ($\pm 5\,\text{kN}$) & $127{,}32$ & $64{,}42$ & $2{,}84$ & $0{,}671$ & $0{,}101$ (B3) & Conforme \\ \hline
+    Combiné ($X + Y$) & $357{,}72$ & $160{,}16$ & $1{,}01$ & $2{,}133$ & $1{,}203$ (B1) & Non conforme ($n$, EC3) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Contrainte de von Mises -- Choc X (V4)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_chocX.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_chocX.png}
   \caption{Champ de contrainte de von Mises sous choc longitudinal $28g$ sur V4 ($\sigma_{\max} = 298{,}56\,\text{MPa}$)}
   \label{fig:ch4_v4_vm_x}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Contrainte de von Mises -- Choc Y (V4)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_chocY.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_chocY.png}
   \caption{Champ de contrainte de von Mises sous choc transversal $15g$ sur V4 ($\sigma_{\max} = 131{,}94\,\text{MPa}$)}
   \label{fig:ch4_v4_vm_y}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Contrainte de von Mises -- Torsion (V4)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_torsion.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_torsion.png}
   \caption{Champ de contrainte de von Mises sous torsion diagonale sur V4 ($\sigma_{\max} = 127{,}32\,\text{MPa}$)}
   \label{fig:ch4_v4_vm_t}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Déplacement maximal -- Choc X (V4)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_deplacement_chocX.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_deplacement_chocX.png}
   \caption{Déplacement total sous choc longitudinal $28g$ sur V4 ($u_{\max} = 1{,}681\,\text{mm}$)}
   \label{fig:ch4_v4_u_x}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Mode propre 1 -- $f_1 = 34{,}04\,\text{Hz}$ (V4)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_mode1.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_mode1.png}
   \caption{Premier mode propre de flexion verticale de la version V4 ($f_1 = 34{,}038\,\text{Hz} < 50\,\text{Hz}$)}
   \label{fig:ch4_v4_mode1}
 \end{figure}
@@ -135,119 +169,103 @@ Six raffinements successifs de maillage \texttt{C3D10} ont été évalués, du M
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Convergence du maillage C3D10 (V4 renforcée)}
-    \footnotesize
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabularx}{\linewidth}{@{}L{2.5cm} R{1.5cm} R{1.7cm} R{1.7cm} R{1.9cm} R{2.0cm} X@{}}
-      \toprule
-      \textbf{Maillage} & \textbf{Pas (mm)} & \textbf{Éléments} & \textbf{$f_1$ (Hz)} & \textbf{$u_{\max,X}$ (mm)} & \textbf{$\sigma_{\text{comb}}$ (MPa)} & \textbf{$\text{EC3}_{\text{comb}}$} \\
-      \midrule
-      Maillage 1 & $42{,}0$ & $20\,371$ & $62{,}042$ & $0{,}6958$ & $133{,}79$ & $0{,}7856$ \\
-      Maillage 2 & $33{,}0$ & $31\,316$ & $60{,}882$ & $0{,}7013$ & $128{,}02$ & $0{,}7875$ \\
-      Maillage 3 & $28{,}5$ & $43\,178$ & $59{,}349$ & $0{,}7134$ & $157{,}66$ & $0{,}7875$ \\
-      Maillage 4 & $24{,}5$ & $60\,614$ & $58{,}561$ & $0{,}7282$ & $172{,}16$ & $0{,}7881$ \\
-      Maillage 5 & $21{,}5$ & $90\,866$ & $57{,}334$ & $0{,}7433$ & $173{,}81$ & $0{,}7888$ \\
-      Maillage 6 (réf.) & $19{,}0$ & $104\,193$ & $56{,}906$ & $0{,}7488$ & $181{,}57$ & $0{,}7893$ \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Évolution des grandeurs modales, statiques et EC3 selon le maillage (V4 renforcée)}
   \label{tab:ch4_v4r_conv}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.5cm}|R{1.5cm}|R{1.7cm}|R{1.7cm}|R{1.9cm}|R{2.0cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Maillage} & \textbf{Pas (mm)} & \textbf{Éléments} & \textbf{$f_1$ (Hz)} & \textbf{$u_{\max,X}$ (mm)} & \textbf{$\sigma_{\text{comb}}$ (MPa)} & \textbf{$\text{EC3}_{\text{comb}}$} \\ \hline
+    Maillage 1 & $42{,}0$ & $20\,371$ & $62{,}042$ & $0{,}6958$ & $133{,}79$ & $0{,}7856$ \\ \hline
+    Maillage 2 & $33{,}0$ & $31\,316$ & $60{,}882$ & $0{,}7013$ & $128{,}02$ & $0{,}7875$ \\ \hline
+    Maillage 3 & $28{,}5$ & $43\,178$ & $59{,}349$ & $0{,}7134$ & $157{,}66$ & $0{,}7875$ \\ \hline
+    Maillage 4 & $24{,}5$ & $60\,614$ & $58{,}561$ & $0{,}7282$ & $172{,}16$ & $0{,}7881$ \\ \hline
+    Maillage 5 & $21{,}5$ & $90\,866$ & $57{,}334$ & $0{,}7433$ & $173{,}81$ & $0{,}7888$ \\ \hline
+    Maillage 6 (réf.) & $19{,}0$ & $104\,193$ & $56{,}906$ & $0{,}7488$ & $181{,}57$ & $0{,}7893$ \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Maillage C3D10 de référence 19\,mm (V4 renforcée)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_maillage.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_v4r_maillage.png}
   \caption{Maillage volumique \texttt{C3D10} de la version V4 renforcée ($104\,193$ éléments, $186\,829$ nœuds)}
   \label{fig:ch4_v4r_maillage}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Convergence -- Fréquence et déplacement (V4 renforcée)}
-    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_convergence_maillage.png}
-  \end{imgframe}
+    \includegraphics[width=0.95\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch4/val3d_v4r_convergence_maillage.png}
   \caption{Courbes de convergence de $f_1$, $u_{\max}$ et de l'énergie de déformation (V4 renforcée)}
   \label{fig:ch4_v4r_conv_m}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Convergence -- Contraintes et EC3 (V4 renforcée)}
-    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_convergence_contraintes_ec3.png}
-  \end{imgframe}
+    \includegraphics[width=\linewidth, height=0.40\textheight, keepaspectratio]{figures/ch4/val3d_v4r_convergence_contraintes_ec3.png}
   \caption{Convergence des contraintes de von Mises ($P_{99{,}9}$, pic) et du ratio EC3 M12 (V4 renforcée)}
   \label{fig:ch4_v4r_conv_ec3}
 \end{figure}
 
 \subsection{Résultats détaillés et validation de V4 renforcée}
 
-Au maillage de référence de $19{,}0\,\text{mm}$, l'ensemble des cas de charge est synthétisé dans le Tableau~\ref{tab:ch4_v4r_res} et illustré par les Figures~\ref{fig:ch4_v4r_vm_x} à~\ref{fig:ch4_v4r_mode1}. Les fréquences propres s'établissent à $56{,}906\,\text{Hz}$ (mode~1), $93{,}682\,\text{Hz}$ (mode~2), $122{,}05\,\text{Hz}$ (mode~3), $122{,}08\,\text{Hz}$ (mode~4), $137{,}16\,\text{Hz}$ (mode~5) et $137{,}51\,\text{Hz}$ (mode~6).
+Au maillage de référence de $19{,}0\,\text{mm}$, l'ensemble des cas de charge est synthétisé dans le Tableau~\ref{tab:ch4_v4r_res} et illustré par les Figures~\ref{fig:ch4_v4r_vm_x} à~\ref{fig:ch4_v4r_mode1}. Les fréquences propres s'établissent à $56{,}906\,\text{Hz}$ (mode~1), $93{,}682\,\text{Hz}$ (mode~2), $122{,}05\,\text{Hz}$ (mode~3), $122{,}08\,\text{Hz}$ (mode~4), $137{,}16\,\text{Hz}$ (mode~5) et $137{,}51\,\text{Hz}$ (mode~6). Une vérification continue complémentaire par modèle hybride coque/solide (\texttt{S4R+C3D4}) ainsi que l'extrapolation asymptotique de Richardson sur les maillages \texttt{C3D10} ($52{,}42$--$55{,}38\,\text{Hz}$) confirment toutes deux le maintien de la fréquence fondamentale au-dessus du seuil réglementaire ($f_{1,\text{hyb}} = 50{,}10\,\text{Hz}$ brut / $51{,}24\,\text{Hz}$ calibré $> 50{,}0\,\text{Hz}$).
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Résultats EF de V4 renforcée ($31{,}99\,\text{kg}$)}
-    \footnotesize
-    \setlength{\tabcolsep}{3pt}
-    \begin{tabularx}{\linewidth}{@{}L{2.5cm} R{1.9cm} R{1.8cm} R{1.5cm} R{1.7cm} R{2.0cm} X@{}}
-      \toprule
-      \textbf{Cas de charge} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{$P_{99{,}9}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$u_{\max}$ (mm)} & \textbf{$\text{EC3}_{\max}$ (M12)} & \textbf{Statut CDC} \\
-      \midrule
-      Poids propre ($1g$) & $16{,}22$ & $8{,}15$ & $22{,}31$ & $0{,}169$ & $0{,}002$ (B5) & Conforme \\
-      Choc X ($28g$) & $175{,}91$ & $81{,}14$ & $2{,}06$ & $0{,}749$ & $0{,}612$ (B1) & Conforme \\
-      Choc Y ($15g$) & $58{,}77$ & $33{,}65$ & $6{,}16$ & $0{,}258$ & $0{,}397$ (B2) & Conforme \\
-      Torsion ($\pm 5\,\text{kN}$) & $78{,}57$ & $37{,}29$ & $4{,}61$ & $0{,}263$ & $0{,}053$ (B3) & Conforme \\
-      Combiné ($X + Y$) & $181{,}57$ & $89{,}38$ & $1{,}99$ & $0{,}822$ & $0{,}789$ (B1) & \textbf{Conforme} \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Synthèse des grandeurs statiques et boulonnerie M12 pour V4 renforcée}
   \label{tab:ch4_v4r_res}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.5cm}|R{1.9cm}|R{1.8cm}|R{1.5cm}|R{1.7cm}|R{2.0cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Cas de charge} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{$P_{99{,}9}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$u_{\max}$ (mm)} & \textbf{$\text{EC3}_{\max}$ (M12)} & \textbf{Statut CDC} \\ \hline
+    Poids propre ($1g$) & $16{,}22$ & $8{,}15$ & $22{,}31$ & $0{,}169$ & $0{,}002$ (B5) & Conforme \\ \hline
+    Choc X ($28g$) & $175{,}91$ & $81{,}14$ & $2{,}06$ & $0{,}749$ & $0{,}612$ (B1) & Conforme \\ \hline
+    Choc Y ($15g$) & $58{,}77$ & $33{,}65$ & $6{,}16$ & $0{,}258$ & $0{,}397$ (B2) & Conforme \\ \hline
+    Torsion ($\pm 5\,\text{kN}$) & $78{,}57$ & $37{,}29$ & $4{,}61$ & $0{,}263$ & $0{,}053$ (B3) & Conforme \\ \hline
+    Combiné ($X + Y$) & $181{,}57$ & $89{,}38$ & $1{,}99$ & $0{,}822$ & $0{,}789$ (B1) & \textbf{Conforme} \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Contrainte de von Mises -- Choc X (V4 renforcée)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_vonmises_chocX.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_v4r_vonmises_chocX.png}
   \caption{Champ de contrainte de von Mises sous choc longitudinal $28g$ sur V4 renforcée ($\sigma_{\max} = 175{,}91\,\text{MPa}$)}
   \label{fig:ch4_v4r_vm_x}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Contrainte de von Mises -- Choc Y (V4 renforcée)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_vonmises_chocY.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_v4r_vonmises_chocY.png}
   \caption{Champ de contrainte de von Mises sous choc transversal $15g$ sur V4 renforcée ($\sigma_{\max} = 58{,}77\,\text{MPa}$)}
   \label{fig:ch4_v4r_vm_y}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Contrainte de von Mises -- Torsion (V4 renforcée)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_vonmises_torsion.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_v4r_vonmises_torsion.png}
   \caption{Champ de contrainte de von Mises sous torsion diagonale sur V4 renforcée ($\sigma_{\max} = 78{,}57\,\text{MPa}$)}
   \label{fig:ch4_v4r_vm_t}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Déplacement maximal -- Choc X (V4 renforcée)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_deplacement_chocX.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_v4r_deplacement_chocX.png}
   \caption{Déplacement total sous choc longitudinal $28g$ sur V4 renforcée ($u_{\max} = 0{,}749\,\text{mm}$)}
   \label{fig:ch4_v4r_u_x}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Mode propre 1 -- $f_1 = 56{,}91\,\text{Hz}$ (V4 renforcée)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_mode1.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch4/val3d_v4r_mode1.png}
   \caption{Premier mode propre de l'architecture V4 renforcée ($f_1 = 56{,}906\,\text{Hz} > 50\,\text{Hz}$)}
   \label{fig:ch4_v4r_mode1}
 \end{figure}
@@ -258,25 +276,25 @@ Le Tableau~\ref{tab:ch4_comparatif_opt} compare directement l'architecture de r�
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Comparatif V3 vs V4 et V4 renforcée}
-    \footnotesize
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabularx}{\linewidth}{@{}L{3.2cm} R{2.4cm} R{2.4cm} R{2.6cm} X@{}}
-      \toprule
-      \textbf{Indicateur (Cas combiné)} & \textbf{V3 (12\,mm)} & \textbf{V4 (initiale)} & \textbf{V4 renforcée} & \textbf{Gain V4 renf. vs V3} \\
-      \midrule
-      Hauteur / Vis B & $130\,\text{mm}$ / M12 & $55\,\text{mm}$ / M10 & $80\,\text{mm}$ / M12 & Encombrement $-38{,}5\,\%$ \\
-      Masse support (kg) & $45{,}50$ & $24{,}23$ & $\mathbf{31{,}99}$ & $\mathbf{-13{,}51\,\text{kg}\;(-29{,}7\,\%)}$ \\
-      $\sigma_{\text{VM,max}}$ (MPa) & $203{,}77$ & $357{,}72$ & $181{,}57$ & $-10{,}9\,\%$ ($P_{99{,}9} = 89{,}38\,\text{MPa}$) \\
-      Coefficient $n$ ($\ge 1{,}5$) & $1{,}78$ & $1{,}01$ & $\mathbf{1{,}99}$ & $+11{,}8\,\%$ de marge \\
-      Déplacement $u_{\max}$ (mm) & $1{,}595$ & $2{,}133$ & $\mathbf{0{,}822}$ & $-48{,}5\,\%$ ($< 3{,}0\,\text{mm}$) \\
-      Fréquence $f_1$ (Hz) & $58{,}003$ & $34{,}038$ & $\mathbf{56{,}906}$ & $> 50{,}0\,\text{Hz}$ ($+13{,}8\,\%$) \\
-      Ratio $\text{EC3}_{\max}$ ($\le 1{,}0$) & --- & $1{,}203$ (M10) & $\mathbf{0{,}789}$ (M12) & Conforme ($21{,}1\,\%$ marge) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Comparaison de la référence V3 et des versions optimisées V4 et V4 renforcée}
   \label{tab:ch4_comparatif_opt}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{3.2cm}|R{2.4cm}|R{2.4cm}|R{2.6cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Indicateur (Cas combiné)} & \textbf{V3 (12\,mm)} & \textbf{V4 (initiale)} & \textbf{V4 renforcée} & \textbf{Gain V4 renf. vs V3} \\ \hline
+    Hauteur / Vis B & $130\,\text{mm}$ / M12 & $55\,\text{mm}$ / M10 & $80\,\text{mm}$ / M12 & Encombrement $-38{,}5\,\%$ \\ \hline
+    Masse support (kg) & $45{,}50$ & $24{,}23$ & $\mathbf{31{,}99}$ & $\mathbf{-13{,}51\,\text{kg}\;(-29{,}7\,\%)}$ \\ \hline
+    $\sigma_{\text{VM,max}}$ (MPa) & $203{,}77$ & $357{,}72$ & $181{,}57$ & $-10{,}9\,\%$ ($P_{99{,}9} = 89{,}38\,\text{MPa}$) \\ \hline
+    Coefficient $n$ ($\ge 1{,}5$) & $1{,}78$ & $1{,}01$ & $\mathbf{1{,}99}$ & $+11{,}8\,\%$ de marge \\ \hline
+    Déplacement $u_{\max}$ (mm) & $1{,}595$ & $2{,}133$ & $\mathbf{0{,}822}$ & $-48{,}5\,\%$ ($< 3{,}0\,\text{mm}$) \\ \hline
+    Fréquence $f_1$ (Hz) & $58{,}003$ & $34{,}038$ & $\mathbf{56{,}906}$ & $> 50{,}0\,\text{Hz}$ ($+13{,}8\,\%$) \\ \hline
+    Ratio $\text{EC3}_{\max}$ ($\le 1{,}0$) & --- & $1{,}203$ (M10) & $\mathbf{0{,}789}$ (M12) & Conforme ($21{,}1\,\%$ marge) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{resultat}{Validation de l'architecture V4 renforcée}
@@ -312,23 +330,23 @@ Les principaux acquis de l'étude s'articulent autour de quatre étapes complém
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Synthèse comparative et conformité}
-    \footnotesize
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabularx}{\linewidth}{@{}L{2.8cm} R{1.6cm} R{2.0cm} R{1.5cm} R{1.7cm} X@{}}
-      \toprule
-      \textbf{Architecture} & \textbf{Masse (kg)} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$f_1$ (Hz)} & \textbf{Verdict cahier des charges} \\
-      \midrule
-      V1 ($55\,\text{mm}$) & $40{,}41$ & $160{,}04$ & $2{,}26$ & $39{,}049$ & Non conforme ($f_1 < 50\,\text{Hz}$) \\
-      V2 ($130\,\text{mm}$) & $34{,}25$ & $238{,}38$ & $1{,}52$ & $51{,}839$ & Marge insuffisante (point chaud) \\
-      V3 ($12\,\text{mm}$, réf.) & $45{,}50$ & $203{,}77$ & $1{,}78$ & $58{,}003$ & Conforme ($u_{\max} = 1{,}595\,\text{mm}$) \\
-      V4 ($55\,\text{mm}$, init.) & $24{,}23$ & $357{,}72$ & $1{,}01$ & $34{,}038$ & Non conforme ($n$, $f_1$, EC3 M10) \\
-      V4 renforcée ($80\,\text{mm}$) & $\mathbf{31{,}99}$ & $\mathbf{181{,}57}$ & $\mathbf{1{,}99}$ & $\mathbf{56{,}906}$ & \textbf{Validée} ($\text{EC3} = 0{,}789$, $-29{,}7\,\%$ masse) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Bilan comparatif des architectures étudiées vis-à-vis des critères ONU R100 et M357}
   \label{tab:bilan_general_projet}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.8cm}|R{1.6cm}|R{2.0cm}|R{1.5cm}|R{1.7cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Architecture} & \textbf{Masse (kg)} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$f_1$ (Hz)} & \textbf{Verdict cahier des charges} \\ \hline
+    V1 ($55\,\text{mm}$) & $40{,}41$ & $160{,}04$ & $2{,}26$ & $39{,}049$ & Non conforme ($f_1 < 50\,\text{Hz}$) \\ \hline
+    V2 ($130\,\text{mm}$) & $34{,}25$ & $238{,}38$ & $1{,}52$ & $51{,}839$ & Marge insuffisante (point chaud) \\ \hline
+    V3 ($12\,\text{mm}$, réf.) & $45{,}50$ & $203{,}77$ & $1{,}78$ & $58{,}003$ & Conforme ($u_{\max} = 1{,}595\,\text{mm}$) \\ \hline
+    V4 ($55\,\text{mm}$, init.) & $24{,}23$ & $357{,}72$ & $1{,}01$ & $34{,}038$ & Non conforme ($n$, $f_1$, EC3 M10) \\ \hline
+    V4 renforcée ($80\,\text{mm}$) & $\mathbf{31{,}99}$ & $\mathbf{181{,}57}$ & $\mathbf{1{,}99}$ & $\mathbf{56{,}906}$ & \textbf{Validée} ($\text{EC3} = 0{,}789$, $-29{,}7\,\%$ masse) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{resultat}{Solution finale retenue : V4 renforcée}

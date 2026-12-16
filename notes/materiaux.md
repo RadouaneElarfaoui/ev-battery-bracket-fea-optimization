@@ -27,7 +27,7 @@ Issue de la présélection **Ansys Granta Selector 2023 R2** (387 fiches → 30 
 - **Matériau** : Acier **DP600** supposé ($E = 200\,000\text{ MPa}$, $\nu = 0{,}30$, $\rho = 7{,}85 \times 10^{-9}\text{ tonne/mm}^3 = 7\,850\text{ kg/m}^3$).
 
 ## Journal des ajouts
-- **2026-12-03** : Synthèse depuis [Rapports/Rapport_complet_choix_materiaux_CP (1).pdf](../Rapports/Rapport_complet_choix_materiaux_CP%20(1).pdf) et [Rapports/M357_Cadrage_Sujet3_Version_finale (2).pdf](../Rapports/M357_Cadrage_Sujet3_Version_finale%20(2).pdf).
+- **2026-12-03** : Synthèse depuis [Rapports/Cadrage et Choix Materiaux/Rapport_complet_choix_materiaux_CP.pdf](../Rapports/Cadrage%20et%20Choix%20Materiaux/Rapport_complet_choix_materiaux_CP.pdf) et [Rapports/Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf](../Rapports/Cadrage%20et%20Choix%20Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf).
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)

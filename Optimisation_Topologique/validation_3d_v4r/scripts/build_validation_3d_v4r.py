@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Construction du modele EF 3D solide de validation V3.1 (CATIA STEP -> Abaqus C3D10)
-Support de batterie M357 V3.1 (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56,
+Construction du modele EF 3D solide de validation V4 renforcee (CATIA STEP -> Abaqus C3D10)
+Support de batterie M357 V4 renforcee (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56,
 4 renforts d'angle 44, noyau R55/R50, bossages A R20 / B R26, vis B1..B6 en M12 cl. 10.9, Al 6010-T6).
 Unites coherentes : mm - N - s - tonne - MPa
 """
@@ -12,11 +12,11 @@ from abaqus import Mdb, mdb, session
 from abaqusConstants import *
 import part, material, section, assembly, step, interaction, load, mesh, regionToolset, sketch
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v31"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4r"
 WORK_DIR = os.path.join(BASE_DIR, "modele")
-LOG_PATH = os.path.join(BASE_DIR, "scripts", "build_validation_3d_v31.log")
-STEP_REL = os.path.join("..", "..", "cao", "Support_Batterie_M357_V3_1_Renforce.stp")
-CAE_PATH = os.path.join(WORK_DIR, "Support_M357_Validation_3D_V31.cae")
+LOG_PATH = os.path.join(BASE_DIR, "scripts", "build_validation_3d_v4r.log")
+STEP_REL = os.path.join("..", "..", "cao", "Support_Batterie_M357_V4_Renforce.stp")
+CAE_PATH = os.path.join(WORK_DIR, "Support_M357_Validation_3D_V4R.cae")
 
 os.chdir(WORK_DIR)
 STEP_PATH = os.path.abspath(STEP_REL)
@@ -55,7 +55,7 @@ PTS_B = [
     (-XB_RAD,  720.0), (0.0,  720.0), (XB_RAD,  720.0)
 ]
 PT_CENTRE = (0.0, 0.0)
-R_PAD_A = 22.0   # identique V3.0 / pre-dimensionnement (diametre rondelle M10)
+R_PAD_A = 22.0   # identique V4 / pre-dimensionnement (diametre rondelle M10)
 R_PAD_B = 22.0   # strictement inscrit dans r_boss_b = 26.0 mm
 R_CENTRE = 30.0
 R_BORE_A = 5.5   # M10 pack
@@ -215,7 +215,7 @@ p.SectionAssignment(
 
 mp_mat = p.getMassProperties()
 mass_kg = float(mp_mat['mass']) * 1000.0
-print("Masse Abaqus Support_3D V3.1 : %.4f kg (volume %.2f mm3)" % (mass_kg, float(mp_mat['volume'])))
+print("Masse Abaqus Support_3D V4 renforcee : %.4f kg (volume %.2f mm3)" % (mass_kg, float(mp_mat['volume'])))
 
 # 5. ASSEMBLY, RP-1, INERTIE, COUPLING
 a = m.rootAssembly
@@ -390,13 +390,13 @@ a.regenerate()
 
 # 8. JOB & SAUVEGARDE CAE
 mdb.Job(
-    name='Job_Validation_3D_V31', model='Model-1',
-    description='Validation EF 3D solide C3D10 du support M357 V3.1 S9_Sweet_H80 (H=80, 4 renforts, M12)',
+    name='Job_Validation_3D_V4R', model='Model-1',
+    description='Validation EF 3D solide C3D10 du support M357 V4 renforcee S9_Sweet_H80 (H=80, 4 renforts, M12)',
     type=ANALYSIS, memory=70, memoryUnits=PERCENTAGE, getMemoryFromAnalysis=True,
     resultsFormat=ODB, numThreadsPerMpiProcess=1, multiprocessingMode=DEFAULT,
     numCpus=2, numDomains=2, numGPUs=0
 )
-mdb.jobs['Job_Validation_3D_V31'].writeInput(consistencyChecking=OFF)
+mdb.jobs['Job_Validation_3D_V4R'].writeInput(consistencyChecking=OFF)
 mdb.saveAs(pathName=CAE_PATH)
 
 print("CAE sauvegarde :", CAE_PATH)

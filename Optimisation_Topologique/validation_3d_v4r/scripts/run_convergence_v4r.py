@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Etude de convergence de maillage (C3D10) du support V3.1 (S9_Sweet_H80 : 1520 x 1496 x 80 mm).
-Execute M1..M4 dans scratch/convergence_v31/ en supprimant
+Etude de convergence de maillage (C3D10) du support V4 renforcee (S9_Sweet_H80 : 1520 x 1496 x 80 mm).
+Execute M1..M4 dans scratch/convergence_v4r/ en supprimant
 immediatement les fichiers binaires apres extraction, et integre le point M5_Val
-deja valide dans validation_3d_v31_results.json.
-Executer via : abaqus cae noGUI=run_convergence_v31.py
+deja valide dans validation_3d_v4r_results.json.
+Executer via : abaqus cae noGUI=run_convergence_v4r.py
 """
 import glob
 import json
@@ -19,11 +19,11 @@ import part, material, section, assembly, step, interaction, load, mesh, regionT
 from odbAccess import openOdb
 
 REPO_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev"
-BASE_DIR = os.path.join(REPO_DIR, "Optimisation_Topologique", "validation_3d_v31")
-STEP_PATH = os.path.join(REPO_DIR, "Optimisation_Topologique", "cao", "Support_Batterie_M357_V3_1_Renforce.stp")
-VAL31_JSON = os.path.join(BASE_DIR, "resultats", "validation_3d_v31_results.json")
-OUT_JSON = os.path.join(BASE_DIR, "resultats", "convergence_v31_results.json")
-SCRATCH_DIR = r"C:\Users\ELARFAOUI\.gemini\antigravity\brain\3944955a-64f4-4ae9-95e0-c4b7159c34f8\scratch\convergence_v31"
+BASE_DIR = os.path.join(REPO_DIR, "Optimisation_Topologique", "validation_3d_v4r")
+STEP_PATH = os.path.join(REPO_DIR, "Optimisation_Topologique", "cao", "Support_Batterie_M357_V4_Renforce.stp")
+VAL31_JSON = os.path.join(BASE_DIR, "resultats", "validation_3d_v4r_results.json")
+OUT_JSON = os.path.join(BASE_DIR, "resultats", "convergence_v4r_results.json")
+SCRATCH_DIR = r"C:\Users\ELARFAOUI\.gemini\antigravity\brain\3944955a-64f4-4ae9-95e0-c4b7159c34f8\scratch\convergence_v4r"
 
 if not os.path.exists(SCRATCH_DIR):
     os.makedirs(SCRATCH_DIR)
@@ -389,7 +389,7 @@ def load_m5_reference():
         }
     return {
         'level': 'M5_Val',
-        'source': 'validation_3d_v31_results.json',
+        'source': 'validation_3d_v4r_results.json',
         'seed_mm': 19.0,
         'bore_seed_mm': 4.5,
         'deviation_factor': 0.05,
@@ -421,11 +421,11 @@ errors_list = []
 def save_out():
     sorted_pts = sorted(results_list, key=lambda x: x['elements'])
     payload = {
-        'model': 'Support_Batterie_M357_V3_1_Renforce (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, boss A R20/B R26, M12)',
+        'model': 'Support_Batterie_M357_V4_Renforce (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, boss A R20/B R26, M12)',
         'volume_mm3': round(vol_mm3, 2),
         'mass_support_kg': round(mass_supp_kg, 4),
         'hybrid_continuum_reference': {
-            'source': 'scratch/presize_v31_sketch/presize_sketch_results.json (S9_Sweet_H80)',
+            'source': 'scratch/presize_v4r_sketch/presize_sketch_results.json (S9_Sweet_H80)',
             'f1_hyb_raw_Hz': 50.095,
             'f1_hyb_calibrated_Hz': 51.243,
             'shell_elems': 13641,

@@ -1,14 +1,14 @@
-# Étude de convergence de maillage 3D (`C3D10`) — Support V3.1 (`S9_Sweet_H80`)
+# Étude de convergence de maillage 3D (`C3D10`) — Support V4 renforcée (`S9_Sweet_H80`)
 
-**Objectif** : Démontrer l'indépendance vis-à-vis du maillage de la validation EF 3D de la **V3.1 reconstruite (`S9_Sweet_H80` : $H = 80\text{ mm}$, 4 renforts d'angle, $31{,}99\text{ kg}$)** en traçant l'évolution de l'ensemble des grandeurs mécaniques sur **6 niveaux de maillage `C3D10`** (de `20 371` à `104 193` éléments) complétés par l'analyse **Richardson / GCI** et la **référence continue hybride coque `S4R` + noyaux solides `C3D4`**.
+**Objectif** : Démontrer l'indépendance vis-à-vis du maillage de la validation EF 3D de la **V4 renforcée reconstruite (`S9_Sweet_H80` : $H = 80\text{ mm}$, 4 renforts d'angle, $31{,}99\text{ kg}$)** en traçant l'évolution de l'ensemble des grandeurs mécaniques sur **6 niveaux de maillage `C3D10`** (de `20 371` à `104 193` éléments) complétés par l'analyse **Richardson / GCI** et la **référence continue hybride coque `S4R` + noyaux solides `C3D4`**.
 
 ---
 
 ## 1. Protocole de l'étude de convergence
 
-- **Géométrie** : [Support_Batterie_M357_V3_1_Renforce.stp](../cao/Support_Batterie_M357_V3_1_Renforce.stp) (`11 848 228,29 mm³`, `31,9902 kg` en `Al 6010-T6`, `COG = (0,0,0)`).
-- **Script reproductible** : [run_convergence_v31.py](../validation_3d_v31/scripts/run_convergence_v31.py) et tracé [plot_convergence_v31.py](../validation_3d_v31/scripts/plot_convergence_v31.py).
-- **Gestion mémoire / disque** : les niveaux `M1` à `M4` sont résolus dans le dossier scratch avec suppression immédiate des binaires (`.odb`, `.sim`, `.res`, `.stt`) juste après extraction, puis raccordés au maillage de validation finale `M5_Val` (`Job_Validation_3D_V31.odb`, `104 193 C3D10`, régénérable via [build_validation_3d_v31.py](../validation_3d_v31/scripts/build_validation_3d_v31.py)). *Le plafond à `104 193` éléments tient compte de la capacité du poste (`7,88 Go` RAM, `~4,1 Go` libres sur `C:`), les résolutions à `126k+` saturant l'espace temporaire Lanczos.*
+- **Géométrie** : [Support_Batterie_M357_V4_Renforce.stp](../cao/Support_Batterie_M357_V4_Renforce.stp) (`11 848 228,29 mm³`, `31,9902 kg` en `Al 6010-T6`, `COG = (0,0,0)`).
+- **Script reproductible** : [run_convergence_v4r.py](../validation_3d_v4r/scripts/run_convergence_v4r.py) et tracé [plot_convergence_v4r.py](../validation_3d_v4r/scripts/plot_convergence_v4r.py).
+- **Gestion mémoire / disque** : les niveaux `M1` à `M4` sont résolus dans le dossier scratch avec suppression immédiate des binaires (`.odb`, `.sim`, `.res`, `.stt`) juste après extraction, puis raccordés au maillage de validation finale `M5_Val` (`Job_Validation_3D_V4R.odb`, `104 193 C3D10`, régénérable via [build_validation_3d_v4r.py](../validation_3d_v4r/scripts/build_validation_3d_v4r.py)). *Le plafond à `104 193` éléments tient compte de la capacité du poste (`7,88 Go` RAM, `~4,1 Go` libres sur `C:`), les résolutions à `126k+` saturant l'espace temporaire Lanczos.*
 - **Critères d'équilibre vérifiés sur chaque niveau** : $0$ élément défaillant (`Failed = 0`) et résidu d'équilibre statique $\varepsilon_{\text{éq}} \le 0{,}00045\,\%$ sur tous les cas.
 
 ---
@@ -29,9 +29,9 @@
 
 ## 3. Courbes de convergence générées
 
-![Convergence globale V3.1](../validation_3d_v31/images/val3d_v31_convergence_maillage.png)
+![Convergence globale V4 renforcée](../validation_3d_v4r/images/val3d_v4r_convergence_maillage.png)
 
-![Convergence contraintes et EC3 V3.1](../validation_3d_v31/images/val3d_v31_convergence_contraintes_ec3.png)
+![Convergence contraintes et EC3 V4 renforcée](../validation_3d_v4r/images/val3d_v4r_convergence_contraintes_ec3.png)
 
 ---
 
@@ -62,9 +62,9 @@ Sur la dernière transition **`M4` $\rightarrow$ `M5_Val`**, **toutes les grande
 
 ---
 
-## 5. Synthèse & différence décisive par rapport à l'ancienne `V3.1 H8`
+## 5. Synthèse & différence décisive par rapport à l'ancienne `V4 renforcée H8`
 
-1. **Pourquoi `S9_Sweet_H80` résout définitivement le doute asymptotique** : sur l'ancienne `V3.1 H8`, l'extrapolation de $f_1$ retombait à `47,7–49,5 Hz` et le contrôle hybride continu `S4R + C3D4` confirmait `46,894 Hz < 50 Hz`. Grâce à l'ajout des **4 contrefiches d'angle (`44 mm`)** fidèles au croquis et au passage à **`tf = 4,3 mm` / `col = 76 mm`**, **toutes** les estimations asymptotiques de `S9_Sweet_H80` — Richardson $p=2$ (`52,42–55,38 Hz`), extrapolation linéaire (`52,62 Hz`) **et** modèle continu hybride coque+noyaux (`50,095 Hz` brut / `51,243 Hz` calibré) — restent **strictement au-dessus du seuil ONU R100 de `50,0 Hz`**.
+1. **Pourquoi `S9_Sweet_H80` résout définitivement le doute asymptotique** : sur l'ancienne `V4 renforcée H8`, l'extrapolation de $f_1$ retombait à `47,7–49,5 Hz` et le contrôle hybride continu `S4R + C3D4` confirmait `46,894 Hz < 50 Hz`. Grâce à l'ajout des **4 contrefiches d'angle (`44 mm`)** fidèles au croquis et au passage à **`tf = 4,3 mm` / `col = 76 mm`**, **toutes** les estimations asymptotiques de `S9_Sweet_H80` — Richardson $p=2$ (`52,42–55,38 Hz`), extrapolation linéaire (`52,62 Hz`) **et** modèle continu hybride coque+noyaux (`50,095 Hz` brut / `51,243 Hz` calibré) — restent **strictement au-dessus du seuil ONU R100 de `50,0 Hz`**.
 2. **Contraintes pic vs champ courant** : $\sigma_{\text{VM,max}}$ local (`175,9 MPa` en Choc X, `181,6 MPa` en Combiné) reste localisé sur l'arête vive non congée en face inférieure (`Z = -38,92 mm`) et conserve un facteur de sécurité $n_{\text{global}} = 1{,}994 \ge 1{,}50$ même sans congés de raccordement. Le champ courant à `99,9 %` reste à `81,1–89,4 MPa` ($n_{p99,9} \ge 4{,}05$).
 
-**Données complètes JSON** : [convergence_v31_results.json](../validation_3d_v31/resultats/convergence_v31_results.json).
+**Données complètes JSON** : [convergence_v4r_results.json](../validation_3d_v4r/resultats/convergence_v4r_results.json).

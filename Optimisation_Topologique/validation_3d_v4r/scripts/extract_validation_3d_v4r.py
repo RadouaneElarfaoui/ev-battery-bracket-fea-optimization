@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Extraction complete des resultats EF 3D V3.1 depuis Job_Validation_3D_V31.odb.
+Extraction complete des resultats EF 3D V4 renforcee depuis Job_Validation_3D_V4R.odb.
 Verification Eurocode 3 des vis chassis B1..B6 en M12 classe 10.9 (As = 84.3 mm2).
-Executer via : abaqus python extract_validation_3d_v31.py
+Executer via : abaqus python extract_validation_3d_v4r.py
 """
 import json
 import math
@@ -11,11 +11,11 @@ import re
 import numpy as np
 from odbAccess import openOdb
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v31"
-ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V31.odb")
-DAT_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V31.dat")
-STA_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V31.sta")
-OUT_JSON = os.path.join(BASE_DIR, "resultats", "validation_3d_v31_results.json")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4r"
+ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V4R.odb")
+DAT_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V4R.dat")
+STA_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V4R.sta")
+OUT_JSON = os.path.join(BASE_DIR, "resultats", "validation_3d_v4r_results.json")
 
 M_BAT_KG = 330.0
 RE_MPA = 362.0
@@ -84,7 +84,7 @@ else:
     m_supp_kg = m_supp_from_rf_kg
 
 res = {
-    "version": "V3.1 (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, hub R55/R50, boss A R20 / B R26, M12 B1-B6)",
+    "version": "V4 renforcee (S9_Sweet_H80 : H=80, tw=3.0, tf=4.3, col=76, diag=56, 4 braces=44, hub R55/R50, boss A R20 / B R26, M12 B1-B6)",
     "status_completed": sta_completed,
     "bolt_spec_chassis": BOLT_SPEC,
     "mesh": {

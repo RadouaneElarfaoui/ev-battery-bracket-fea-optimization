@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Analyse de convergence (Richardson / GCI + variations relatives) et generation des
-2 planches de courbes de convergence de maillage V3.1 (C3D10).
-Executer via : abaqus python plot_convergence_v31.py
+2 planches de courbes de convergence de maillage V4 renforcee (C3D10).
+Executer via : abaqus python plot_convergence_v4r.py
 """
 import json
 import math
@@ -12,8 +12,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v31"
-IN_JSON = os.path.join(BASE_DIR, "resultats", "convergence_v31_results.json")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4r"
+IN_JSON = os.path.join(BASE_DIR, "resultats", "convergence_v4r_results.json")
 IMG_DIR = os.path.join(BASE_DIR, "images")
 
 with open(IN_JSON, "r") as f:
@@ -159,7 +159,7 @@ x_max = float(np.max(elems_k)) + 10.0
 # --- FIGURE 1 : 2x2 Grandeurs globales & Taux de variation ---
 fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.2), dpi=300)
 fig.suptitle(
-    "Étude de convergence de maillage 3D (C3D10) — Support M357 V3.1 S9_Sweet_H80 (H = 80 mm, 31,99 kg)",
+    "Étude de convergence de maillage 3D (C3D10) — Support M357 V4 renforcee S9_Sweet_H80 (H = 80 mm, 31,99 kg)",
     fontsize=12.5, fontweight='bold', y=0.98
 )
 
@@ -249,14 +249,14 @@ ax.set_ylim(0.0, y_var_max)
 ax.legend(loc='upper right', fontsize=8)
 
 plt.tight_layout(rect=[0, 0, 1, 0.95])
-fig1_path = os.path.join(IMG_DIR, "val3d_v31_convergence_maillage.png")
+fig1_path = os.path.join(IMG_DIR, "val3d_v4r_convergence_maillage.png")
 fig.savefig(fig1_path, dpi=300)
 plt.close(fig)
 
 # --- FIGURE 2 : 1x2 Contraintes (p99.5, p99.9, max) & Boulonnerie EC3 M12 ---
 fig2, axes2 = plt.subplots(1, 2, figsize=(13.5, 5.4), dpi=300)
 fig2.suptitle(
-    "Convergence des contraintes Von Mises et des réactions boulonnerie M12 (V3.1 S9_Sweet_H80 C3D10)",
+    "Convergence des contraintes Von Mises et des réactions boulonnerie M12 (V4 renforcee S9_Sweet_H80 C3D10)",
     fontsize=12.5, fontweight='bold', y=0.98
 )
 
@@ -299,7 +299,7 @@ ax.set_ylim(max(0.40, float(np.min(ec3_cx)) - 0.12), 1.08)
 ax.legend(loc='lower right')
 
 plt.tight_layout(rect=[0, 0, 1, 0.93])
-fig2_path = os.path.join(IMG_DIR, "val3d_v31_convergence_contraintes_ec3.png")
+fig2_path = os.path.join(IMG_DIR, "val3d_v4r_convergence_contraintes_ec3.png")
 fig2.savefig(fig2_path, dpi=300)
 plt.close(fig2)
 

@@ -33,9 +33,7 @@ La structure de type grille mécano-soudée en alliage d'aluminium \textbf{6010-
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Assemblage boulonné de référence V1 sous SolidWorks}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/v1_assemblage_complet.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch2/v1_assemblage_complet.png}
   \caption{Modèle CAO 3D de l'assemblage de référence V1 (support, pack batterie et châssis)}
   \label{fig:ch2_v1_assemblage}
 \end{figure}
@@ -44,21 +42,21 @@ Les plans de définition SolidWorks (\texttt{M357-SUP-V1} à \texttt{M357-SUP-V3
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Implantation des 12 axes de fixation (repère vue de face V1--V3)}
-    \small
-    \begin{tabularx}{\linewidth}{@{}C{2.5cm} Y L{4.4cm}@{}}
-      \toprule
-      \textbf{Ordonnée $Y$ (mm)} & \textbf{Abscisses $X$ (mm)} & \textbf{Fonction sur la grille} \\
-      \midrule
-      $67{,}5$ & $280 \;/\; 800 \;/\; 1\,320$ & 3 ancrages B inférieurs (châssis) \\
-      $222{,}5$ & $225 \;/\; 800 \;/\; 1\,375$ & 3 attaches A inférieures (pack batterie) \\
-      $1\,352{,}5$ & $225 \;/\; 800 \;/\; 1\,375$ & 3 attaches A supérieures (pack batterie) \\
-      $1\,507{,}5$ & $280 \;/\; 800 \;/\; 1\,320$ & 3 ancrages B supérieurs (châssis) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Coordonnées des 12 perçages $\varnothing 11\,\text{mm}$ et portées coaxiales $\varnothing 44\,\text{mm}$ (V1 à V3)}
   \label{tab:ch2_implantation_axes}
+  \small
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|C{2.5cm}|Y|L{4.4cm}|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Ordonnée $Y$ (mm)} & \textbf{Abscisses $X$ (mm)} & \textbf{Fonction sur la grille} \\ \hline
+    $67{,}5$ & $280 \;/\; 800 \;/\; 1\,320$ & 3 ancrages B inférieurs (châssis) \\ \hline
+    $222{,}5$ & $225 \;/\; 800 \;/\; 1\,375$ & 3 attaches A inférieures (pack batterie) \\ \hline
+    $1\,352{,}5$ & $225 \;/\; 800 \;/\; 1\,375$ & 3 attaches A supérieures (pack batterie) \\ \hline
+    $1\,507{,}5$ & $280 \;/\; 800 \;/\; 1\,320$ & 3 ancrages B supérieurs (châssis) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \subsection{Protocole de simulation sous Abaqus/CAE 2024}
@@ -82,23 +80,23 @@ L'ensemble des grandeurs géométriques, matérielles et inertielles est saisi d
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Unités Abaqus et matériau Al 6010-T6}
-    \small
-    \begin{tabularx}{\linewidth}{@{} L{3.6cm} C{2.6cm} X @{}}
-      \toprule
-      \textbf{Grandeur} & \textbf{Unité Abaqus} & \textbf{Valeur retenue dans les modèles M357} \\
-      \midrule
-      Longueur & $\text{mm}$ & Encombrement : $1\,600 \times 1\,575 \times 130\,\text{mm}$ ($55\,\text{mm}$ en V1) \\
-      Masse / Densité $\rho$ & $\text{t}$ $\mid$ $\text{t/mm}^3$ & Pack : $0{,}330\,\text{t}$ ($330\,\text{kg}$) $\mid$ $\rho = 2{,}70 \times 10^{-9}\,\text{t/mm}^3$ \\
-      Inertie rotationnelle & $\text{t}\cdot\text{mm}^2$ & $I_{11} = 44\,375{,}2$ ; $I_{22} = 58\,604{,}2$ ; $I_{33} = 101\,408{,}0$ \\
-      Force / Raideur & $\text{N}$ $\mid$ $\text{N/mm}$ & $F_X = 90\,644{,}7\,\text{N}$ ; $K_1 = K_2 = 32\,307{,}7$ ; $K_3 = 84\,000\,\text{N/mm}$ \\
-      Contrainte / Module $E$ & $\text{MPa}$ ($\text{N/mm}^2$) & $E = 69\,000\,\text{MPa}$, $\nu = 0{,}33$, $R_e = 362\,\text{MPa}$ \\
-      Fréquence propre & $\text{Hz}$ ($\text{cycle/s}$) & Seuil minimal : $f_1 > 50{,}0\,\text{Hz}$ \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Paramètres d'entrée et système d'unités cohérent sous Abaqus/CAE 2024}
   \label{tab:unites_abaqus}
+  \small
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{3.6cm}|C{2.6cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Grandeur} & \textbf{Unité Abaqus} & \textbf{Valeur retenue dans les modèles M357} \\ \hline
+    Longueur & $\text{mm}$ & Encombrement : $1\,600 \times 1\,575 \times 130\,\text{mm}$ ($55\,\text{mm}$ en V1) \\ \hline
+    Masse / Densité $\rho$ & $\text{t}$ $\mid$ $\text{t/mm}^3$ & Pack : $0{,}330\,\text{t}$ ($330\,\text{kg}$) $\mid$ $\rho = 2{,}70 \times 10^{-9}\,\text{t/mm}^3$ \\ \hline
+    Inertie rotationnelle & $\text{t}\cdot\text{mm}^2$ & $I_{11} = 44\,375{,}2$ ; $I_{22} = 58\,604{,}2$ ; $I_{33} = 101\,408{,}0$ \\ \hline
+    Force / Raideur & $\text{N}$ $\mid$ $\text{N/mm}$ & $F_X = 90\,644{,}7\,\text{N}$ ; $K_1 = K_2 = 32\,307{,}7$ ; $K_3 = 84\,000\,\text{N/mm}$ \\ \hline
+    Contrainte / Module $E$ & $\text{MPa}$ ($\text{N/mm}^2$) & $E = 69\,000\,\text{MPa}$, $\nu = 0{,}33$, $R_e = 362\,\text{MPa}$ \\ \hline
+    Fréquence propre & $\text{Hz}$ ($\text{cycle/s}$) & Seuil minimal : $f_1 > 50{,}0\,\text{Hz}$ \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{hypothese}{Liaisons châssis et répartition des efforts}
@@ -117,22 +115,22 @@ Quatre étapes indépendantes sont résolues dans un même job statique (Tableau
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Cas de charge statiques (Abaqus/Standard)}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\linewidth}{@{} L{3.8cm} L{3.6cm} X R{2.6cm} @{}}
-      \toprule
-      \textbf{Nom du Step} & \textbf{Sollicitation ONU R100} & \textbf{Type de chargement} & \textbf{Résultante} \\
-      \midrule
-      \texttt{Poids} & Poids propre du pack ($1g$, $-Z$) & \textit{Pressure} uniforme & $F_Z = -3\,237{,}3\,\text{N}$ \\
-      \texttt{Longitudinal\_\allowbreak X\_pos\_28g} & Choc longitudinal $+28g$ ($+X$) & \textit{Surface traction} ($+X$) + \textit{Pressure} $p_x$ & $F_X = +90\,644{,}7\,\text{N}$ \\
-      \texttt{Transversal\_\allowbreak Y\_pos\_15g} & Choc transversal $+15g$ ($+Y$) & \textit{Surface traction} ($+Y$) + \textit{Pressure} $p_y$ & $F_Y = +48\,559{,}6\,\text{N}$ \\
-      \texttt{Combine\_\allowbreak Poids\_\allowbreak X28g\_Y15g} & Cas combiné ($1g + 28g\,X + 15g\,Y$) & \textit{Surface traction} résultante ($0{,}8815\,; 0{,}4722\,; 0$) + $p_Z + p_x + p_y$ & $F_X, F_Y, F_Z$ simultanés \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Récapitulatif des quatre cas de charge statiques implémentés}
   \label{tab:cas_statiques}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{3.8cm}|L{3.6cm}|X|R{2.6cm}|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Nom du Step} & \textbf{Sollicitation ONU R100} & \textbf{Type de chargement} & \textbf{Résultante} \\ \hline
+    \texttt{Poids} & Poids propre du pack ($1g$, $-Z$) & \textit{Pressure} uniforme & $F_Z = -3\,237{,}3\,\text{N}$ \\ \hline
+    \texttt{Longitudinal\_\allowbreak X\_pos\_28g} & Choc longitudinal $+28g$ ($+X$) & \textit{Surface traction} ($+X$) + \textit{Pressure} $p_x$ & $F_X = +90\,644{,}7\,\text{N}$ \\ \hline
+    \texttt{Transversal\_\allowbreak Y\_pos\_15g} & Choc transversal $+15g$ ($+Y$) & \textit{Surface traction} ($+Y$) + \textit{Pressure} $p_y$ & $F_Y = +48\,559{,}6\,\text{N}$ \\ \hline
+    \texttt{Combine\_\allowbreak Poids\_\allowbreak X28g\_Y15g} & Cas combiné ($1g + 28g\,X + 15g\,Y$) & \textit{Surface traction} résultante ($0{,}8815\,; 0{,}4722\,; 0$) + $p_Z + p_x + p_y$ & $F_X, F_Y, F_Z$ simultanés \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{hypothese}{Pack rigide et raideur des fixations M10}
@@ -157,9 +155,7 @@ La variante initiale \textbf{V1} repose sur une grille plane de faible encombrem
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Vue isométrique CAO 3D du support initial V1}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/v1_support_seul.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch2/v1_support_seul.png}
   \caption{Modèle CAO 3D de la variante initiale V1 (hauteur $55\,\text{mm}$, masse $40{,}41\,\text{kg}$)}
   \label{fig:ch2_v1_seul}
 \end{figure}
@@ -170,18 +166,14 @@ Dans le cas combiné critique, V1 présente une contrainte maximale aux points d
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{V1 -- Contrainte de von Mises (cas combiné : $160{,}04\,\text{MPa}$ IP)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v1_von_mises.png}
-  \end{imgframe}
+    \includegraphics[width=0.85\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v1_von_mises.png}
   \caption{Distribution de la contrainte de von Mises sur la version V1 (cas combiné)}
   \label{fig:v1_vm}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{V1 -- Mode propre 1 ($f_1 = 39{,}049\,\text{Hz} < 50\,\text{Hz}$)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v1_mode1.png}
-  \end{imgframe}
+    \includegraphics[width=0.85\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v1_mode1.png}
   \caption{Premier mode propre de flexion verticale sur la version V1}
   \label{fig:v1_mode1}
 \end{figure}
@@ -206,18 +198,14 @@ Pour corriger le déficit de rigidité de V1 tout en allégeant la structure, la
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Vue isométrique CAO 3D du support allégé V2}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/v2_support_iso.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch2/v2_support_iso.png}
   \caption{Modèle CAO 3D de la variante allégée V2 (hauteur $130\,\text{mm}$, masse $34{,}25\,\text{kg}$)}
   \label{fig:ch2_v2_iso}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Comparaison géométrique et dimensionnelle V1 vers V2}
-    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/comparaison_v1_v2.png}
-  \end{imgframe}
+    \includegraphics[width=0.96\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch2/comparaison_v1_v2.png}
   \caption{Évolution des sections des profilés, de la hauteur totale et des plaques internes entre V1 et V2}
   \label{fig:ch2_comp_v1_v2}
 \end{figure}
@@ -228,18 +216,14 @@ L'analyse modale (Figure~\ref{fig:v2_mode1}) confirme le franchissement du seuil
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{V2 -- Contrainte de von Mises (cas combiné : $238{,}38\,\text{MPa}$ IP)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v2_von_mises.png}
-  \end{imgframe}
+    \includegraphics[width=0.85\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v2_von_mises.png}
   \caption{Distribution de la contrainte de von Mises sur la version V2 (cas combiné)}
   \label{fig:v2_vm}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{V2 -- Mode propre 1 ($f_1 = 51{,}839\,\text{Hz} > 50\,\text{Hz}$)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v2_mode1.png}
-  \end{imgframe}
+    \includegraphics[width=0.85\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v2_mode1.png}
   \caption{Premier mode propre de flexion verticale sur la version V2}
   \label{fig:v2_mode1}
 \end{figure}
@@ -262,18 +246,14 @@ La variante \textbf{V3} conserve l'encombrement extérieur de V2 ($1\,600 \times
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Vue isométrique CAO 3D du support renforcé V3}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/v3_support_iso.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch2/v3_support_iso.png}
   \caption{Modèle CAO 3D de la variante renforcée V3 (hauteur $130\,\text{mm}$, masse $45{,}50\,\text{kg}$)}
   \label{fig:ch2_v3_iso}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Comparaison géométrique et dimensionnelle V2 vers V3}
-    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/comparaison_v2_v3.png}
-  \end{imgframe}
+    \includegraphics[width=0.96\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch2/comparaison_v2_v3.png}
   \caption{Épaississement des parois et renforcement des congés de raccordement ($R12\,\text{mm}$) entre V2 et V3}
   \label{fig:ch2_comp_v2_v3}
 \end{figure}
@@ -284,18 +264,14 @@ Au maillage de référence $15\,\text{mm}$ ($303\,924$ éléments \texttt{C3D10}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{V3 -- Contrainte de von Mises ($15\,\text{mm}$, cas combiné : $166{,}96\,\text{MPa}$ IP)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v3_von_mises.png}
-  \end{imgframe}
+    \includegraphics[width=0.85\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v3_von_mises.png}
   \caption{Distribution de la contrainte de von Mises sur la version V3 ($15\,\text{mm}$)}
   \label{fig:v3_vm}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{V3 -- Mode propre 1 ($15\,\text{mm}$, $f_1 = 58{,}581\,\text{Hz}$)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v3_mode1.png}
-  \end{imgframe}
+    \includegraphics[width=0.85\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v3_mode1.png}
   \caption{Premier mode propre de flexion verticale sur la version V3 ($15\,\text{mm}$)}
   \label{fig:v3_mode1}
 \end{figure}
@@ -304,38 +280,34 @@ Afin de garantir l'indépendance des résultats vis-à-vis de la discrétisation
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Convergence du maillage sur V3 (éléments C3D10)}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\linewidth}{@{} L{2.3cm} R{1.7cm} R{2.1cm} R{1.6cm} R{1.6cm} R{1.9cm} X @{}}
-      \toprule
-      \textbf{Taille de maille} & \textbf{Éléments} & \textbf{$\sigma_{\text{VM,max}}$ (IP)} & \textbf{$P_{99{,}5}$ (IP)} & \textbf{$u_{\max}$} & \textbf{$f_1$ (Mode 1)} & \textbf{Écart $\varepsilon_{F1}$} \\
-      \midrule
-      Cas 1 ($20\,\text{mm}$) & $231\,928$ & $148{,}97\,\text{MPa}$ & $63{,}74\,\text{MPa}$ & --- & $59{,}791\,\text{Hz}$ & Référence \\
-      Cas 2 ($15\,\text{mm}$) & $303\,924$ & $166{,}96\,\text{MPa}$ & $66{,}67\,\text{MPa}$ & $1{,}524\,\text{mm}$ & $58{,}581\,\text{Hz}$ & $2{,}02\,\%$ \\
-      \textbf{Cas 3 ($12\,\text{mm}$)} & $398\,257$ & $203{,}77\,\text{MPa}$ & $68{,}67\,\text{MPa}$ & $1{,}595\,\text{mm}$ & $58{,}003\,\text{Hz}$ & $0{,}99\,\%$ ($< 1\,\%$) \\
-      Cas 4 ($10\,\text{mm}$) & $500\,678$ & $218{,}22\,\text{MPa}$ & $69{,}28\,\text{MPa}$ & $1{,}621\,\text{mm}$ & $57{,}705\,\text{Hz}$ & $0{,}51\,\%$ ($< 1\,\%$) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Convergence des grandeurs statiques et modales sur V3 selon la taille de maillage}
   \label{tab:convergence_v3}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.3cm}|R{1.7cm}|R{2.1cm}|R{1.6cm}|R{1.6cm}|R{1.9cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Taille de maille} & \textbf{Éléments} & \textbf{$\sigma_{\text{VM,max}}$ (IP)} & \textbf{$P_{99{,}5}$ (IP)} & \textbf{$u_{\max}$} & \textbf{$f_1$ (Mode 1)} & \textbf{Écart $\varepsilon_{F1}$} \\ \hline
+    Cas 1 ($20\,\text{mm}$) & $231\,928$ & $148{,}97\,\text{MPa}$ & $63{,}74\,\text{MPa}$ & $1{,}431\,\text{mm}$ & $59{,}791\,\text{Hz}$ & Référence \\ \hline
+    Cas 2 ($15\,\text{mm}$) & $303\,924$ & $166{,}96\,\text{MPa}$ & $66{,}67\,\text{MPa}$ & $1{,}524\,\text{mm}$ & $58{,}581\,\text{Hz}$ & $2{,}02\,\%$ \\ \hline
+    \textbf{Cas 3 ($12\,\text{mm}$)} & $398\,257$ & $203{,}77\,\text{MPa}$ & $68{,}67\,\text{MPa}$ & $1{,}595\,\text{mm}$ & $58{,}003\,\text{Hz}$ & $0{,}99\,\%$ ($< 1\,\%$) \\ \hline
+    Cas 4 ($10\,\text{mm}$) & $500\,678$ & $218{,}22\,\text{MPa}$ & $69{,}28\,\text{MPa}$ & $1{,}621\,\text{mm}$ & $57{,}705\,\text{Hz}$ & $0{,}51\,\%$ ($< 1\,\%$) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Convergence V3 -- Contrainte maximale de von Mises et champ nominal $P_{99{,}5}$}
-    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v3_conv_von_mises.png}
-  \end{imgframe}
+    \includegraphics[width=0.95\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v3_conv_von_mises.png}
   \caption{Évolution de $\sigma_{\text{VM,max}}$ et $P_{99{,}5}$ en fonction du nombre d'éléments C3D10}
   \label{fig:conv_vm}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Convergence V3 -- Première fréquence propre $f_1$}
-    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch3/v3_conv_frequence.png}
-  \end{imgframe}
+    \includegraphics[width=0.95\linewidth, height=0.45\textheight, keepaspectratio]{figures/ch3/v3_conv_frequence.png}
   \caption{Convergence de la première fréquence propre $f_1$ en fonction du nombre d'éléments C3D10}
   \label{fig:conv_f1}
 \end{figure}
@@ -352,48 +324,46 @@ Les Tableaux~\ref{tab:ch2_sections_v1_v3} et~\ref{tab:comparaison_v1_v2_v3} réc
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Dimensions $b \times h \times e$ (mm) et écarts V1--V3}
-    \footnotesize
-    \setlength{\tabcolsep}{3pt}
-    \begin{tabularx}{\linewidth}{@{}L{2.5cm} C{2.0cm} C{2.1cm} C{2.1cm} C{2.0cm} Y@{}}
-      \toprule
-      \textbf{Groupe / Param.} & \textbf{V1 (Origine)} & \textbf{V2 (Allégée)} & \textbf{$\Delta$ (V1 $\to$ V2)} & \textbf{V3 (Renf.)} & \textbf{$\Delta$ (V2 $\to$ V3)} \\
-      \midrule
-      G1 (Trav. extr.) & $100\times 48\times 4$ & $100\times 120\times 2{,}1$ & $h+72$, $e-1{,}9$ & $100\times 120\times 3$ & $e+0{,}9$, $R12$ \\
-      G2 (Long. ext.) & $70\times 48\times 3$ & $70\times 94\times 2$ & $h+46$, $e-1{,}0$ & $70\times 94\times 3$ & $e+1{,}0$ \\
-      G3 (Long. int.) & $112\times 48\times 4$ & $104\times 120\times 2{,}2$ & $b-8$, $h+72$, $e-1{,}8$ & $104\times 120\times 3$ & $e+0{,}8$, $R12$ \\
-      G4 (Long. cent.) & $90\times 48\times 4$ & $82\times 120\times 2{,}2$ & $b-8$, $h+72$, $e-1{,}8$ & $82\times 120\times 3$ & $e+0{,}8$ \\
-      G5 (Trav. int.) & $66\times 48\times 4$ & $66\times 94\times 2{,}2$ & $h+46$, $e-1{,}8$ & $66\times 94\times 3$ & $e+0{,}8$ \\
-      G6 (Trav. cent.) & $58\times 48\times 3$ & $58\times 94\times 1{,}9$ & $h+46$, $e-1{,}1$ & $58\times 94\times 2$ & $e+0{,}1$ \\
-      G7 (Diagonales) & $44\times 48\times 3$ & $40\times 84\times 1{,}89$ & $b-4$, $h+36$, $e-1{,}11$ & $40\times 84\times 2$ & $e+0{,}11$ \\
-      \midrule
-      \textbf{Hauteur tot.} & $55\,\text{mm}$ & $130\,\text{mm}$ & $+75\,\text{mm}$ ($+136\,\%$) & $130\,\text{mm}$ & $0\,\text{mm}$ \\
-      \textbf{Masse} & $40{,}41\,\text{kg}$ & $34{,}25\,\text{kg}$ & $-6{,}16\,\text{kg}$ ($-15{,}2\,\%$) & $45{,}50\,\text{kg}$ & $+11{,}25\,\text{kg}$ ($+32{,}8\,\%$) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Évolution dimensionnelle complète des profilés et de la masse (V1 $\to$ V2 $\to$ V3)}
   \label{tab:ch2_sections_v1_v3}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.5cm}|C{2.0cm}|C{2.1cm}|C{2.1cm}|C{2.0cm}|Y|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Groupe / Param.} & \textbf{V1 (Origine)} & \textbf{V2 (Allégée)} & \textbf{$\Delta$ (V1 $\to$ V2)} & \textbf{V3 (Renf.)} & \textbf{$\Delta$ (V2 $\to$ V3)} \\ \hline
+    G1 (Trav. extr.) & $100\times 48\times 4$ & $100\times 120\times 2{,}1$ & $h+72$, $e-1{,}9$ & $100\times 120\times 3$ & $e+0{,}9$, $R12$ \\ \hline
+    G2 (Long. ext.) & $70\times 48\times 3$ & $70\times 94\times 2$ & $h+46$, $e-1{,}0$ & $70\times 94\times 3$ & $e+1{,}0$ \\ \hline
+    G3 (Long. int.) & $112\times 48\times 4$ & $104\times 120\times 2{,}2$ & $b-8$, $h+72$, $e-1{,}8$ & $104\times 120\times 3$ & $e+0{,}8$, $R12$ \\ \hline
+    G4 (Long. cent.) & $90\times 48\times 4$ & $82\times 120\times 2{,}2$ & $b-8$, $h+72$, $e-1{,}8$ & $82\times 120\times 3$ & $e+0{,}8$ \\ \hline
+    G5 (Trav. int.) & $66\times 48\times 4$ & $66\times 94\times 2{,}2$ & $h+46$, $e-1{,}8$ & $66\times 94\times 3$ & $e+0{,}8$ \\ \hline
+    G6 (Trav. cent.) & $58\times 48\times 3$ & $58\times 94\times 1{,}9$ & $h+46$, $e-1{,}1$ & $58\times 94\times 2$ & $e+0{,}1$ \\ \hline
+    G7 (Diagonales) & $44\times 48\times 3$ & $40\times 84\times 1{,}89$ & $b-4$, $h+36$, $e-1{,}11$ & $40\times 84\times 2$ & $e+0{,}11$ \\ \hline
+    \textbf{Hauteur tot.} & $55\,\text{mm}$ & $130\,\text{mm}$ & $+75\,\text{mm}$ ($+136\,\%$) & $130\,\text{mm}$ & $0\,\text{mm}$ \\ \hline
+    \textbf{Masse} & $40{,}41\,\text{kg}$ & $34{,}25\,\text{kg}$ & $-6{,}16\,\text{kg}$ ($-15{,}2\,\%$) & $45{,}50\,\text{kg}$ & $+11{,}25\,\text{kg}$ ($+32{,}8\,\%$) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Synthèse comparative des résultats V1--V3}
-    \footnotesize
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabularx}{\linewidth}{@{} L{2.0cm} R{1.4cm} R{2.0cm} R{1.9cm} R{1.5cm} R{1.1cm} R{1.7cm} X @{}}
-      \toprule
-      \textbf{Version} & \textbf{Masse} & \textbf{$\sigma_{\text{VM,max}}$ (IP)} & \textbf{Viewer $75\,\%$} & \textbf{$u_{\max}$} & \textbf{$n$} & \textbf{$f_1$} & \textbf{Statut} \\
-      \midrule
-      \textbf{V1} ($55\,\text{mm}$) & $40{,}41\,\text{kg}$ & $160{,}04\,\text{MPa}$ & $153{,}62\,\text{MPa}$ & $3{,}364\,\text{mm}$ & $2{,}26$ & $39{,}049\,\text{Hz}$ & Non conforme ($f_1, u_{\max}$) \\
-      \textbf{V2} ($130\,\text{mm}$) & $34{,}25\,\text{kg}$ & $238{,}38\,\text{MPa}$ & $432{,}03\,\text{MPa}$ & $1{,}851\,\text{mm}$ & $1{,}52$ & $51{,}839\,\text{Hz}$ & Marge insuffisante \\
-      \textbf{V3} ($15\,\text{mm}$) & $45{,}50\,\text{kg}$ & $166{,}96\,\text{MPa}$ & $227{,}82\,\text{MPa}$ & $1{,}524\,\text{mm}$ & $2{,}17$ & $58{,}581\,\text{Hz}$ & Conforme \\
-      \textbf{V3} ($12\,\text{mm}$) & $45{,}50\,\text{kg}$ & $203{,}77\,\text{MPa}$ & --- & $1{,}595\,\text{mm}$ & $1{,}78$ & $58{,}003\,\text{Hz}$ & Conforme (optimal) \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Synthèse comparative des résultats statiques (cas combiné) et modaux de V1 à V3}
   \label{tab:comparaison_v1_v2_v3}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.6cm}|R{1.35cm}|R{1.9cm}|R{1.85cm}|R{1.45cm}|R{0.95cm}|R{1.65cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Version (H / maille)} & \textbf{Masse} & \textbf{$\sigma_{\text{VM,max}}$ (IP)} & \textbf{Viewer $75\,\%$} & \textbf{$u_{\max}$} & \textbf{$n$} & \textbf{$f_1$} & \textbf{Statut} \\ \hline
+    \textbf{V1} ($55$ / $15\,\text{mm}$) & $40{,}41\,\text{kg}$ & $160{,}04\,\text{MPa}$ & $153{,}62\,\text{MPa}$ & $3{,}364\,\text{mm}$ & $2{,}26$ & $39{,}049\,\text{Hz}$ & Non conforme ($f_1, u_{\max}$) \\ \hline
+    \textbf{V2} ($130$ / $15\,\text{mm}$) & $34{,}25\,\text{kg}$ & $238{,}38\,\text{MPa}$ & $432{,}03\,\text{MPa}$ & $1{,}851\,\text{mm}$ & $1{,}52$ & $51{,}839\,\text{Hz}$ & Marge insuffisante \\ \hline
+    \textbf{V3} ($130$ / $12\,\text{mm}$) & $45{,}50\,\text{kg}$ & $203{,}77\,\text{MPa}$ & $192{,}67\,\text{MPa}$ & $1{,}595\,\text{mm}$ & $1{,}78$ & $58{,}003\,\text{Hz}$ & Conforme (réf. optimale) \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{eqbox}{Lois d'échelle : rigidité, fréquence et pics}
@@ -407,7 +377,7 @@ où $K_t(R)$ est le facteur de concentration de contrainte piloté par le rayon 
 L'analyse physique explique les deux transitions :
 \begin{itemize}
   \item \textbf{V1 $\rightarrow$ V2 :} le doublement de la hauteur $h$ ($48 \to 84$--$120\,\text{mm}$) accroît fortement $I_y \propto b h^3$, propulsant $f_1$ de $39{,}05$ à $51{,}84\,\text{Hz}$ ($+32{,}8\,\%$) tout en réduisant la masse de $15{,}24\,\%$. En contrepartie, l'amincissement des parois ($\sim 2{,}1\,\text{mm}$) et l'absence de grand congé en G1/G3 élèvent $K_t$ et font grimper $\sigma_{\text{VM,max}}$ à $238{,}38\,\text{MPa}$ IP.
-  \item \textbf{V2 $\rightarrow$ V3 :} l'épaississement des parois ($3{,}0\,\text{mm}$ sur G1--G5) et les congés $R = 12\,\text{mm}$ abaissent $K_t$ et réduisent la contrainte IP de $30{,}0\,\%$ (et le pic Viewer de $47{,}3\,\%$). Bien que la masse augmente de $+11{,}25\,\text{kg}$, l'inertie totale vibrante reste dominée par les $330\,\text{kg}$ du pack ($+3\,\%$ seulement sur $m_{\text{tot}}$), si bien que le gain de raideur $k_{\text{équiv}}$ élève encore $f_1$ à $58{,}003\,\text{Hz}$ ($+11{,}9\,\%$ vs V2, $+48{,}5\,\%$ vs V1).
+  \item \textbf{V2 $\rightarrow$ V3 :} l'épaississement des parois ($3{,}0\,\text{mm}$ sur G1--G5) et les congés $R = 12\,\text{mm}$ abaissent $K_t$ et réduisent la contrainte IP au maillage retenu ($12\,\text{mm}$) de $14{,}5\,\%$ ($-30{,}0\,\%$ à maillage identique $15\,\text{mm}$), ainsi que le pic Viewer de $55{,}4\,\%$ ($432{,}03 \rightarrow 192{,}67\,\text{MPa}$). Bien que la masse augmente de $+11{,}25\,\text{kg}$, l'inertie totale vibrante reste dominée par les $330\,\text{kg}$ du pack ($+3\,\%$ seulement sur $m_{\text{tot}}$), si bien que le gain de raideur $k_{\text{équiv}}$ élève encore $f_1$ à $58{,}003\,\text{Hz}$ ($+11{,}9\,\%$ vs V2, $+48{,}5\,\%$ vs V1).
 \end{itemize}
 
 \section{Assemblages boulonnés (Groupes A et B)}
@@ -416,9 +386,7 @@ Les plans SolidWorks initiaux (\texttt{M357-VIS-70} en V1 et \texttt{M357-VIS-14
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Modèle CAO 3D du boulon B1 (M10 $\times$ 70, rondelles et écrou)}
-    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch2/v1_boulon_b1_m10x70.png}
-  \end{imgframe}
+    \includegraphics[width=0.92\linewidth, height=0.42\textheight, keepaspectratio]{figures/ch2/v1_boulon_b1_m10x70.png}
   \caption{Ensemble boulonné B1 issu du modèle STEP V1 (\texttt{M357-VIS-70}, \texttt{M357-RON-20}, \texttt{M357-ECR-10})}
   \label{fig:ch2_boulon_b1}
 \end{figure}
@@ -447,21 +415,21 @@ L'extraction des réactions nodales ($RF$) issues des simulations statiques Abaq
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Dimensionnement à l'appui critique B3 (classe 10.9)}
-    \small
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\linewidth}{@{}L{1.8cm} C{1.5cm} R{2.0cm} R{2.0cm} R{1.8cm} R{1.8cm} Y@{}}
-      \toprule
-      \textbf{Version} & \textbf{Appui} & \textbf{$V$ (kN)} & \textbf{$N^*$ (kN)} & \textbf{$n$ (M10)} & \textbf{$n$ (M12)} & \textbf{$n$ (M14)} \\
-      \midrule
-      V1 & B3 & $30{,}82$ & $3{,}43$ & $0{,}92$ & $1{,}34$ & $1{,}84$ \\
-      V2 & B3 & $24{,}88$ & $3{,}45$ & $1{,}14$ & $1{,}66$ & $2{,}28$ \\
-      V3 & B3 & $25{,}13$ & $3{,}47$ & $1{,}13$ & $1{,}64$ & $2{,}25$ \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Réactions critiques Abaqus et coefficients de sécurité pour M10, M12 et M14 (V1 à V3)}
   \label{tab:ch2_comp_b3}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{1.8cm}|C{1.5cm}|R{2.0cm}|R{2.0cm}|R{1.8cm}|R{1.8cm}|Y|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Version} & \textbf{Appui} & \textbf{$V$ (kN)} & \textbf{$N^*$ (kN)} & \textbf{$n$ (M10)} & \textbf{$n$ (M12)} & \textbf{$n$ (M14)} \\ \hline
+    V1 & B3 & $30{,}82$ & $3{,}43$ & $0{,}92$ & $1{,}34$ & $1{,}84$ \\ \hline
+    V2 & B3 & $24{,}88$ & $3{,}45$ & $1{,}14$ & $1{,}66$ & $2{,}28$ \\ \hline
+    V3 & B3 & $25{,}13$ & $3{,}47$ & $1{,}13$ & $1{,}64$ & $2{,}25$ \\ \hline
+  \end{tabularx}
 \end{table}
 
 \begin{resultat}{Ancrages B en M12 $\times$ 1,75 cl. 10.9}

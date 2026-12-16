@@ -42,26 +42,25 @@ Le Tableau~\ref{tab:corridor_r100} définit les points de l'enveloppe d'impulsio
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Corridor d'impulsion ONU R100 (Annexe 9C -- M1)}
-    \small
-    \begin{tabularx}{\linewidth}{@{}L{3.2cm} R{2.6cm} R{3.6cm} X@{}}
-      \toprule
-      \textbf{Point (limite)} & \textbf{Temps (ms)} & \textbf{Longitudinal ($g$)} & \textbf{Transversal ($g$)} \\
-      \midrule
-      A (borne basse) & $20$ & $0$ & $0$ \\
-      B (borne basse) & $50$ & $20$ & $8$ \\
-      C (borne basse) & $65$ & $20$ & $8$ \\
-      D (borne basse) & $100$ & $0$ & $0$ \\
-      \midrule
-      E (borne haute) & $0$ & $10$ & $4{,}5$ \\
-      F (borne haute) & $50$ & $28$ & $15$ \\
-      G (borne haute) & $80$ & $28$ & $15$ \\
-      H (borne haute) & $120$ & $0$ & $0$ \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Enveloppe d'accélération réglementaire ONU R100 pour les chocs longitudinaux et transversaux}
   \label{tab:corridor_r100}
+  \small
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{3.2cm}|R{2.6cm}|R{3.6cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Point (limite)} & \textbf{Temps (ms)} & \textbf{Longitudinal ($g$)} & \textbf{Transversal ($g$)} \\ \hline
+    A (borne basse) & $20$ & $0$ & $0$ \\ \hline
+    B (borne basse) & $50$ & $20$ & $8$ \\ \hline
+    C (borne basse) & $65$ & $20$ & $8$ \\ \hline
+    D (borne basse) & $100$ & $0$ & $0$ \\ \hline
+    E (borne haute) & $0$ & $10$ & $4{,}5$ \\ \hline
+    F (borne haute) & $50$ & $28$ & $15$ \\ \hline
+    G (borne haute) & $80$ & $28$ & $15$ \\ \hline
+    H (borne haute) & $120$ & $0$ & $0$ \\ \hline
+  \end{tabularx}
 \end{table}
 
 \section{Analyse fonctionnelle, chaîne mécanique et cas de charge}
@@ -70,37 +69,30 @@ L'analyse du besoin (outil bête à cornes) établit que le support doit mainten
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Tableau fonctionnel du support de batterie (cahier des charges)}
-    \small
-    \begin{tabularx}{\linewidth}{@{}L{1.2cm} L{3.6cm} L{3.0cm} X L{2.4cm}@{}}
-      \toprule
-      \textbf{Rep.} & \textbf{Fonction} & \textbf{Critère} & \textbf{Niveau (valeur + unité)} & \textbf{Flexibilité} \\
-      \midrule
-      FP1 & Relier, maintenir et positionner le pack sur le châssis & Rétention et transmission des efforts & Aucun détachement ; $6$ points A et $6$ points B & F0 -- impératif \\
-      \addlinespace[2pt]
-      FC1 & Résister aux chocs longitudinaux et latéraux & Contrainte équivalente et ancrages & $\sigma_{\text{VM}} \le R_e / 1{,}5$ ; $28g$ ($X$) et $15g$ ($Y$) & F0 -- impératif \\
-      \addlinespace[2pt]
-      FC2 & Limiter les déformations du support & Déplacement relatif batterie/caisse & $u_{\text{rel}} \le 3\,\text{mm}$ (cible provisoire) & F1 -- à négocier \\
-      \addlinespace[2pt]
-      FC3 & Éviter la résonance préjudiciable & $1^{\text{re}}$ fréquence propre $f_1$ & $f_1 > 50\,\text{Hz}$ (bande screening $7$--$50\,\text{Hz}$) & F1 -- optimisable \\
-      \addlinespace[2pt]
-      FC4 & Optimiser la géométrie du support & Masse et performances V0--V4 & Gain de masse visé $\ge 15\,\%$ en Al 6010-T6 & F1 -- cible projet \\
-      \addlinespace[2pt]
-      FC5 & Garantir la tenue des liaisons A et B & Efforts boulons et ouverture contact & Vérifier traction, cisaillement, glissement & F0 -- impératif \\
-      \addlinespace[2pt]
-      FC6 & Permettre fabrication et maintenance & Procédé, accessibilité, corrosion & Assemblage démontable et surfaces protégées & F2 -- adaptable \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Cahier des charges fonctionnel issu du document de cadrage}
   \label{tab:fonctions_service}
+  \small
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{1.2cm}|L{3.6cm}|L{3.0cm}|X|L{2.4cm}|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Rep.} & \textbf{Fonction} & \textbf{Critère} & \textbf{Niveau (valeur + unité)} & \textbf{Flexibilité} \\ \hline
+    FP1 & Relier, maintenir et positionner le pack sur le châssis & Rétention et transmission des efforts & Aucun détachement ; $6$ points A et $6$ points B & F0 -- impératif \\ \hline
+    FC1 & Résister aux chocs longitudinaux et latéraux & Contrainte équivalente et ancrages & $\sigma_{\text{VM}} \le R_e / 1{,}5$ ; $28g$ ($X$) et $15g$ ($Y$) & F0 -- impératif \\ \hline
+    FC2 & Limiter les déformations du support & Déplacement relatif batterie/caisse & $u_{\text{rel}} \le 3\,\text{mm}$ (cible provisoire) & F1 -- à négocier \\ \hline
+    FC3 & Éviter la résonance préjudiciable & $1^{\text{re}}$ fréquence propre $f_1$ & $f_1 > 50\,\text{Hz}$ (bande screening $7$--$50\,\text{Hz}$) & F1 -- optimisable \\ \hline
+    FC4 & Optimiser la géométrie du support & Masse et performances V0--V4 & Gain de masse visé $\ge 15\,\%$ en Al 6010-T6 & F1 -- cible projet \\ \hline
+    FC5 & Garantir la tenue des liaisons A et B & Efforts boulons et ouverture contact & Vérifier traction, cisaillement, glissement & F0 -- impératif \\ \hline
+    FC6 & Permettre fabrication et maintenance & Procédé, accessibilité, corrosion & Assemblage démontable et surfaces protégées & F2 -- adaptable \\ \hline
+  \end{tabularx}
 \end{table}
 
 La chaîne cinématique étudiée relie trois solides rigides ou déformables par deux groupes d'encastrement discret bloquant les six degrés de liberté ($T_x = T_y = T_z = R_x = R_y = R_z = 0$), comme illustré sur la Figure~\ref{fig:chaine_mecanique}. Les attaches $A_1$--$A_6$ sont implantées à $X = \{-575,\, 0,\, +575\}\,\text{mm}$ et $Y = \pm 565\,\text{mm}$, et les attaches $B_1$--$B_6$ à $X = \{-520,\, 0,\, +520\}\,\text{mm}$ et $Y = \pm 720\,\text{mm}$.
 
 \begin{figure}[H]
   \centering
-  \begin{imgframe}{Chaîne mécanique et transmission des efforts batterie--support--châssis}
     \begin{tikzpicture}[node distance=2.0cm, >=Stealth]
       \node (pack) [draw=PrimaryBlue, fill=BgBlue, rounded corners=4pt, thick, minimum width=3.1cm, minimum height=1.2cm, align=center, font=\small\sffamily] {\textbf{Pack Batterie}\\($m_b = 330\,\text{kg}$)};
       \node (supp) [draw=SecondaryBlue, fill=TintBlue, rounded corners=4pt, thick, minimum width=3.1cm, minimum height=1.2cm, align=center, font=\small\sffamily, right=of pack] {\textbf{Support}\\(Al 6010-T6)};
@@ -109,7 +101,6 @@ La chaîne cinématique étudiée relie trois solides rigides ou déformables pa
       \draw[->, thick, PrimaryBlue] (pack) -- node[above, font=\scriptsize\sffamily, align=center] {Liaison 1 (A)\\$6$ vis M10} (supp);
       \draw[->, thick, PrimaryBlue] (supp) -- node[above, font=\scriptsize\sffamily, align=center] {Liaison 2 (B)\\$6$ vis M10} (chas);
     \end{tikzpicture}
-  \end{imgframe}
   \caption{Schéma de principe de la chaîne de transmission des efforts entre le pack batterie et le châssis}
   \label{fig:chaine_mecanique}
 \end{figure}

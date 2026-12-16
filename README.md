@@ -45,13 +45,13 @@ projet-support-batterie-ev/
 │   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks/, V31_CATIA_H90/ & Images/ V3
 │   └── Simulation_Abaqus/                       # Modèles .cae, Images/ + études de convergence (scripts .py & JSON)
 ├── Optimisation_Topologique/                    # Optimisation topologique, CAO CATIA & validation 3D (Radouane Elarfaoui)
-│   ├── cao/                                     # CATIA V5 (.CATPart), STEP V3.0 (24,23 kg) & V3.1 S9_Sweet_H80 (31,99 kg)
+│   ├── cao/                                     # CATIA V5 (.CATPart), STEP V4 (24,23 kg) & V4 renforcée S9_Sweet_H80 (31,99 kg)
 │   ├── modele/                                  # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
 │   ├── scripts/                                 # Scripts Python reproductibles (build, Tosca, extraction, rendus)
 │   ├── images/                                  # Captures Abaqus/CAE & courbes de convergence
 │   ├── resultats/                               # JSON & CSV extraits
-│   ├── validation_3d/                           # Validation EF 3D C3D10 de la V3.0
-│   ├── validation_3d_v31/                       # Validation EF 3D C3D10 & convergence 6 niveaux V3.1 (S9_Sweet_H80)
+│   ├── validation_3d_v4/                           # Validation EF 3D C3D10 de la V4
+│   ├── validation_3d_v4r/                       # Validation EF 3D C3D10 & convergence 6 niveaux V4 renforcée (S9_Sweet_H80)
 │   └── notes/                                   # Notes complètes (00 à 08 + INDEX.md)
 ├── Elements_Communs_CAO/                        # Recueil plans V1–V3 et Boulonnerie_SolidWorks/ (M10×70, M10×145, Ø20)
 ├── notes/                                       # Base mémoire globale interconnectée (.md)
@@ -77,13 +77,15 @@ projet-support-batterie-ev/
 | **V2 — Grille renforcée (130 mm)** | [V2_Grille_130mm/](V2_Grille_130mm/) | Farid El Abisisi | [CAO & plans](V2_Grille_130mm/CAO/) + [Modèle CAE renforcé](V2_Grille_130mm/Simulation_Abaqus/M357_Grille_130mm_4_Cas.cae) |
 | **V3 — Parois renforcées (130 mm)** | [V3_Parois_Renforcees_130mm/](V3_Parois_Renforcees_130mm/) | Farid El Abisisi | [CAO, plans & CATIA V3.1 H90](V3_Parois_Renforcees_130mm/CAO/) + [Modèle CAE V3](V3_Parois_Renforcees_130mm/Simulation_Abaqus/M357_Grille_130mm_Parois_Renforcees.cae) et convergences |
 | **Éléments communs CAO** | [Elements_Communs_CAO/](Elements_Communs_CAO/) | Farid El Abisisi | [Plans multi-versions](Elements_Communs_CAO/M357_Plans_Techniques_V1_V2_V3.pdf) et [boulonnerie SolidWorks](Elements_Communs_CAO/Boulonnerie_SolidWorks/) |
-| **Optimisation topologique & V3.1** | [Optimisation_Topologique/](Optimisation_Topologique/) | Radouane Elarfaoui | Tosca (`f1 = 59,27 Hz`), CAO CATIA V3.0 (`24,23 kg`) & **V3.1 `S9_Sweet_H80` (`31,99 kg`, `f1 = 56,91 Hz`, `n >= 1,99`, `EC3 = 0,789`)** — [index des notes](Optimisation_Topologique/notes/INDEX.md) |
+| **Optimisation topologique & V4 renforcée** | [Optimisation_Topologique/](Optimisation_Topologique/) | Radouane Elarfaoui | Tosca (`f1 = 59,27 Hz`), CAO CATIA V4 (`24,23 kg`) & **V4 renforcée `S9_Sweet_H80` (`31,99 kg`, `f1 = 56,91 Hz`, `n >= 1,99`, `EC3 = 0,789`)** — [index des notes](Optimisation_Topologique/notes/INDEX.md) |
 | **Mémoire projet (`notes/`)** | [notes/](notes/INDEX.md) | Équipe M357 | Base de connaissances interconnectée et [journal des décisions](notes/decisions-et-soutenance.md) |
 | **CAO & variantes** | *(à venir sur `Arkhis-cao-variantes`)* | Arkhis M'hammed | CAO paramétrée et reconstruction des variantes |
 
+> **Nomenclature des versions :** `V1` / `V2` / `V3` (grilles SolidWorks), puis `V4` (`24,23 kg`, `RHS 56×55×4,0`, `H = 55 mm`) et `V4 renforcée` (`S9_Sweet_H80`, `31,99 kg`, `H = 80 mm`, solution finale validée) issues de l'optimisation topologique (`Optimisation_Topologique/`). Cette appellation est la même dans le dépôt, les notes, le rapport final et la soutenance. Le sous-dossier `V3_Parois_Renforcees_130mm/CAO/V31_CATIA_H90/` est une étude annexe `H = 90 mm` rattachée à la V3, distincte de la V4 renforcée.
+
 ### 2. Rapports, présentation et sources (`Presentation/`, `Rapports/`, `source projet/`)
-- [Presentation/](Presentation/) — Supports de soutenance (`Presentation_Finale/`, `Version 38 diapositives/`, `Complements/`)
-- [Rapports/Rapport final/raport-finale.pdf](Rapports/Rapport%20final/raport-finale.pdf), [version DOCX](Rapports/Rapport%20final/M357_Rapport_de_projet_Support_Batterie_V1_V2_V3_Optimisation.docx) & [sources LaTeX](Rapports/Rapport%20final/rapport_latex/) — Rapport final complet du projet
+- [Presentation/](Presentation/) — Supports de soutenance : [présentation finale](Presentation/Presentation_Finale/ppt%20finale%20de%20support%20.pptx) ([PDF diapos](Presentation/Presentation_Finale/M357%20-%20Pr%C3%A9sentation%20finale.pdf), [PDF notes](Presentation/Presentation_Finale/M357%20-%20Pr%C3%A9sentation%20et%20notes%20du%20pr%C3%A9sentateur.pdf)), [vidéo finale](Presentation/Presentation_Finale/Video_Finale_Support_Batterie.mp4), `Version 38 diapositives/`, `Complements/`
+- [Rapports/Rapport final/rapport-final.pdf](Rapports/Rapport%20final/rapport-final.pdf), [version DOCX](Rapports/Rapport%20final/M357_Rapport_de_projet_Support_Batterie_V1_V2_V3_Optimisation.docx) & [sources LaTeX](Rapports/Rapport%20final/rapport_latex/) — Rapport final complet du projet
 - [Rapports/Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf](Rapports/Cadrage%20et%20Choix%20Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
 - [Rapports/Cadrage et Choix Materiaux/Rapport_complet_choix_materiaux_CP.pdf](Rapports/Cadrage%20et%20Choix%20Materiaux/Rapport_complet_choix_materiaux_CP.pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
 - [Rapports/Conception et fabrication/Support_groupes_dimensions.pdf](Rapports/Conception%20et%20fabrication/Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7

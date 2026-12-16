@@ -13,9 +13,9 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 | **2026-12-04** | Option 2 & **Méthode C monobloc** | Alignement radial (`±732,74 mm`), puis **Méthode C** (`R30`, `Set_Cadre` `56 mm`, `Step_Torsion`, 32 % vol) | **100 % monobloc**, **$f_1 = 59,27\text{ Hz} > 50\text{ Hz}$**, `30,25 MPa` | [03_resultats](03_resultats_optimisation_topologique.md) |
 | **2026-12-07** | Choix scientifique du profilé | Étude comparative 7 familles / 59 géométries (RDM, Bredt, Ashby, EC9, ZAT, écrasement M10, matrice 100 %) | **`RHS 56 × 55 × 4,0 mm`** retenu (`85,0 %`, entretoises `OD20/ID11`) | [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md) |
 | **2026-12-13** | Reconstruction CAO 3D CATIA V5 | Construction sérielle dans CATIA V5 (`CP1`–`CP6`), export `.CATPart`/`.stp`, 3 vues + 3 coupes 3D, rangement `notes/` | **`24,23 kg`** (**$-40,04\,\%$ vs V1**), écart volume `< 0,0002 %` | [05_cao_3d_catia_support.md](05_cao_3d_catia_support.md) |
-| **2026-12-13** | Commit Étape 1 & Validation EF 3D V3.0 | Commit `b0a14d9` + `09814f0` (`Job_Validation_3D`, `149 617 C3D10`, 6 steps) sur le STEP CATIA V3.0 | `24,23 kg`, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V3.1** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
-| **2026-12-14** | Itération V3.1 (`H8` initiale, `M12`) | Preuve plafond `h=55` (`21` pré-calculs `C1–P7–H9`), 1ʳᵉ CAO `H8` & convergence `6` niveaux | `32,03 kg`, `EC3 = 0,828`, mais pic Combiné `245,9 MPa` (`n=1,472`) & $f_{1,\text{hyb}} = 46{,}89\text{ Hz} < 50\text{ Hz}$ | *(remplacée le 2026-12-16)* |
-| **2026-12-16** | **Refonte V3.1 (`S9_Sweet_H80`, 4 renforts)** | Pré-dim. `S0..S10`, reconstruction **CATIA V5**, audit STEP, validation 3D (`104 193 C3D10`) & convergence `6` niveaux | **`31,99 kg`**, **$f_1 = 56,91\text{ Hz}$** (*hybride* `50,10–51,24 Hz`), **$n_{\min} = 1,994 \ge 1,5$**, **`EC3 = 0,789 <= 1`** | [07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md), [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) |
+| **2026-12-13** | Commit Étape 1 & Validation EF 3D V4 | Commit `b0a14d9` + `09814f0` (`Job_Validation_3D`, `149 617 C3D10`, 6 steps) sur le STEP CATIA V4 | `24,23 kg`, $u_{\max} \le 2{,}13\text{ mm}$, $f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$, plan **V4 renforcée** défini | [06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md) |
+| **2026-12-14** | Itération V4 renforcée (`H8` initiale, `M12`) | Preuve plafond `h=55` (`21` pré-calculs `C1–P7–H9`), 1ʳᵉ CAO `H8` & convergence `6` niveaux | `32,03 kg`, `EC3 = 0,828`, mais pic Combiné `245,9 MPa` (`n=1,472`) & $f_{1,\text{hyb}} = 46{,}89\text{ Hz} < 50\text{ Hz}$ | *(remplacée le 2026-12-16)* |
+| **2026-12-16** | **Refonte V4 renforcée (`S9_Sweet_H80`, 4 renforts)** | Pré-dim. `S0..S10`, reconstruction **CATIA V5**, audit STEP, validation 3D (`104 193 C3D10`) & convergence `6` niveaux | **`31,99 kg`**, **$f_1 = 56,91\text{ Hz}$** (*hybride* `50,10–51,24 Hz`), **$n_{\min} = 1,994 \ge 1,5$**, **`EC3 = 0,789 <= 1`** | [07_iteration_v4r_cao_validation_3d.md](07_iteration_v4r_cao_validation_3d.md), [08_etude_convergence_maillage_v4r.md](08_etude_convergence_maillage_v4r.md) |
 
 ---
 
@@ -74,7 +74,7 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 
 ### 6. 2026-12-13 — Étape 1 (commit `b0a14d9`) & Étape 2 : Validation EF 3D Abaqus (`C3D10`)
 - **Commit propre Étape 1 (`b0a14d9`)** sur `Elarfaoui-optimisation-topologique` (49 fichiers modifiés/ajoutés, arbre propre sans fichiers temporaires Abaqus).
-- **Modèle EF 3D solide (`validation_3d/scripts/build_validation_3d.py`)** à partir de [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp) :
+- **Modèle EF 3D solide (`validation_3d_v4/scripts/build_validation_3d.py`)** à partir de [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp) :
   - **`149 617` éléments quadratiques `C3D10`**, **`298 936` nœuds**, **`896 820` équations**, masse vérifiée **`24,23 kg`** (`-40,04 %` vs V1), `RP-1` en `(0 ; 0 ; +112,002) mm` couplé `DISTRIBUTING` sur `A1–A6` + `Set_Centre`, encastrements `Set_B_All` (`B1–B6`).
   - Résolution complète (`Job_Validation_3D`, `THE ANALYSIS HAS COMPLETED SUCCESSFULLY`, erreur d'équilibre $\le 0{,}00013\,\%$) sur 6 steps (`Step_Modal`, `Step_Poids`, `Step_ChocX`, `Step_ChocY`, `Step_Torsion`, `Step_Combine`).
 - **Principaux résultats & diagnostic honnête ([06_validation_ef_3d_abaqus.md](06_validation_ef_3d_abaqus.md))** :
@@ -82,16 +82,16 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
   - **Modal** : **$f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$** (pompage vertical $Z$ à `95,7 %` de masse effective) dû à la déformation locale des parois `4,0 mm` aux nœuds sans goussets ni traverse médiane et au bras de levier du CG (`+112,002 mm`) ; $f_2 \dots f_{10} \in [57{,}63\,;\,180{,}42]\text{ Hz}$.
   - **Contraintes & ZAT** : champ courant `p99.9` conforme en base (`146,7 MPa` en `28g X`, $n_{p99.9} = 2{,}47$ ; `160,2 MPa` en combiné, $n_{p99.9} = 2{,}26$), mais pic local singulier en bord d'encastrement `B2`/`B5` (`Z = -26,5 mm`) à `298,6 MPa` (`28g X`) et `357,7 MPa` (`Combine`), dépassant aussi la limite ZAT (`105–114 MPa`).
   - **Vis M10×70 cl. 10.9 (`B1–B6`)** : tous les cas ONU R100 séparés passent (`max 0,953 <= 1,0` en `28g X`), mais `Step_Combine` dépasse en `B1` (`1,203`) et `B6` (`1,147`).
-  - **Plan d'action V3.1** : ajout de goussets `4–6 mm` (`Set_Centre`, `B1–B6`, `A1–A6`), traverse médiane ou épaississement local `t = 5–6 mm` sur les bras internes (masse projetée `<= 27–28 kg`), et passage à `M12 cl. 10.9` sur `B1–B6` si le combiné simultané est requis.
+  - **Plan d'action V4 renforcée** : ajout de goussets `4–6 mm` (`Set_Centre`, `B1–B6`, `A1–A6`), traverse médiane ou épaississement local `t = 5–6 mm` sur les bras internes (masse projetée `<= 27–28 kg`), et passage à `M12 cl. 10.9` sur `B1–B6` si le combiné simultané est requis.
 
 ---
 
-### 7. 2026-12-14 — Itération V3.1 (`H = 80 mm`, `M12`) : pré-dimensionnement, CAO CATIA V5 & validation EF 3D fine
-- **Preuve physique du plafond `h = 55 mm`** (`12` modèles `C1–C5` et `P0–P7`) : même un treillis V3.0 **100 % plein de `55 mm` (`90,64 kg`) plafonne à `53,10 Hz`** ; les configurations creuses sous `34,35 kg` atteignent au mieux `48,3–48,6 Hz`. Choix retenu avec l'utilisateur : rehausse modérée à **`H = 80,0 mm` en `Al 6010-T6`** (`-38,5 %` plus bas que V2 `130 mm`).
+### 7. 2026-12-14 — Itération V4 renforcée (`H = 80 mm`, `M12`) : pré-dimensionnement, CAO CATIA V5 & validation EF 3D fine
+- **Preuve physique du plafond `h = 55 mm`** (`12` modèles `C1–C5` et `P0–P7`) : même un treillis V4 **100 % plein de `55 mm` (`90,64 kg`) plafonne à `53,10 Hz`** ; les configurations creuses sous `34,35 kg` atteignent au mieux `48,3–48,6 Hz`. Choix retenu avec l'utilisateur : rehausse modérée à **`H = 80,0 mm` en `Al 6010-T6`** (`-38,5 %` plus bas que V2 `130 mm`).
 - **Sélection `H8` (`H1–H9`) & reconstruction CATIA V5** :
   - `RHS 56 × 80 mm` (`tw = 3,0 mm`, `tf = 4,0 mm`), colonne centrale `72 mm`, noyau central plein `R = 50 mm`, 12 entretoises élargies `R = 26 mm` (`OD 52 mm`, supprimant l'interstice `0,26 mm` en `B3`), `M12 cl. 10.9` sur `B1–B6`.
-  - [Support_Batterie_M357_V3_1_Renforce.CATPart](../cao/Support_Batterie_M357_V3_1_Renforce.CATPart) & `.stp` vérifiés : **`11 861 523,32 mm³`** (`+0,00120 %` vs oracle, **`32,0261 kg`**), `COG = (0,0,0)`, audit STEP `BREP_WITH_VOIDS`, 6 captures 3D/coupes.
-- **Validation EF 3D fine ([07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md))** (`Job_Validation_3D_V31`, **`126 914` `C3D10`**, `Failed = 0`) :
+  - [Support_Batterie_M357_V4_Renforce.CATPart](../cao/Support_Batterie_M357_V4_Renforce.CATPart) & `.stp` vérifiés : **`11 861 523,32 mm³`** (`+0,00120 %` vs oracle, **`32,0261 kg`**), `COG = (0,0,0)`, audit STEP `BREP_WITH_VOIDS`, 6 captures 3D/coupes.
+- **Validation EF 3D fine ([07_iteration_v4r_cao_validation_3d.md](07_iteration_v4r_cao_validation_3d.md))** (`Job_Validation_3D_V4R`, **`126 914` `C3D10`**, `Failed = 0`) :
   - **$M = 32{,}03\text{ kg}$** (`-20,75 %` vs V1 `40,41 kg`, `-2,22 kg` vs V2 `34,25 kg`) ;
   - **$f_1 = 52{,}04\text{ Hz} > 50{,}0\text{ Hz}$** (`94,8 %` masse $Z$) ;
   - $u_{\max} = 1{,}248\text{ mm}$ (`ChocX`) / `1,718 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ;
@@ -100,34 +100,34 @@ Ce journal trace **chronologiquement** tout le travail réalisé sur le pôle **
 
 ---
 
-### 8. 2026-12-14 — Étude de convergence de maillage V3.1 (`22k` $\rightarrow$ `127k` `C3D10`)
-- **6 niveaux complets** (`M1` à `M5_Val`, `22 110` $\rightarrow$ `126 914` éléments, `Failed = 0`) documentés dans [08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md) avec courbes PNG et analyse Richardson/GCI :
+### 8. 2026-12-14 — Étude de convergence de maillage V4 renforcée (`22k` $\rightarrow$ `127k` `C3D10`)
+- **6 niveaux complets** (`M1` à `M5_Val`, `22 110` $\rightarrow$ `126 914` éléments, `Failed = 0`) documentés dans [08_etude_convergence_maillage_v4r.md](08_etude_convergence_maillage_v4r.md) avec courbes PNG et analyse Richardson/GCI :
   - `EC3 M12` convergé à `< 0,16 %` sur toute la plage (`Δ_M4→M5 = 0,024 %`, asymptote `0,829 <= 1,0`).
   - `p99.9` en `ChocX` stabilisé à `106,65 MPa` (`Δ_M4→M5 = -0,63 %`).
   - Grandeurs globales (`f1`, `u_max`, `ALLSE`) marquées par la souplesse croissante des parois minces `3–4 mm` en `C3D10` mono-couche : $f_1$ passe de `58,54` à `52,04 Hz` (asymptote Richardson `49,52 Hz` en $p=2$ sur `seed`, `47,70 Hz` en fit linéaire $\rightarrow$ vérification coque `S4R` ou recalibrage `H = 85–88 mm` recommandés).
 
 ---
 
-### 9. 2026-12-16 — Refonte V3.1 selon croquis utilisateur (`S9_Sweet_H80`, 4 renforts d'angle) : 100 % conforme
+### 9. 2026-12-16 — Refonte V4 renforcée selon croquis utilisateur (`S9_Sweet_H80`, 4 renforts d'angle) : 100 % conforme
 - **Diagnostic asymptotique initial sur `H8` & décision de refonte** :
-  - L'étude de convergence continue hybride (`S4R` + noyaux `C3D4`, `13 499 S4R + 80 598 C3D4`) a confirmé que l'ancienne `V3.1 H8` avait une fréquence continue réelle $f_{1,\text{hyb}} = 46{,}894\text{ Hz} < 50\text{ Hz}$ ainsi qu'un pic local à `245,9 MPa` ($n = 1{,}472 < 1{,}50$) en `Step_Combine`.
-  - Conformément au souhait de l'utilisateur de **refaire la V3.1 sans créer de V3.2** en suivant plus fidèlement le treillis filtré Tosca et son croquis (**4 contrefiches d'angle**), une campagne de 10 variantes (`S1..S10` + calibration `S0_Ref_H8`) a sélectionné **`S9_Sweet_H80`** (`H = 80 mm`, `tw = 3,0`, `tf = 4,3`, `w_side = 36`, `w_rail = 56`, `w_col = 76`, `w_diag = 56`, `4 × w_brace = 44 mm`, noyau `R55/R50`, bossages `A R20 / B R26`).
+  - L'étude de convergence continue hybride (`S4R` + noyaux `C3D4`, `13 499 S4R + 80 598 C3D4`) a confirmé que l'ancienne `V4 renforcée H8` avait une fréquence continue réelle $f_{1,\text{hyb}} = 46{,}894\text{ Hz} < 50\text{ Hz}$ ainsi qu'un pic local à `245,9 MPa` ($n = 1{,}472 < 1{,}50$) en `Step_Combine`.
+  - Conformément au souhait de l'utilisateur de **refaire la V4 renforcée sans créer de V3.2** en suivant plus fidèlement le treillis filtré Tosca et son croquis (**4 contrefiches d'angle**), une campagne de 10 variantes (`S1..S10` + calibration `S0_Ref_H8`) a sélectionné **`S9_Sweet_H80`** (`H = 80 mm`, `tw = 3,0`, `tf = 4,3`, `w_side = 36`, `w_rail = 56`, `w_col = 76`, `w_diag = 56`, `4 × w_brace = 44 mm`, noyau `R55/R50`, bossages `A R20 / B R26`).
 - **Reconstruction CATIA V5 & audit STEP** :
-  - Reconstruction sérielle complète `CP1..CP6` dans CATIA V5 (`+0,00277 %` vs oracle) ; [Support_Batterie_M357_V3_1_Renforce.CATPart](../cao/Support_Batterie_M357_V3_1_Renforce.CATPart) & `.stp` vérifiés sous Abaqus (`1 cell`, `11 848 228,29 mm³`, **`31,9902 kg`**, `COG = (0,0,0)`), avec 6 captures 3D et coupes `Z=0`/`X=0`.
-- **Validation EF 3D fine ([07_iteration_v31_cao_validation_3d.md](07_iteration_v31_cao_validation_3d.md))** (`Job_Validation_3D_V31`, **`104 193 C3D10`**, `Failed = 0`, `R_PAD_A = 22,0 mm`) :
-  - **$M = 31{,}9902\text{ kg}$** (`-20,84 %` vs V1 `40,41 kg`, `-2,36 kg` vs V3.0) ;
+  - Reconstruction sérielle complète `CP1..CP6` dans CATIA V5 (`+0,00277 %` vs oracle) ; [Support_Batterie_M357_V4_Renforce.CATPart](../cao/Support_Batterie_M357_V4_Renforce.CATPart) & `.stp` vérifiés sous Abaqus (`1 cell`, `11 848 228,29 mm³`, **`31,9902 kg`**, `COG = (0,0,0)`), avec 6 captures 3D et coupes `Z=0`/`X=0`.
+- **Validation EF 3D fine ([07_iteration_v4r_cao_validation_3d.md](07_iteration_v4r_cao_validation_3d.md))** (`Job_Validation_3D_V4R`, **`104 193 C3D10`**, `Failed = 0`, `R_PAD_A = 22,0 mm`) :
+  - **$M = 31{,}9902\text{ kg}$** (`-20,84 %` vs V1 `40,41 kg`, `-2,36 kg` vs V4) ;
   - **$f_{1,\text{C3D10}} = 56{,}906\text{ Hz}$** (`+13,8 %` au-dessus de `50 Hz`) et **$f_{1,\text{hyb}} = 50{,}095\text{ Hz}$ brut / `51,243 Hz` calibré $> 50\text{ Hz}$** ;
   - **$n_{\text{global}} \ge 1{,}994 \ge 1{,}50$ dans TOUS les 5 cas** (`2,058` en Choc X, `6,159` en Choc Y, `4,608` en Torsion, **`1,994` en `Step_Combine`** avec $\sigma_{\max} = 181{,}57\text{ MPa}$ et $\sigma_{p99,9} = 89{,}38\text{ MPa}$) ;
   - $U_{\max} = 0{,}7488\text{ mm}$ (`ChocX`) / `0,8219 mm` (`Combine`) $\le 3{,}0\text{ mm}$ ; **`EC3 M12 <= 0,7893 <= 1,000`** (`B1`).
-- **Convergence de maillage 6 niveaux ([08_etude_convergence_maillage_v31.md](08_etude_convergence_maillage_v31.md))** (`20 371` $\rightarrow$ `104 193 C3D10`, `Failed = 0`) :
+- **Convergence de maillage 6 niveaux ([08_etude_convergence_maillage_v4r.md](08_etude_convergence_maillage_v4r.md))** (`20 371` $\rightarrow$ `104 193 C3D10`, `Failed = 0`) :
   - Variations `M4 -> M5_Val` `< 1,6 %` (`|Δf1| = 0,75 %`, `|ΔU| = 0,74 %`, `|ΔEC3| = 0,06 %`) ; **toutes les asymptotes Richardson `C3D10` ($52{,}42\text{--}55{,}38\text{ Hz}$) et continue hybride ($50{,}10\text{--}51{,}24\text{ Hz}$) restent $> 50\text{ Hz}$**.
 
 ---
 
 ## Prochaines étapes à mener
 
-- [x] **Note `06` — Validation EF 3D V3.0** (`149 617 C3D10`, diagnostic complet et plan correctif V3.1).
-- [x] **Note `07` — V3.1 reconstruite (`S9_Sweet_H80`, 4 renforts d'angle, `M12`)** : **100 % conforme** (`31,99 kg`, `f1 = 56,91 Hz`, `f1_hyb > 50 Hz`, `n >= 1,994`, `EC3 <= 0,789`).
-- [x] **Note `08` — Étude de convergence V3.1 & asymptote hybride** (`6` niveaux `20k–104k C3D10` + référence hybride continue `S4R+C3D4`).
+- [x] **Note `06` — Validation EF 3D V4** (`149 617 C3D10`, diagnostic complet et plan correctif V4 renforcée).
+- [x] **Note `07` — V4 renforcée reconstruite (`S9_Sweet_H80`, 4 renforts d'angle, `M12`)** : **100 % conforme** (`31,99 kg`, `f1 = 56,91 Hz`, `f1_hyb > 50 Hz`, `n >= 1,994`, `EC3 <= 0,789`).
+- [x] **Note `08` — Étude de convergence V4 renforcée & asymptote hybride** (`6` niveaux `20k–104k C3D10` + référence hybride continue `S4R+C3D4`).
 - [ ] **Choc transitoire ONU R100 Annexe 9C** : réponse temporelle $a_X(t), a_Y(t)$ ($100\text{--}120\text{ ms}$) sur le modèle 3D validé.
-- [ ] **Synchronisation Git & soutenance** : commit & push sur `Elarfaoui-optimisation-topologique` (quand demandé), PR vers `main` et planches comparatives **V1 vs V2 vs Topo 2,5D vs V3.0 vs V3.1**.
+- [ ] **Synchronisation Git & soutenance** : commit & push sur `Elarfaoui-optimisation-topologique` (quand demandé), PR vers `main` et planches comparatives **V1 vs V2 vs Topo 2,5D vs V4 vs V4 renforcée**.

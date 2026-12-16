@@ -3,14 +3,14 @@
 % ============================================================================
 
 \chapter*{Résumé détaillé}
-\addcontentsline{toc}{chapter}{Résumé Opérationnel}
+\addcontentsline{toc}{chapter}{Résumé détaillé}
 \markboth{Résumé détaillé}{}
 
 Ce rapport présente l'étude, le dimensionnement et l'optimisation mécanique d'un support sous-plancher destiné au maintien d'un pack batterie de véhicule électrique, réalisée dans le cadre du module M357 (Sujet n\textsuperscript{o}\,3, Équipe n\textsuperscript{o}\,3) à l'ENSA de Fès.
 
 \begin{enumerate}
   \item \textbf{Contexte et Problématique :} Le système étudié assure la liaison mécanique entre un pack batterie simplifié d'une masse de $330\,\text{kg}$ ($1\,450 \times 1\,259 \times 169\,\text{mm}$) et le châssis local en acier DP600 via six attaches batterie--support ($A_1$--$A_6$) et six ancrages support--châssis ($B_1$--$B_6$). Le support doit garantir la rétention du Système Rechargeable de Stockage de l'Énergie Électrique (SRSEE) sous poids propre ($1g$), chocs longitudinaux ($\pm 28g$) et transversaux ($\pm 15g$) issus du règlement ONU R100 (Annexe 9C), tout en respectant un coefficient de sécurité statique équivalent $n \ge 1{,}5$, un déplacement relatif cible $u_{\text{rel}} \le 3\,\text{mm}$ et une première fréquence propre $f_1 > 50\,\text{Hz}$.
-  \item \textbf{Démarche et Solutions Comparées :} La méthodologie s'appuie sur un cadrage fonctionnel complet (QQOQCP, bête à cornes, diagramme pieuvre, matrice RACI), une sélection multicritère des matériaux par méthode d'Ashby et matrice QFD sur $30$ candidats (retenant l'alliage d'aluminium 6010-T6), une modélisation CAO paramétrée et des simulations par éléments finis sous Abaqus couplées au dimensionnement des fixations boulonnées ($A_1$--$A_6$ en M10 et $B_1$--$B_6$ requalifiées en M12 classe 10.9). Trois itérations géométriques (V1 à $55\,\text{mm}$, V2 allégée à $130\,\text{mm}$, V3 renforcée à $130\,\text{mm}$) ont ensuite conduit à l'optimisation structurale 3D (version \textbf{V4} à $55\,\text{mm}$ puis \textbf{V4 renforcée} à $80\,\text{mm}$).
+  \item \textbf{Démarche et Solutions Comparées :} La méthodologie s'appuie sur un cadrage fonctionnel complet (QQOQCP, bête à cornes, diagramme pieuvre, matrice RACI), une sélection multicritère des matériaux par méthode d'Ashby et matrice QFD sur $30$ candidats (retenant l'alliage d'aluminium 6010-T6), une modélisation CAO paramétrée et des simulations par éléments finis sous Abaqus couplées au dimensionnement des fixations boulonnées ($A_1$--$A_6$ en M10 et $B_1$--$B_6$ requalifiées en M12 classe 10.9). Trois itérations géométriques (V1 à $55\,\text{mm}$, V2 allégée à $130\,\text{mm}$, V3 renforcée à $130\,\text{mm}$) ont ensuite conduit à une optimisation topologique 2,5D (Abaqus/Tosca, méthode SIMP) puis à l'optimisation structurale 3D (version \textbf{V4} à $55\,\text{mm}$ puis \textbf{V4 renforcée} à $80\,\text{mm}$).
   \item \textbf{Résultats Techniques :} L'architecture renforcée V3 ($45{,}50\,\text{kg}$, maillage convergé à $12\,\text{mm}$) valide les critères du cahier des charges ($\sigma_{\text{VM},\max} = 203{,}77\,\text{MPa}$, $n = 1{,}78$, $u_{\max} = 1{,}595\,\text{mm}$, $f_1 = 58{,}003\,\text{Hz}$). L'optimisation structurale aboutit finalement à la géométrie \textbf{V4 renforcée} ($H = 80\,\text{mm}$, $t_w = 3{,}0\,\text{mm}$, $t_f = 4{,}3\,\text{mm}$) d'une masse de $31{,}99\,\text{kg}$ (soit un gain de $29{,}7\,\%$ par rapport à V3), présentant sur maillage convergé ($104\,193$ éléments C3D10) une contrainte maximale de $181{,}57\,\text{MPa}$ ($n = 1{,}99$), un déplacement maximal de $0{,}822\,\text{mm}$, une fréquence $f_1 = 56{,}906\,\text{Hz}$ et un ratio d'interaction Eurocode~3 maximal de $0{,}789$ sur les boulons M12.
   \item \textbf{Synthèse et Décision :} La configuration optimisée \textbf{V4 renforcée} est retenue comme solution finale : elle concilie allègement significatif ($31{,}99\,\text{kg}$), marges statiques et modales confortables et tenue des assemblages. Une homologation ONU R100 complète nécessitera néanmoins des calculs dynamiques transitoires sur corridor temporel et des essais physiques de certification.
 \end{enumerate}
@@ -52,7 +52,7 @@ Nous adressons également nos vifs remerciements à l'ensemble du corps professo
 \noindent\textbf{Title :} Design, Structural Sizing, and Optimization of an Electric Vehicle Battery Pack Support.
 
 \vspace{4pt}
-\noindent\textbf{Executive Summary :} This engineering report addresses the mechanical design, finite element analysis, and structural optimization of an underbody battery pack support for an electric vehicle ($330\,\text{kg}$ battery pack, $1\,450 \times 1\,259 \times 169\,\text{mm}$). Following a structured functional analysis and a multicriteria material selection (Ashby charts and QFD across $30$ candidates), the 6010-T6 aluminum alloy was retained for the support structure mounted onto a DP600 local steel chassis via six battery-to-support ($A_1$--$A_6$, M10 class 10.9) and six support-to-chassis ($B_1$--$B_6$, requalified to M12 class 10.9) bolted joints. Abaqus linear static and modal simulations were conducted under UN R100 Annex 9C equivalent shock loads ($\pm 28g$ longitudinal, $\pm 15g$ transversal) and a modal target $f_1 > 50\,\text{Hz}$. Iterative CAD/FEA progression (V1 at $40.41\,\text{kg}$, V2 at $34.25\,\text{kg}$, V3 at $45.50\,\text{kg}$ with $n = 1.78$ and $f_1 = 58.003\,\text{Hz}$) led to the 3D structural optimization (V4 at $24.23\,\text{kg}$, non-compliant, followed by reinforced V4), yielding the final reinforced V4 design ($31.99\,\text{kg}$, $-29.7\,\%$ mass vs.\ V3) with $\sigma_{\text{VM},\max} = 181.57\,\text{MPa}$ ($n = 1.99$), $u_{\max} = 0.822\,\text{mm}$, $f_1 = 56.906\,\text{Hz}$, and a maximum Eurocode~3 bolt interaction ratio of $0.789$.
+\noindent\textbf{Executive Summary :} This engineering report addresses the mechanical design, finite element analysis, and structural optimization of an underbody battery pack support for an electric vehicle ($330\,\text{kg}$ battery pack, $1\,450 \times 1\,259 \times 169\,\text{mm}$). Following a structured functional analysis and a multicriteria material selection (Ashby charts and QFD across $30$ candidates), the 6010-T6 aluminum alloy was retained for the support structure mounted onto a DP600 local steel chassis via six battery-to-support ($A_1$--$A_6$, M10 class 10.9) and six support-to-chassis ($B_1$--$B_6$, requalified to M12 class 10.9) bolted joints. Abaqus linear static and modal simulations were conducted under UN R100 Annex 9C equivalent shock loads ($\pm 28g$ longitudinal, $\pm 15g$ transversal) and a modal target $f_1 > 50\,\text{Hz}$. Iterative CAD/FEA progression (V1 at $40.41\,\text{kg}$, V2 at $34.25\,\text{kg}$, V3 at $45.50\,\text{kg}$ with $n = 1.78$ and $f_1 = 58.003\,\text{Hz}$) led to a 2.5D topology optimization (Abaqus/Tosca SIMP) and 3D structural optimization (V4 at $24.23\,\text{kg}$, non-compliant, followed by reinforced V4), yielding the final reinforced V4 design ($31.99\,\text{kg}$, $-29.7\,\%$ mass vs.\ V3) with $\sigma_{\text{VM},\max} = 181.57\,\text{MPa}$ ($n = 1.99$), $u_{\max} = 0.822\,\text{mm}$, $f_1 = 56.906\,\text{Hz}$, and a maximum Eurocode~3 bolt interaction ratio of $0.789$.
 
 \vspace{4pt}
 \noindent\textbf{Keywords :} Electric Vehicle, Battery Support, 6010-T6 Aluminum, Finite Element Analysis (Abaqus), UN R100, Modal Analysis, Structural Optimization.
@@ -62,73 +62,71 @@ Nous adressons également nos vifs remerciements à l'ensemble du corps professo
 
 % ----------------------------------------------------------------------------
 \chapter*{Répartition des responsabilités et tâches de l'équipe}
-\addcontentsline{toc}{chapter}{Répartition des Tâches}
+\addcontentsline{toc}{chapter}{Répartition des responsabilités et tâches de l'équipe}
 \markboth{Répartition des responsabilités et tâches de l'équipe}{}
 
 Le projet a été conduit selon une organisation collaborative structurée par la matrice RACI définie lors du cadrage, où chaque membre a pris en charge un pôle technique tout en assurant la cohérence globale des livrables.
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Répartition des responsabilités et des contributions au sein de l'équipe}
-    \small
-    \begin{tabularx}{\linewidth}{@{}L{3.4cm}L{3.8cm}X@{}}
-      \toprule
-      \textbf{Membre du Groupe} & \textbf{Domaine d'Attribution} & \textbf{Missions et Livrables Réalisés} \\
-      \midrule
-      Farid El \textsc{Abisisi} & Chef de projet, cadrage \& analyse vibratoire &
-      \begin{minipage}[t]{\linewidth}\raggedright
-        --- Cadrage du projet (QQOQCP, analyse fonctionnelle, WBS/RACI) et coordination ONU R100\\
-        --- Simulations Abaqus des variantes V1, V2, V3, analyse modale et étude de convergence
-      \end{minipage} \\
-      \midrule
-      Radouane \textsc{Elarfaoui} & Calculs analytiques \& éléments finis &
-      \begin{minipage}[t]{\linewidth}\raggedright
-        --- Calculs RDM à la main et dimensionnement des liaisons boulonnées A/B\\
-        --- Essais de convergence, corrélation calcul/simulation et validation 3D optimisée (V4 renforcée)
-      \end{minipage} \\
-      \midrule
-      Arkhis \textsc{M'hammed} & CAO paramétrée \& variantes géométriques &
-      \begin{minipage}[t]{\linewidth}\raggedright
-        --- Modélisation CAO paramétrée de la maquette de référence et des variantes géométriques\\
-        --- Suivi du matériau 6010-T6 (Granta Selector / QFD) et contrôle d'assemblage STEP
-      \end{minipage} \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Répartition des responsabilités et des contributions au sein de l'équipe}
   \label{tab:repartition_taches}
+  \small
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{3.4cm}|L{3.8cm}|X|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Membre du Groupe} & \textbf{Domaine d'Attribution} & \textbf{Missions et Livrables Réalisés} \\ \hline
+    Farid El \textsc{Abisisi} & Chef de projet, cadrage \& analyse vibratoire &
+    \begin{minipage}[t]{\linewidth}\raggedright
+    --- Cadrage du projet (QQOQCP, analyse fonctionnelle, WBS/RACI) et coordination ONU R100\\
+    --- Simulations Abaqus des variantes V1, V2, V3, analyse modale et étude de convergence
+    \end{minipage} \\ \hline
+    Radouane \textsc{Elarfaoui} & Calculs analytiques \& éléments finis &
+    \begin{minipage}[t]{\linewidth}\raggedright
+    --- Calculs RDM à la main et dimensionnement des liaisons boulonnées A/B\\
+    --- Essais de convergence, corrélation calcul/simulation et validation 3D optimisée (V4 renforcée)
+    \end{minipage} \\ \hline
+    Arkhis \textsc{M'hammed} & CAO paramétrée \& variantes géométriques &
+    \begin{minipage}[t]{\linewidth}\raggedright
+    --- Modélisation CAO paramétrée de la maquette de référence et des variantes géométriques\\
+    --- Suivi du matériau 6010-T6 (Granta Selector / QFD) et contrôle d'assemblage STEP
+    \end{minipage} \\ \hline
+  \end{tabularx}
 \end{table}
 
 \clearpage
 
 % ----------------------------------------------------------------------------
 \chapter*{Nomenclature des symboles et unités}
-\addcontentsline{toc}{chapter}{Symboles et Unités}
+\addcontentsline{toc}{chapter}{Nomenclature des symboles et unités}
 \markboth{Nomenclature des symboles et unités}{}
 
 \begin{table}[H]
   \centering
-  \begin{premiumtable}{Liste normalisée des symboles, notations et unités de mesure}
-    \small
-    \begin{tabularx}{\linewidth}{@{}L{2.0cm}L{4.6cm}X L{2.2cm}@{}}
-      \toprule
-      \textbf{Symbole} & \textbf{Désignation} & \textbf{Formule ou Définition} & \textbf{Unité} \\
-      \midrule
-      $E$ & Module d'élasticité (Young) & Rigidité élastique ($69\,000\,\text{MPa}$ Al 6010-T6 ; $200\,000\,\text{MPa}$ DP600) & $\text{MPa}$ \\
-      $\nu$ & Coefficient de Poisson & Rapport contraction transversale / allongement longitudinal & -- \\
-      $\rho$ & Masse volumique & $2\,700\,\text{kg/m}^3$ (Al 6010-T6) ; $7\,850\,\text{kg/m}^3$ (DP600) & $\text{kg/m}^3$ \\
-      $R_e$ & Limite d'élasticité & Contrainte limite élastique du matériau ($362\,\text{MPa}$) & $\text{MPa}$ \\
-      $\sigma_{\text{VM},\max}$ & Contrainte maximale de von Mises & Contrainte équivalente maximale calculée & $\text{MPa}$ \\
-      $\sigma_{\text{adm}}$ & Contrainte admissible & $\sigma_{\text{adm}} = \frac{R_e}{n}$ ($241{,}33\,\text{MPa}$ pour $n = 1{,}5$) & $\text{MPa}$ \\
-      $n$ & Coefficient de sécurité statique & $n = \frac{R_e}{\sigma_{\text{VM},\max}} \ge 1{,}5$ & -- \\
-      $u_{\max}$ & Déplacement maximal & Flèche maximale du support sous chargement & $\text{mm}$ \\
-      $f_1$ & Première fréquence propre & Fréquence fondamentale de résonance ($f_1 > 50\,\text{Hz}$) & $\text{Hz}$ \\
-      $m_b$ & Masse du pack batterie & Masse simplifiée retenue ($330\,\text{kg}$) & $\text{kg}$ \\
-      $g$ & Accélération de la pesanteur & $g = 9{,}81\,\text{m/s}^2$ & $\text{m/s}^2$ \\
-      $F_X, F_Y$ & Efforts inertiels de choc & $F_X = 28\,m_b\,g$ (longitudinal), $F_Y = 15\,m_b\,g$ (transversal) & $\text{kN}$ \\
-      \bottomrule
-    \end{tabularx}
-  \end{premiumtable}
   \caption{Liste normalisée des symboles, notations et unités de mesure}
   \label{tab:nomenclature_symboles}
+  \small
+  \setlength{\arrayrulewidth}{0.6pt}
+  \arrayrulecolor{DarkGray}
+  \renewcommand{\arraystretch}{1.45}
+  \rowcolors{2}{white}{BgBlue}
+  \begin{tabularx}{\linewidth}{|L{2.0cm}|L{4.6cm}|X|L{2.2cm}|}
+    \hline
+    \rowcolor{PaleBlue} \textbf{Symbole} & \textbf{Désignation} & \textbf{Formule ou Définition} & \textbf{Unité} \\ \hline
+    $E$ & Module d'élasticité (Young) & Rigidité élastique ($69\,000\,\text{MPa}$ Al 6010-T6 ; $200\,000\,\text{MPa}$ DP600) & $\text{MPa}$ \\ \hline
+    $\nu$ & Coefficient de Poisson & Rapport contraction transversale / allongement longitudinal & -- \\ \hline
+    $\rho$ & Masse volumique & $2\,700\,\text{kg/m}^3$ (Al 6010-T6) ; $7\,850\,\text{kg/m}^3$ (DP600) & $\text{kg/m}^3$ \\ \hline
+    $R_e$ & Limite d'élasticité & Contrainte limite élastique du matériau ($362\,\text{MPa}$) & $\text{MPa}$ \\ \hline
+    $\sigma_{\text{VM},\max}$ & Contrainte maximale de von Mises & Contrainte équivalente maximale calculée & $\text{MPa}$ \\ \hline
+    $\sigma_{\text{adm}}$ & Contrainte admissible & $\sigma_{\text{adm}} = \frac{R_e}{n}$ ($241{,}33\,\text{MPa}$ pour $n = 1{,}5$) & $\text{MPa}$ \\ \hline
+    $n$ & Coefficient de sécurité statique & $n = \frac{R_e}{\sigma_{\text{VM},\max}} \ge 1{,}5$ & -- \\ \hline
+    $u_{\max}$ & Déplacement maximal & Flèche maximale du support sous chargement & $\text{mm}$ \\ \hline
+    $f_1$ & Première fréquence propre & Fréquence fondamentale de résonance ($f_1 > 50\,\text{Hz}$) & $\text{Hz}$ \\ \hline
+    $m_b$ & Masse du pack batterie & Masse simplifiée retenue ($330\,\text{kg}$) & $\text{kg}$ \\ \hline
+    $g$ & Accélération de la pesanteur & $g = 9{,}81\,\text{m/s}^2$ & $\text{m/s}^2$ \\ \hline
+    $F_X, F_Y$ & Efforts inertiels de choc & $F_X = 28\,m_b\,g$ (longitudinal), $F_Y = 15\,m_b\,g$ (transversal) & $\text{kN}$ \\ \hline
+  \end{tabularx}
 \end{table}

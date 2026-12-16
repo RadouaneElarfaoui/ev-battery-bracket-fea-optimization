@@ -32,7 +32,7 @@ liens:
 - **Tenue des liaisons** : vérification des efforts dans les 6 attaches A et 6 attaches B (aucun détachement).
 
 ## Journal des ajouts
-- **2026-12-03** : Initialisation depuis [Rapports/M357_Cadrage_Sujet3_Version_finale (2).pdf](../Rapports/M357_Cadrage_Sujet3_Version_finale%20(2).pdf) et précision sur les catégories M1 vs M2/M3 de l'ONU R100.
+- **2026-12-03** : Initialisation depuis [Rapports/Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf](../Rapports/Cadrage%20et%20Choix%20Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf) et précision sur les catégories M1 vs M2/M3 de l'ONU R100.
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)

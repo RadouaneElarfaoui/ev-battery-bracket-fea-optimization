@@ -1,6 +1,6 @@
 # Validation EF 3D Abaqus (`C3D10`) — Support de batterie M357 (`RHS 56 × 55 × 4,0 mm`)
 
-> **Synthèse honnête** : L'analyse éléments finis 3D solide (`149 617` éléments `C3D10`, `Job_Validation_3D`) menée directement sur le STEP CATIA V5 ([Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp)) confirme une **masse exacte de `24,23 kg` (`-40,04 %` vs V1)**, un équilibre numérique parfait ($\le 0{,}00013\,\%$) et des déplacements maîtrisés ($u_{\max} \le 2{,}133\text{ mm} \le 3{,}0\text{ mm}$ dans tous les cas). En revanche, la géométrie **V3.0 brute (sans goussets ni traverse médiane)** met en évidence trois points critiques à traiter en **V3.1** : (1) une première fréquence propre **$f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$**, (2) des **pics locaux de contrainte singuliers** en bord d'encastrement `B2`/`B5` (`298,6 MPa` sous $28g$ $X$ et `357,7 MPa` en combiné, alors que `p99.9` vaut `146,7 MPa` et `160,2 MPa`), et (3) un dépassement Eurocode 3 des vis **M10 cl. 10.9** uniquement dans le cas enveloppe simultané `Step_Combine` (`1,203` en `B1` et `1,147` en `B6`, tous les cas ONU R100 séparés passant à $\le 0{,}953$).
+> **Synthèse honnête** : L'analyse éléments finis 3D solide (`149 617` éléments `C3D10`, `Job_Validation_3D`) menée directement sur le STEP CATIA V5 ([Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp)) confirme une **masse exacte de `24,23 kg` (`-40,04 %` vs V1)**, un équilibre numérique parfait ($\le 0{,}00013\,\%$) et des déplacements maîtrisés ($u_{\max} \le 2{,}133\text{ mm} \le 3{,}0\text{ mm}$ dans tous les cas). En revanche, la géométrie **V4 brute (sans goussets ni traverse médiane)** met en évidence trois points critiques à traiter en **V4 renforcée** : (1) une première fréquence propre **$f_1 = 34{,}04\text{ Hz} < 50\text{ Hz}$**, (2) des **pics locaux de contrainte singuliers** en bord d'encastrement `B2`/`B5` (`298,6 MPa` sous $28g$ $X$ et `357,7 MPa` en combiné, alors que `p99.9` vaut `146,7 MPa` et `160,2 MPa`), et (3) un dépassement Eurocode 3 des vis **M10 cl. 10.9** uniquement dans le cas enveloppe simultané `Step_Combine` (`1,203` en `B1` et `1,147` en `B6`, tous les cas ONU R100 séparés passant à $\le 0{,}953$).
 
 ---
 
@@ -21,7 +21,7 @@
   - **`298 936` nœuds** sur le solide (`298 937` nœuds utilisateur avec `RP-1`, `298 938` avec nœud interne),
   - **`896 820` équations** (variables totales dans `Job_Validation_3D.dat`).
 
-![Maillage EF 3D C3D10 du support CATIA](../validation_3d/images/val3d_maillage.png)
+![Maillage EF 3D C3D10 du support CATIA](../validation_3d_v4/images/val3d_maillage.png)
 
 ### 1.3 Chargements, couplage et conditions aux limites (6 steps)
 - **Pack batterie (`RP-1`)** : nœud de référence placé au centre de gravité réel du pack à **`(0 ; 0 ; +112,002) mm`** (soit **`84,502 mm`** au-dessus de la face supérieure du support à `Z = +27,5 mm`), portant `Mass_Batterie = 0,330 t` et les inerties $I_{11} = 44\,380$, $I_{22} = 58\,600$, $I_{33} = 101\,400\text{ t}\cdot\text{mm}^2$.
@@ -54,7 +54,7 @@
 | **9** | `175,54` | `Z = 3,39 kg` | Mode local symétrique hors plan des bras | Conforme |
 | **10** | `180,42` | `RY = 660,7 t·mm²` | Mode local couplé bras / cadre | Conforme |
 
-![Déformée modale Mode 1 à 34,04 Hz](../validation_3d/images/val3d_mode1.png)
+![Déformée modale Mode 1 à 34,04 Hz](../validation_3d_v4/images/val3d_mode1.png)
 
 ### 2.2 Explication physique de l'écart avec l'estimation analytique (`34,04 Hz` vs `48,2–55,9 Hz`)
 Dans [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md), les estimations analytiques et poutre 1D recalées prévoyaient $f_1 \in [48{,}2\,;\,55{,}9]\text{ Hz}$. L'écart mesuré en EF 3D solide (**$-14\text{ à }-22\text{ Hz}$**) est **physiquement cohérent** et s'explique par trois phénomènes que le modèle poutre 1D idéal ne captait pas :
@@ -63,7 +63,7 @@ Dans [04_choix_profil_cao_3d.md](04_choix_profil_cao_3d.md), les estimations ana
 2. **Rigidité de cisaillement et torsion locale des tubes `56 × 55 × 4,0 mm` à l'intersection `44,5°`** : le modèle analytique recalait directement sur la coque massive 2,5D (`59,27 Hz`, épaisseur pleine `45 mm` et largeur de brin `~73 mm` à nœuds pleins). En 3D creux sans congés ni goussets, les parois se déforment en cisaillement de membrane et en gauchissement local aux nœuds à `44,5°`.
 3. **Bras de levier réel du CG pack (`Z = +112,002 mm`) et couplage sur le treillis nu** : le CG batterie situé à `84,502 mm` au-dessus de la face supérieure (`+112,002 mm` du plan moyen) est couplé via `DISTRIBUTING` à `Set_Centre` + `A1–A6` et mobilise **`95,7 %` de la masse totale (`339,09 kg`)** dans le premier mode de pompage vertical $Z$. Comme $f_1 \propto \sqrt{k_Z / m_{\text{eff}}}$, cette perte de rigidité nodale de l'ordre d'un facteur `~2,1–2,5` ramène mécaniquement $f_1$ à `34,04 Hz`, en pleine bande vibratoire ONU R100 Annexe 9A (`7–50 Hz`).
 
-### 2.3 Feuille de route chiffrée pour atteindre $f_1 > 50\text{ Hz}$ en **V3.1**
+### 2.3 Feuille de route chiffrée pour atteindre $f_1 > 50\text{ Hz}$ en **V4 renforcée**
 Pour passer de $34{,}04\text{ Hz}$ à $> 50\text{ Hz}$ (cible de sécurité $\ge 52\text{--}55\text{ Hz}$), la raideur modale verticale $k_Z$ doit augmenter d'un facteur $\ge (50 / 34{,}038)^2 = 2{,}16\times$ (idéalement `2,4–2,6×`) :
 
 - **Action 1 — Goussets et platines de nœuds (`+1,2 à +1,8 kg`)** :
@@ -73,7 +73,7 @@ Pour passer de $34{,}04\text{ Hz}$ à $> 50\text{ Hz}$ (cible de sécurité $\ge
   - Relier les longerons gauche et droit du cadre (`X = ±732 mm`) par une **traverse centrale selon $X$** à $Y = 0$ passant par `Set_Centre` (ou des nervures/entretoisements reliant `Set_Centre` et les zones `A2–A5`), ce qui divise la portée libre en flexion $Z$ et bloque le pompage central.
 - **Action 3 — Épaississement local ciblé (`t = 5–6 mm` sur bras internes, `+1,2 à +2,0 kg`)** :
   - Augmenter localement l'épaisseur de paroi des **bras internes** (diagonales en X et colonne centrale `B2–B5`, $L_{\text{net}} = 5{,}175\text{ m}$) de `4,0 mm` à **`5,0–6,0 mm`** (ou profilé nervuré), tout en laissant le cadre périphérique à `4,0 mm` (directement encastré sur `B1–B6`, donc peu influent sur $f_1$).
-- **Bilan massique V3.1 projeté** : en combinant goussets + traverse/nervurage ou passage local à `t = 5 mm` sur les bras internes, la masse totale reste **`<= 27–28 kg`** (soit **`-31 à -33 %` vs V1 `40,41 kg`**), encore très nettement sous l'objectif projet de **`34,35 kg`**.
+- **Bilan massique V4 renforcée projeté** : en combinant goussets + traverse/nervurage ou passage local à `t = 5 mm` sur les bras internes, la masse totale reste **`<= 27–28 kg`** (soit **`-31 à -33 %` vs V1 `40,41 kg`**), encore très nettement sous l'objectif projet de **`34,35 kg`**.
 
 ---
 
@@ -108,17 +108,17 @@ Pour passer de $34{,}04\text{ Hz}$ à $> 50\text{ Hz}$ (cible de sécurité $\ge
 3. **Vérification en zone affectée thermiquement (ZAT soudée : `105–114 MPa`)** :
    - En `Step_ChocY` (`p99.9 = 62,4 MPa`) et `Step_Torsion` (`p99.9 = 64,4 MPa`), seul le pic local ponctuel (`131,9` et `127,3 MPa`) dépasse la limite ZAT.
    - En revanche, sous **`Step_ChocX` (`p99.9 = 146,7 MPa`)** et **`Step_Combine` (`p99.9 = 160,2 MPa`)**, les zones fortement sollicitées aux jonctions dépassent `105–114 MPa`.
-   - *Action requise en V3.1* : ajouter des **platines/goussets de semelle aux appuis `B1–B6`** (répartissant la réaction d'encastrement sur une surface plus large et augmentant l'épaisseur locale sous rondelle) et déporter les cordons de soudure hors des zones d'angle vives.
+   - *Action requise en V4 renforcée* : ajouter des **platines/goussets de semelle aux appuis `B1–B6`** (répartissant la réaction d'encastrement sur une surface plus large et augmentant l'épaisseur locale sous rondelle) et déporter les cordons de soudure hors des zones d'angle vives.
 
-### 3.3 Captures Abaqus/Viewer (`validation_3d/images/`)
+### 3.3 Captures Abaqus/Viewer (`validation_3d_v4/images/`)
 
 | Contrainte Von Mises — `Step_ChocX` (`28g X`) | Déplacement `|U|` — `Step_ChocX` (`28g X`) |
 | :---: | :---: |
-| ![Von Mises Step_ChocX](../validation_3d/images/val3d_vonmises_chocX.png) | ![Déplacement Step_ChocX](../validation_3d/images/val3d_deplacement_chocX.png) |
+| ![Von Mises Step_ChocX](../validation_3d_v4/images/val3d_vonmises_chocX.png) | ![Déplacement Step_ChocX](../validation_3d_v4/images/val3d_deplacement_chocX.png) |
 
 | Contrainte Von Mises — `Step_ChocY` (`15g Y`) | Contrainte Von Mises — `Step_Torsion` (`±5 kN`) |
 | :---: | :---: |
-| ![Von Mises Step_ChocY](../validation_3d/images/val3d_vonmises_chocY.png) | ![Von Mises Step_Torsion](../validation_3d/images/val3d_vonmises_torsion.png) |
+| ![Von Mises Step_ChocY](../validation_3d_v4/images/val3d_vonmises_chocY.png) | ![Von Mises Step_Torsion](../validation_3d_v4/images/val3d_vonmises_torsion.png) |
 
 *(Note de lecture : Abaqus/Viewer affiche par défaut les contours extrapolés aux nœuds avec lissage `Avg 75%`, ex. `3,013e+02 MPa` sur `val3d_vonmises_chocX.png`, alors que l'extraction exacte aux points d'intégration dans `validation_3d_results.json` donne `298,556 MPa`.)*
 
@@ -162,19 +162,19 @@ Pour passer de $34{,}04\text{ Hz}$ à $> 50\text{ Hz}$ (cible de sécurité $\ge
 | **V1 Initiale** | Grille solide d'origine (`117 801 C3D10`) | `1 600 × 1 575 × 55` | `40,41 kg` | — | — | `130,70` | `2,873` | Référence projet (`n = 2,77`) |
 | **V2 Grille 130 mm** | Grille renforcée (`203 474 C3D10`) | `1 600 × 1 575 × 130` *(hors gabarit 55)* | `34,25 kg` | `-15,24 %` | `51,84` | *(non extrait, archive LFS)* | *(non extrait, archive LFS)* | Conforme masse/modal, mais hauteur `130 mm` |
 | **Topo 2,5D Méthode C** *(Cycle 35)* | Coque `S4R/S3` `45 mm` (`15 542` élém., `31,85 %` vol.) | `1 600 × 1 575 × 45` | `97,52 kg` *(eq. massif 2,5D)* | *(domaine 2,5D)* | **`59,27`** | **`30,25`** | **`0,342`** | Treillis conceptuel **100 % monobloc** |
-| **V3.0 Validation EF 3D CATIA** *(brute sans goussets)* | STEP `RHS 56×55×4` + 12 douilles (`149 617 C3D10`) | **`1 520 × 1 496 × 55`** | **`24,23 kg`** | **`-40,04 %`** | **`34,04`** *(< 50 Hz)* | **`146,74` (`p99.9`)** *(pic local `298,56` à `B2`)* | **`1,681`** *(`2,133` comb.)* | **Masse & flèche validées ; goussets/traverse & `M12` requis** |
-| **V3.1 Recommandée** *(cible corrective)* | V3.0 + goussets `4–6 mm` + traverse médiane + `M12` `B1–B6` | `1 520 × 1 496 × 55` | **`<= 27–28 kg`** | **`~ -31 à -33 %`** | **Cible $> 50\text{ Hz}$** | Cible $< 241{,}3$ (pic) / $< 105$ ZAT | Cible $< 1{,}5$ | Étape suivante avant choc transitoire R100 |
+| **V4 Validation EF 3D CATIA** *(brute sans goussets)* | STEP `RHS 56×55×4` + 12 douilles (`149 617 C3D10`) | **`1 520 × 1 496 × 55`** | **`24,23 kg`** | **`-40,04 %`** | **`34,04`** *(< 50 Hz)* | **`146,74` (`p99.9`)** *(pic local `298,56` à `B2`)* | **`1,681`** *(`2,133` comb.)* | **Masse & flèche validées ; goussets/traverse & `M12` requis** |
+| **V4 renforcée Recommandée** *(cible corrective)* | V4 + goussets `4–6 mm` + traverse médiane + `M12` `B1–B6` | `1 520 × 1 496 × 55` | **`<= 27–28 kg`** | **`~ -31 à -33 %`** | **Cible $> 50\text{ Hz}$** | Cible $< 241{,}3$ (pic) / $< 105$ ZAT | Cible $< 1{,}5$ | Étape suivante avant choc transitoire R100 |
 
 ---
 
 ## 6. Références, scripts et fichiers associés
 
-- **Données extraites** : [validation_3d_results.json](../validation_3d/resultats/validation_3d_results.json)
+- **Données extraites** : [validation_3d_results.json](../validation_3d_v4/resultats/validation_3d_results.json)
 - **Modèle CAO STEP source** : [Support_Batterie_M357_RHS56x55x4.stp](../cao/Support_Batterie_M357_RHS56x55x4.stp)
 - **Scripts Abaqus 3D reproductibles** :
-  - Construction modèle & maillage : [build_validation_3d.py](../validation_3d/scripts/build_validation_3d.py)
-  - Extraction ODB/DAT & calcul EC3 : [extract_validation_3d.py](../validation_3d/scripts/extract_validation_3d.py)
-  - Rendu des 6 captures PNG : [render_validation_3d.py](../validation_3d/scripts/render_validation_3d.py)
+  - Construction modèle & maillage : [build_validation_3d.py](../validation_3d_v4/scripts/build_validation_3d.py)
+  - Extraction ODB/DAT & calcul EC3 : [extract_validation_3d.py](../validation_3d_v4/scripts/extract_validation_3d.py)
+  - Rendu des 6 captures PNG : [render_validation_3d.py](../validation_3d_v4/scripts/render_validation_3d.py)
 - **Notes du pôle & mémoire projet** :
   - [Index du pôle Optimisation Topologique](INDEX.md)
   - [00 — Journal d'avancement](00_journal_avancement.md)

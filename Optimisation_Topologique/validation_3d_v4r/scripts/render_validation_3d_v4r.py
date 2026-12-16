@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Generation des 6 captures PNG haute resolution depuis Job_Validation_3D_V31.odb.
-Executer via : abaqus viewer noGUI=../scripts/render_validation_3d_v31.py
+Generation des 6 captures PNG haute resolution depuis Job_Validation_3D_V4R.odb.
+Executer via : abaqus viewer noGUI=../scripts/render_validation_3d_v4r.py
 """
 import os
 import sys
@@ -9,8 +9,8 @@ from abaqus import session
 from abaqusConstants import *
 import visualization
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v31"
-ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V31.odb")
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4r"
+ODB_PATH = os.path.join(BASE_DIR, "modele", "Job_Validation_3D_V4R.odb")
 IMG_DIR = os.path.join(BASE_DIR, "images")
 
 vp = session.viewports['Viewport: 1']
@@ -42,7 +42,7 @@ vp.odbDisplay.display.setValues(plotState=(UNDEFORMED,))
 vp.view.setValues(session.views['Iso'])
 vp.view.fitView()
 vp.view.zoom(0.90)
-save_png('val3d_v31_maillage')
+save_png('val3d_v4r_maillage')
 
 # Activer legende & aretes caracteristiques pour les resultats
 vp.viewportAnnotationOptions.setValues(legend=ON)
@@ -58,7 +58,7 @@ vp.odbDisplay.display.setValues(plotState=(CONTOURS_ON_DEF,))
 vp.view.setValues(session.views['Iso'])
 vp.view.fitView()
 vp.view.zoom(0.88)
-save_png('val3d_v31_mode1')
+save_png('val3d_v4r_mode1')
 
 # 3. Von Mises Step_ChocX (changer le frame AVANT setPrimaryVariable 'S')
 vp.odbDisplay.setFrame(step='Step_ChocX', frame=len(odb.steps['Step_ChocX'].frames) - 1)
@@ -70,21 +70,21 @@ vp.odbDisplay.display.setValues(plotState=(CONTOURS_ON_DEF,))
 vp.view.setValues(session.views['Iso'])
 vp.view.fitView()
 vp.view.zoom(0.88)
-save_png('val3d_v31_vonmises_chocX')
+save_png('val3d_v4r_vonmises_chocX')
 
 # 4. Von Mises Step_ChocY
 vp.odbDisplay.setFrame(step='Step_ChocY', frame=len(odb.steps['Step_ChocY'].frames) - 1)
 vp.view.setValues(session.views['Iso'])
 vp.view.fitView()
 vp.view.zoom(0.88)
-save_png('val3d_v31_vonmises_chocY')
+save_png('val3d_v4r_vonmises_chocY')
 
 # 5. Von Mises Step_Torsion
 vp.odbDisplay.setFrame(step='Step_Torsion', frame=len(odb.steps['Step_Torsion'].frames) - 1)
 vp.view.setValues(session.views['Iso'])
 vp.view.fitView()
 vp.view.zoom(0.88)
-save_png('val3d_v31_vonmises_torsion')
+save_png('val3d_v4r_vonmises_torsion')
 
 # 6. Deplacement U Magnitude Step_ChocX
 vp.odbDisplay.setFrame(step='Step_ChocX', frame=len(odb.steps['Step_ChocX'].frames) - 1)
@@ -96,7 +96,7 @@ vp.odbDisplay.display.setValues(plotState=(CONTOURS_ON_DEF,))
 vp.view.setValues(session.views['Iso'])
 vp.view.fitView()
 vp.view.zoom(0.88)
-save_png('val3d_v31_deplacement_chocX')
+save_png('val3d_v4r_deplacement_chocX')
 
 odb.close()
 sys.exit(0)

@@ -11,11 +11,11 @@ from abaqus import Mdb, mdb, session
 from abaqusConstants import *
 import part, material, section, assembly, step, interaction, load, mesh, regionToolset, sketch
 
-BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d"
+BASE_DIR = r"c:\Users\ELARFAOUI\Desktop\abaqus-projects\projet-support-batterie-ev\Optimisation_Topologique\validation_3d_v4"
 WORK_DIR = os.path.join(BASE_DIR, "modele")
 LOG_PATH = os.path.join(BASE_DIR, "scripts", "build_validation_3d.log")
 STEP_REL = os.path.join("..", "..", "cao", "Support_Batterie_M357_RHS56x55x4.stp")
-CAE_PATH = os.path.join(WORK_DIR, "Support_M357_Validation_3D.cae")
+CAE_PATH = os.path.join(WORK_DIR, "Support_M357_Validation_3D_V4.cae")
 
 os.chdir(WORK_DIR)
 STEP_PATH = os.path.abspath(STEP_REL)
