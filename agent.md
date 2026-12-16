@@ -14,7 +14,7 @@ Ce fichier définit les règles officielles du dépôt **`projet-support-batteri
 
 ## 2. Organisation des branches et des dossiers (« Chacun sa branche, chacun sa zone »)
 
-Les noms officiels des membres et leurs responsabilités sont issus du document de cadrage (`Rapports/04 - Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf`) :
+Les noms officiels des membres et leurs responsabilités sont issus du document de cadrage (`Rapports/Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf`) :
 
 | Membre | Branche personnelle | Dossiers dont il est propriétaire | Rôle |
 | :--- | :--- | :--- | :--- |
@@ -45,7 +45,7 @@ projet-support-batterie-ev/
 │   └── notes/                                 # Notes complètes (00 à 08 + INDEX.md)
 ├── Elements_Communs_CAO/                      # Plans techniques V1–V3 & Boulonnerie_SolidWorks/
 ├── Presentation/                              # Supports de soutenance (Presentation_Finale/, Version 38 diapositives/, Complements/)
-├── Rapports/                                  # 01 à 05 : rapports finaux, conception, guides Abaqus, cadrage, captures
+├── Rapports/                                  # Rapport final, Conception, Guides Abaqus, Cadrage, Captures
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
 ├── source projet/                             # 01_Choix_Materiaux_Granta_QFD/, 02_Cadrage_et_Normes/, 03_CAO_Sources_Initiales/
 ├── README.md
@@ -88,7 +88,7 @@ projet-support-batterie-ev/
   GIT_LFS_SKIP_SMUDGE=1 git merge origin/main
   ```
 
-*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/03 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md).)*
+*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md).)*
 
 ### Commandes standard — Envoyer mon travail (`ma branche` → GitHub → `main`)
 

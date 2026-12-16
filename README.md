@@ -56,12 +56,12 @@ projet-support-batterie-ev/
 ├── Elements_Communs_CAO/                        # Recueil plans V1–V3 et Boulonnerie_SolidWorks/ (M10×70, M10×145, Ø20)
 ├── notes/                                       # Base mémoire globale interconnectée (.md)
 ├── Presentation/                                # Supports de soutenance (Presentation_Finale/, Version 38 diapositives/, Complements/)
-├── Rapports/                                    # Rapports, guides et captures organisés (01 à 05)
-│   ├── 01 - Rapport final/                      # Rapport final DOCX / PDF et trame
-│   ├── 02 - Conception et fabrication/          # Notes RDM, groupes G1-G7, boulonnerie, fabrication V3.1
-│   ├── 03 - Guides et Methodologie Abaqus/      # Guides Abaqus, procédures P1/P2, synthèses et restauration LFS
-│   ├── 04 - Cadrage et Choix Materiaux/         # Cadrage sujet 3, rapport choix matériaux, passation
-│   └── 05 - Captures et Scripts PDF/            # Captures par chapitre, galerie V1/V2/V3 et scripts Python PDF
+├── Rapports/                                    # Rapports, guides et captures organisés
+│   ├── Rapport final/                           # Rapport final DOCX / PDF et trame
+│   ├── Conception et fabrication/               # Notes RDM, groupes G1-G7, boulonnerie, fabrication V3.1
+│   ├── Guides et Methodologie Abaqus/           # Guides Abaqus, procédures P1/P2, synthèses et restauration LFS
+│   ├── Cadrage et Choix Materiaux/              # Cadrage sujet 3, rapport choix matériaux, passation
+│   └── Captures et Scripts PDF/                 # Captures par chapitre, galerie V1/V2/V3 et scripts Python PDF
 ├── source projet/                               # Archives sources brutes classées
 │   ├── 01_Choix_Materiaux_Granta_QFD/           # Tableurs QFD, rapports et bases Granta Selector (.ces)
 │   ├── 02_Cadrage_et_Normes/                    # Cadrage DOCX/PDF, normes applicables et schémas initiaux
@@ -84,18 +84,18 @@ projet-support-batterie-ev/
 
 ### 2. Rapports, présentation et sources (`Presentation/`, `Rapports/`, `source projet/`)
 - [Presentation/](Presentation/) — Supports de soutenance (`Presentation_Finale/`, `Version 38 diapositives/`, `Complements/`)
-- [Rapports/01 - Rapport final/Rapport final complet - M357.pdf](Rapports/01%20-%20Rapport%20final/Rapport%20final%20complet%20-%20M357.pdf) & [version DOCX](Rapports/01%20-%20Rapport%20final/M357_Rapport_de_projet_Support_Batterie_V1_V2_V3_Optimisation.docx) — Rapport final complet du projet
-- [Rapports/04 - Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf](Rapports/04%20-%20Cadrage%20et%20Choix%20Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
-- [Rapports/04 - Cadrage et Choix Materiaux/Rapport_complet_choix_materiaux_CP.pdf](Rapports/04%20-%20Cadrage%20et%20Choix%20Materiaux/Rapport_complet_choix_materiaux_CP.pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
-- [Rapports/02 - Conception et fabrication/Support_groupes_dimensions.pdf](Rapports/02%20-%20Conception%20et%20fabrication/Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7
-- [Rapports/03 - Guides et Methodologie Abaqus/Rapport_simulation_M357.pdf](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/Rapport_simulation_M357.pdf) — Rapport de simulation V1/V2
-- [Rapports/03 - Guides et Methodologie Abaqus/M357_Methodologie_Abaqus_et_soutenance.pdf](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/M357_Methodologie_Abaqus_et_soutenance.pdf) — Méthodologie Abaqus et préparation soutenance
-- [Rapports/02 - Conception et fabrication/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf](Rapports/02%20-%20Conception%20et%20fabrication/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) — Comparaison dimensionnelle V1 vs V2
-- [Rapports/03 - Guides et Methodologie Abaqus/M357_Comparatif_V1_V2_V3_Soutenance.pdf](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/M357_Comparatif_V1_V2_V3_Soutenance.pdf) — Comparatif V1 / V2 / V3 pour la soutenance
-- [Rapports/03 - Guides et Methodologie Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf) — Synthèse complète des améliorations V1 → V2 → V3
-- [Rapports/03 - Guides et Methodologie Abaqus/Rapport_final_methodologie_Abaqus_M357.docx](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
-- [Rapports/03 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
-- [Rapports/05 - Captures et Scripts PDF/](Rapports/05%20-%20Captures%20et%20Scripts%20PDF/) — Captures par chapitre, galerie Abaqus et scripts générateurs PDF
+- [Rapports/Rapport final/Rapport final complet - M357.pdf](Rapports/Rapport%20final/Rapport%20final%20complet%20-%20M357.pdf) & [version DOCX](Rapports/Rapport%20final/M357_Rapport_de_projet_Support_Batterie_V1_V2_V3_Optimisation.docx) — Rapport final complet du projet
+- [Rapports/Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf](Rapports/Cadrage%20et%20Choix%20Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf) — Document de cadrage complet (QQOQCP, ONU R100, pieuvre, WBS, Gantt, RACI, risques)
+- [Rapports/Cadrage et Choix Materiaux/Rapport_complet_choix_materiaux_CP.pdf](Rapports/Cadrage%20et%20Choix%20Materiaux/Rapport_complet_choix_materiaux_CP.pdf) — Sélection matériau sous Granta Selector + classement QFD (`Al 6010-T6` #1)
+- [Rapports/Conception et fabrication/Support_groupes_dimensions.pdf](Rapports/Conception%20et%20fabrication/Support_groupes_dimensions.pdf) — Relevé géométrique des profilés creux (groupes G1–G7) et nœuds RDM7
+- [Rapports/Guides et Methodologie Abaqus/Rapport_simulation_M357.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/Rapport_simulation_M357.pdf) — Rapport de simulation V1/V2
+- [Rapports/Guides et Methodologie Abaqus/M357_Methodologie_Abaqus_et_soutenance.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/M357_Methodologie_Abaqus_et_soutenance.pdf) — Méthodologie Abaqus et préparation soutenance
+- [Rapports/Conception et fabrication/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf](Rapports/Conception%20et%20fabrication/M357_Comparaison_Dimensions_Origine_55mm_Grille_130mm.pdf) — Comparaison dimensionnelle V1 vs V2
+- [Rapports/Guides et Methodologie Abaqus/M357_Comparatif_V1_V2_V3_Soutenance.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/M357_Comparatif_V1_V2_V3_Soutenance.pdf) — Comparatif V1 / V2 / V3 pour la soutenance
+- [Rapports/Guides et Methodologie Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf) — Synthèse complète des améliorations V1 → V2 → V3
+- [Rapports/Guides et Methodologie Abaqus/Rapport_final_methodologie_Abaqus_M357.docx](Rapports/Guides%20et%20Methodologie%20Abaqus/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
+- [Rapports/Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
+- [Rapports/Captures et Scripts PDF/](Rapports/Captures%20et%20Scripts%20PDF/) — Captures par chapitre, galerie Abaqus et scripts générateurs PDF
 - [source projet/](source%20projet/) — CAO d’origine (`03_CAO_Sources_Initiales/Assemblage_M357_boulonne.step`, `Plan_Assemblage_M357_Complet.dxf`), tableurs QFD/Granta (`01_Choix_Materiaux_Granta_QFD/`) et documents sources (`02_Cadrage_et_Normes/`)
 
 ---
