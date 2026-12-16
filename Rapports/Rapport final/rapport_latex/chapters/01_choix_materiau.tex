@@ -1,0 +1,389 @@
+\chapter{Choix du matériau}
+
+\section{Contexte, cahier des charges et démarche d'Ashby}
+
+Le support de batterie sous plancher assure la liaison mécanique entre le pack batterie et le châssis du véhicule électrique. L'architecture retenue repose sur des tubes ou profilés métalliques assemblés par soudage, avec six points de fixation entre le pack et le support (attaches~A) et six points de fixation entre le support et le châssis (attaches~B). L'objectif de ce chapitre est d'identifier et de hiérarchiser les matériaux candidats à géométrie fixée, avant de comparer les variantes géométriques dans les chapitres suivants avec un matériau de référence commun.
+
+\begin{definition}{Méthode de sélection d'Ashby}
+La démarche d'Ashby structure la sélection des matériaux en quatre étapes séquentielles sous \textbf{Ansys Granta Selector 2023 R2} :
+\begin{enumerate}
+  \item \textbf{Traduction} : exprimer la fonction, les contraintes impératives, l'objectif de minimisation de masse et les variables libres.
+  \item \textbf{Élimination} : appliquer les filtres numériques (résistance, ductilité, températures) et qualitatifs (soudabilité, corrosion, famille de procédés).
+  \item \textbf{Classement} : hiérarchiser les fiches admissibles à l'aide des diagrammes d'Ashby et d'une analyse multicritère pondérée (QFD).
+  \item \textbf{Documentation} : vérifier les fiches techniques détaillées, la disponibilité sous forme de profilés et les limites liées au soudage.
+\end{enumerate}
+\end{definition}
+
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4mm]
+\begin{kpibox}{30 / 1\,923}{Fiches retenues sous Granta}
+Présélection finale issue de la base \textit{MaterialUniverse : Metals} après filtrage strict ($7{,}8\,\%$ des $387$ fiches initiales).
+\end{kpibox}
+\begin{kpibox}{91{,}67 / 100}{Score QFD de l'Al 6010-T6}
+Premier rang du classement multicritère pondéré sur les $30$ alliages d'aluminium admissibles.
+\end{kpibox}
+\end{tcbraster}
+
+\begin{hypothese}{Données de prédimensionnement du cahier des charges}
+Le cadrage du projet fixe une masse du pack batterie de $m_{\text{pack}} = 330\,\text{kg}$ et des cas de charge statiques équivalents de $\pm 28\,g$ en direction longitudinale et $\pm 15\,g$ en direction transversale (avec $g = 9{,}81\,\text{m/s}^2$). En première approximation sur la masse du pack seule, les efforts globaux valent :
+\begin{itemize}
+  \item Poids vertical : $P = 330 \times 9{,}81 = 3\,237{,}3\,\text{N} \approx 3{,}24\,\text{kN}$ ;
+  \item Effort longitudinal : $F_x = 330 \times 28 \times 9{,}81 = 90\,644{,}4\,\text{N} \approx 90{,}64\,\text{kN}$ ;
+  \item Effort transversal : $F_y = 330 \times 15 \times 9{,}81 = 48\,559{,}5\,\text{N} \approx 48{,}56\,\text{kN}$.
+\end{itemize}
+Les exigences associées imposent un coefficient de sécurité $n \ge 1{,}5$, un déplacement relatif compatible avec le jeu disponible (cible provisoire de $3\,\text{mm}$), une première fréquence propre $f_1 > 50\,\text{Hz}$ et un allègement géométrique minimal de $15\,\%$ entre la version initiale et les variantes à matériau identique.
+\end{hypothese}
+
+Le Tableau~\ref{tab:ch1_cdc_fonctions} synthétise la traduction des fonctions du cahier des charges en critères de sélection matière. Les niveaux $F_0$, $F_1$ et $F_2$ désignent respectivement un impératif, une cible à optimiser et une condition adaptable.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Matrice des fonctions du cahier des charges et prise en compte}
+    \small
+    \begin{tabularx}{\linewidth}{@{}L{3.5cm} L{4.6cm} X@{}}
+      \toprule
+      \textbf{Fonction (Niveau)} & \textbf{Exigence du cadrage} & \textbf{Prise en compte dans le choix matière} \\
+      \midrule
+      FP1 -- Maintenir le pack ($F_0$) & Aucun détachement ; $6$ attaches~A et $6$ attaches~B & Résistance présélectionnée ; rétention et interfaces à calculer en CAO/EF \\
+      FC1 -- Résister aux sollicitations ($F_0$) & Cas $\pm 28\,g$ longitudinal et $\pm 15\,g$ transversal ; $n \ge 1{,}5$ & Filtres sur $R_e$ et $R_m$ ; calcul des contraintes et ancrages requis \\
+      FC2 -- Limiter les déformations ($F_1$) & Déplacement relatif $\le$ jeu disponible (cible $3\,\text{mm}$) & Lecture du diagramme $E$--$\rho$ ; aucun seuil de $E$ fixé a priori \\
+      FC3 -- Comportement vibratoire ($F_1$) & Première fréquence propre $f_1 > 50\,\text{Hz}$ & Indicateurs $E$ et $\rho$ ; validation par analyse modale de l'assemblage \\
+      FC4 -- Allègement ($F_1$) & Gain $\ge 15\,\%$ entre V0 et variantes à matériau commun & Minimisation de la masse volumique $\rho$ à géométrie fixée \\
+      FC5 -- Liaisons ($F_0$) & Traction, cisaillement, glissement, appui et rétention & Vérification des fixations M10 classe 10.9 après choix matière \\
+      FC6 -- Fabrication et maintenance ($F_2$) & Faisabilité, démontabilité et protection de surface & Filtres \textit{Wrought}, \textit{Weldability} et \textit{Water (salt)} \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Traduction des exigences fonctionnelles du support de batterie en critères de présélection}
+  \label{tab:ch1_cdc_fonctions}
+\end{table}
+
+\section{Traduction analytique et indices de performance}
+
+À géométrie fixée, le volume $V$ du support est constant lors de la phase de présélection. La minimisation de la masse $m = \rho V$ revient donc directement à minimiser la masse volumique $\rho$. Parallèlement, la tenue mécanique exige de limiter la contrainte équivalente de von Mises $\sigma_{\text{VM,max}}$ par rapport à la limite d'élasticité $R_{p0,2}$.
+
+\begin{eqbox}{Modèles analytiques de présélection et indices d'Ashby}
+À volume $V$ fixé, l'indice de masse à maximiser s'écrit :
+\begin{equation}
+m = \rho V \implies M_0 = \frac{1}{\rho}
+\end{equation}
+La condition de sécurité mécanique impose une contrainte admissible $\sigma_{\text{adm}}$ définie par :
+\begin{equation}
+n = \frac{R_{p0,2}}{\sigma_{\text{VM,max}}} \ge 1{,}5 \implies R_{p0,2,\text{requis}} \ge 1{,}5 \cdot \sigma_{\text{VM,max}}
+\end{equation}
+Dans la représentation logarithmique du diagramme $R_e$--$\rho$, le seuil provisoire retenu correspond à une droite horizontale de pente nulle :
+\begin{equation}
+\log(R_e) = 0 \cdot \log(\rho) + \log(170), \quad \text{avec } R_e = 170\,\text{MPa}
+\end{equation}
+À titre comparatif, pour des géométries dont la section est redimensionnable, les indices classiques d'Ashby sont $M_1 = \sqrt{E}/\rho$ (pente $2$ en flexion à rigidité imposée), $M_2 = R_{p0,2}/\rho$ (pente $1$ en traction à résistance imposée) et $M_3 \approx E/\rho$ (profilé mince à dimensions extérieures fixées).
+\end{eqbox}
+
+\begin{remarque}
+Le seuil de $170\,\text{MPa}$ retenu dans le filtre Granta constitue une borne de présélection issue du guide méthodologique. Il ne remplace pas la vérification des contraintes locales par éléments finis sous les cas de charge $\pm 28\,g$ et $\pm 15\,g$, ni la prise en compte des zones affectées thermiquement (ZAT) au droit des soudures.
+\end{remarque}
+
+\section{Filtrage multi-étapes sous Ansys Granta Selector}
+
+La recherche a été menée dans la base de données \textit{Metals plus} (table \textit{MaterialUniverse : Metals}, regroupant $1\,923$ métaux sur un total initial de $4\,224$ matériaux). Les filtres numériques et qualitatifs sont combinés par une logique booléenne \texttt{AND} afin de ne conserver que les fiches satisfaisant simultanément l'ensemble des conditions (\textit{Pass all Stages}).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Paramètres de filtrage saisis dans Ansys Granta Selector 2023 R2}
+    \small
+    \begin{tabularx}{\linewidth}{@{}L{4.8cm} C{2.6cm} C{3.0cm} X@{}}
+      \toprule
+      \textbf{Attribut / Rubrique} & \textbf{Minimum} & \textbf{Maximum / Choix} & \textbf{Rôle dans la sélection} \\
+      \midrule
+      \textit{Yield strength (elastic limit)} & $170\,\text{MPa}$ & Vide & Écarter les nuances à faible résistance \\
+      \textit{Tensile strength} & $240\,\text{MPa}$ & Vide & Garantir une résistance minimale à la rupture \\
+      \textit{Elongation} & $8\,\%$ & Vide & Assurer une ductilité minimale de mise en forme \\
+      \textit{Maximum service temperature} & $80\,^\circ\text{C}$ & Vide & Tenue thermique en borne chaude \\
+      \textit{Minimum service temperature} & Vide & $-40\,^\circ\text{C}$ & Tenue thermique en borne froide \\
+      \textit{Water (salt)} & --- & \textit{Acceptable ; Excellent} & Tenue à l'exposition saline sous plancher \\
+      \textit{Weldability} & --- & \textit{Good ; Excellent} & Compatibilité avec l'assemblage soudé \\
+      \textit{Young's modulus} & Vide & Vide & Analysé graphiquement sans seuil bloquant \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Seuils numériques et critères qualitatifs appliqués dans les étapes \textit{Limit} de Granta}
+  \label{tab:ch1_filtres_granta}
+\end{table}
+
+\begin{hypothese}{Filtrage par familles de procédés et réglage conservateur}
+Dans l'étape \textit{Tree}, trois branches ont été sélectionnées : \textit{Aluminum $\to$ Wrought} ($248$ fiches), \textit{Magnesium $\to$ Wrought} ($12$ fiches) et \textit{Ferrous $\to$ Microalloy and high strength steels} ($36$ fiches), en excluant volontairement les alliages de fonderie (\textit{Cast}) incompatibles avec une architecture en profilés soudés. Pour les limites numériques, le paramètre \textit{Pass when} a été réglé sur \textbf{whole record within selection} : l'intégralité de la plage de valeurs d'une fiche doit respecter les bornes imposées, éliminant ainsi les matériaux dont seule la borne supérieure dépasse $170\,\text{MPa}$.
+\end{hypothese}
+
+Le Tableau~\ref{tab:ch1_evolution_effectif} retrace la réduction progressive du nombre de candidats admissibles au fil des étapes de filtrage, illustrée par les captures de session des Figures~\ref{fig:ch1_granta_tree}, \ref{fig:ch1_granta_limites} et~\ref{fig:ch1_granta_soudabilite}.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Évolution du nombre de fiches admissibles au cours du filtrage}
+    \small
+    \begin{tabularx}{\linewidth}{@{}X R{2.8cm} R{2.8cm}@{}}
+      \toprule
+      \textbf{Étape de filtrage} & \textbf{Fiches retenues} & \textbf{Taux conservé} \\
+      \midrule
+      Sélection initiale \textit{Tree} (Al, Mg, aciers HSLA) & $387$ & $100{,}0\,\%$ \\
+      Application des limites mécaniques et thermiques & $169$ & $43{,}7\,\%$ \\
+      Ajout du critère \textit{Water (salt)} (\textit{Acceptable / Excellent}) & $135$ & $34{,}9\,\%$ \\
+      Ajout du critère \textit{Weldability} (\textit{Good / Excellent}) & $61$ & $15{,}8\,\%$ \\
+      Restriction de l'aluminium et du magnésium aux états \textit{Wrought} & $57$ & $14{,}7\,\%$ \\
+      Activation du mode strict \textit{whole record within selection} & $30$ & $7{,}8\,\%$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Réduction séquentielle de la population candidate sous Granta Selector}
+  \label{tab:ch1_evolution_effectif}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Sélection des familles métalliques dans l'arborescence Granta (Stage 1)}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_granta_tree_familles.jpg}
+  \end{imgframe}
+  \caption{Sélection des branches corroyées (\textit{Wrought}) d'aluminium et de magnésium ainsi que des aciers micro-alliés à haute résistance}
+  \label{fig:ch1_granta_tree}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Filtre mécanique et thermique sous Granta Selector (Stage 4)}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_granta_limites_meca.jpg}
+  \end{imgframe}
+  \caption{Application des seuils $R_e \ge 170\,\text{MPa}$, $R_m \ge 240\,\text{MPa}$, $A \ge 8\,\%$ et températures de service ($30$ fiches retenues sur $1\,923$)}
+  \label{fig:ch1_granta_limites}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Filtres de soudabilité et de tenue à l'eau salée (Stage 6)}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_granta_durabilite_soudabilite.jpg}
+  \end{imgframe}
+  \caption{Validation des critères de procédé (\textit{Weldability}) et de durabilité en milieu salin (\textit{Water (salt)})}
+  \label{fig:ch1_granta_soudabilite}
+\end{figure}
+
+\section{Diagrammes d'Ashby et liste des 30 candidats retenus}
+
+À l'issue du filtrage strict, les $30$ fiches admissibles appartiennent exclusivement aux alliages d'aluminium corroyés (séries 2000, 5000 et 6000). Les alliages de magnésium (situés vers $1\,800\,\text{kg/m}^3$) et les aciers HSLA sont éliminés par la combinaison des seuils mécaniques complets, de la soudabilité et de la tenue à l'eau salée. Les Figures~\ref{fig:ch1_ashby_E_rho} et~\ref{fig:ch1_ashby_Re_rho} positionnent ces $30$ candidats sur les diagrammes d'Ashby module d'Young--densité et limite d'élasticité--densité.
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Diagramme d'Ashby : Module d'Young en fonction de la masse volumique}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_ashby_E_rho.jpg}
+  \end{imgframe}
+  \caption{Positionnement des $30$ alliages d'aluminium retenus (bulles violettes) autour de $\rho \approx 2\,630$--$2\,730\,\text{kg/m}^3$ et $E \approx 67$--$74\,\text{GPa}$}
+  \label{fig:ch1_ashby_E_rho}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Diagramme d'Ashby : Limite d'élasticité en fonction de la masse volumique}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_ashby_Re_rho.jpg}
+  \end{imgframe}
+  \caption{Répartition des $30$ fiches admissibles au-dessus du seuil $R_e \ge 170\,\text{MPa}$ dans le plan $(R_e, \rho)$}
+  \label{fig:ch1_ashby_Re_rho}
+\end{figure}
+
+Le Tableau~\ref{tab:ch1_liste_30} recense l'ensemble des $30$ fiches extraites du panneau \textit{Results} par ordre alphabétique, chaque couple nuance--état métallurgique constituant une fiche distincte.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Liste des 30 alliages d'aluminium retenus (Granta)}
+    \small
+    \begin{tabularx}{\linewidth}{@{}C{1.0cm} X C{1.0cm} X@{}}
+      \toprule
+      \textbf{N\textsuperscript{o}} & \textbf{Alliage et état} & \textbf{N\textsuperscript{o}} & \textbf{Alliage et état} \\
+      \midrule
+      1  & Al 2036, T4   & 16 & Al 6009, T6 \\
+      2  & Al 5083, H321 & 17 & Al 6009, T62 \\
+      3  & Al 5083, H323 & 18 & Al 6010, T6 \\
+      4  & Al 5154, H12  & 19 & Al 6016, T6 \\
+      5  & Al 5154, H14  & 20 & Al 6022, T62 \\
+      6  & Al 5182, H32  & 21 & Al 6061, T6 \\
+      7  & Al 5182, H34  & 22 & Al 6061, T651 \\
+      8  & Al 5454, H12  & 23 & Al 6061, T6510/T6511 \\
+      9  & Al 5454, H14  & 24 & Al 6061, T652 \\
+      10 & Al 5456, H111 & 25 & Al 6063, T83 \\
+      11 & Al 5456, H321 & 26 & Al 6063, T832 \\
+      12 & Al 5754, H14  & 27 & Al 6082, T6 \\
+      13 & Al 6005, T5   & 28 & Al 6111, T62 \\
+      14 & Al 6005A, T5  & 29 & Al 6151, T6 \\
+      15 & Al 6005A, T6  & 30 & Al 6262, T6 \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Inventaire complet des $30$ fiches matériaux admissibles issues de Granta Selector}
+  \label{tab:ch1_liste_30}
+\end{table}
+
+\section{Hiérarchisation multicritère par la méthode QFD}
+
+Afin d'établir un classement objectif et homogène sur l'ensemble des $30$ fiches retenues, la méthode \textbf{QFD} (\textit{Quality Function Deployment}) a été appliquée à partir des données extraites du classeur Granta.
+
+\begin{definition}{Déploiement de la fonction qualité (QFD)}
+La matrice QFD (ou Maison de la qualité) relie les besoins du cahier des charges (pondérés par une importance $I_i \in \{1,\dots,5\}$) à sept critères techniques mesurables via une matrice de relations $r_{ij} \in \{0, 1, 3, 9\}$ (nulle, faible, moyenne, forte). Elle permet de déduire le poids relatif $w_j$ de chaque critère technique sans compensation des filtres obligatoires initiaux.
+\end{definition}
+
+Les critères techniques évalués sont : la limite d'élasticité minimale ($R_e$), le module d'Young minimal ($E$), la masse volumique maximale ($\rho$), l'aptitude au soudage ($S$), la tenue à l'eau salée ($C$), le prix matière maximal ($P$, en EUR/kg) et l'empreinte $\text{CO}_2$ primaire maximale ($\text{CO}_2$, en kg/kg). Le Tableau~\ref{tab:ch1_matrice_qfd} détaille les relations et les poids obtenus.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Matrice QFD et pondération des sept critères techniques}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\linewidth}{@{}X C{0.7cm} C{0.85cm} C{0.85cm} C{0.85cm} C{0.85cm} C{0.85cm} C{0.85cm} C{0.95cm}@{}}
+      \toprule
+      \textbf{Besoin du projet} & \textbf{$I_i$} & \textbf{$R_e$} & \textbf{$E$} & \textbf{$\rho$} & \textbf{$S$} & \textbf{$C$} & \textbf{$P$} & \textbf{$\text{CO}_2$} \\
+      \midrule
+      Sécurité et rétention     & $5$ & $9$ & $3$ & $1$ & $9$ & $3$ & $0$ & $0$ \\
+      Rigidité et vibrations    & $5$ & $1$ & $9$ & $1$ & $3$ & $1$ & $0$ & $0$ \\
+      Allègement                & $4$ & $3$ & $3$ & $9$ & $1$ & $0$ & $0$ & $0$ \\
+      Fabrication / maintenance & $4$ & $1$ & $0$ & $0$ & $9$ & $1$ & $3$ & $0$ \\
+      Durabilité en service     & $4$ & $1$ & $0$ & $0$ & $3$ & $9$ & $1$ & $3$ \\
+      Coût / approvisionnement  & $3$ & $0$ & $0$ & $1$ & $3$ & $1$ & $9$ & $1$ \\
+      Impact environnemental    & $3$ & $0$ & $0$ & $3$ & $1$ & $3$ & $1$ & $9$ \\
+      \midrule
+      \textbf{Total technique $B_j$} & --- & $\mathbf{70}$ & $\mathbf{72}$ & $\mathbf{58}$ & $\mathbf{124}$ & $\mathbf{72}$ & $\mathbf{46}$ & $\mathbf{42}$ \\
+      \textbf{Poids $w_j$ (\%)}      & --- & $\mathbf{14{,}46}$ & $\mathbf{14{,}88}$ & $\mathbf{11{,}98}$ & $\mathbf{25{,}62}$ & $\mathbf{14{,}88}$ & $\mathbf{9{,}50}$ & $\mathbf{8{,}68}$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Matrice des relations QFD et poids normalisés ($\sum B_j = 484$)}
+  \label{tab:ch1_matrice_qfd}
+\end{table}
+
+\begin{eqbox}{Formulation mathématique du score QFD}
+Les poids techniques normalisés sont calculés par :
+\begin{equation}
+B_j = \sum_{i=1}^{7} I_i \, r_{ij}, \qquad w_j = \frac{B_j}{\sum_{k=1}^{7} B_k}
+\end{equation}
+Pour les critères quantitatifs, la note normalisée $q_j \in ]0, 1]$ vaut $q_j = v_j / v_{\max}$ pour un critère à maximiser ($R_e$, $E$) et $q_j = v_{\min} / v_j$ pour un critère à minimiser ($\rho$, $P$, $\text{CO}_2$). Les critères qualitatifs ($S$, $C$) utilisent le codage : \textit{Excellent} $= 1{,}00$, \textit{Good} $= 0{,}75$, \textit{Acceptable} $= 0{,}50$. Le score global sur $100$ est donné par :
+\begin{equation}
+\text{Score} = 100 \sum_{j=1}^{7} w_j \, q_j
+\end{equation}
+\end{eqbox}
+
+L'application de cette formulation aux $30$ fiches produit le classement complet présenté dans le Tableau~\ref{tab:ch1_classement_qfd}. La maîtrise du soudage ($25{,}62\,\%$) et la limite d'élasticité ($14{,}46\,\%$) jouent un rôle déterminant dans la hiérarchie finale.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Classement QFD complet des 30 candidats aluminium}
+    \footnotesize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabularx}{\linewidth}{@{}C{0.7cm} L{2.3cm} R{1.05cm} X C{0.7cm} L{2.3cm} R{1.05cm} X@{}}
+      \toprule
+      \textbf{Rg} & \textbf{Matériau} & \textbf{Score} & \textbf{Observation} & \textbf{Rg} & \textbf{Matériau} & \textbf{Score} & \textbf{Observation} \\
+      \midrule
+      1  & Al 6010, T6   & $91{,}67$ & 1\textsuperscript{er} (2 scénarios) & 16 & Al 5083, H323 & $84{,}38$ & $A$ à confirmer \\
+      2  & Al 6009, T6   & $89{,}59$ & 2\textsuperscript{e} (2 scénarios)  & 17 & Al 5154, H14  & $84{,}04$ & --- \\
+      3  & Al 6022, T62  & $88{,}93$ & 3\textsuperscript{e} (2 scénarios)  & 18 & Al 6063, T83  & $83{,}81$ & --- \\
+      4  & Al 6262, T6   & $87{,}71$ & Éléments dangereux                  & 19 & Al 5182, H32  & $83{,}57$ & État H32/H12 \\
+      5  & Al 6005, T5   & $87{,}68$ & 4\textsuperscript{e} alt.           & 20 & Al 5154, H12  & $82{,}93$ & $A$ à confirmer \\
+      6  & Al 6009, T62  & $87{,}60$ & ---                                 & 21 & Al 5083, H321 & $82{,}74$ & Plaques / tôles \\
+      7  & Al 6005A, T6  & $87{,}08$ & Profilé creux                       & 22 & Al 5456, H111 & $82{,}07$ & --- \\
+      8  & Al 6111, T62  & $86{,}82$ & ---                                 & 23 & Al 6082, T6   & $78{,}51$ & Soud. \textit{Good} \\
+      9  & Al 6005A, T5  & $85{,}98$ & ---                                 & 24 & Al 6061, T651 & $77{,}77$ & Ex \ae quo (1) \\
+      10 & Al 6016, T6   & $85{,}79$ & ---                                 & 25 & Al 6061, T6510/11 & $77{,}77$ & Ex \ae quo (2) \\
+      11 & Al 5456, H321 & $85{,}61$ & ---                                 & 26 & Al 6061, T652 & $77{,}77$ & Ex \ae quo (3) \\
+      12 & Al 5182, H34  & $85{,}44$ & ---                                 & 27 & Al 6061, T6   & $77{,}73$ & Soud. \textit{Good} \\
+      13 & Al 6151, T6   & $85{,}05$ & ---                                 & 28 & Al 5454, H14  & $77{,}70$ & --- \\
+      14 & Al 6063, T832 & $84{,}89$ & ---                                 & 29 & Al 5454, H12  & $76{,}58$ & --- \\
+      15 & Al 5754, H14  & $84{,}77$ & ---                                 & 30 & Al 2036, T4   & $75{,}70$ & --- \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Classement général des $30$ alliages d'aluminium selon le modèle QFD}
+  \label{tab:ch1_classement_qfd}
+\end{table}
+
+Un test de sensibilité a été conduit en attribuant une note égale ($q = 1$) à toutes les catégories qualitatives déjà admises par les filtres (\textit{Good} et \textit{Excellent} pour le soudage ; \textit{Acceptable} et \textit{Excellent} pour l'eau salée). Dans ce scénario alternatif, le podium reste strictement inchangé : \textbf{Al 6010-T6} (1\textsuperscript{er}), \textbf{Al 6009-T6} (2\textsuperscript{e}) et \textbf{Al 6022-T62} (3\textsuperscript{e}). En revanche, l'Al 6262-T6 perd l'avantage de sa note \textit{Excellent} en eau salée et cède la 4\textsuperscript{e} place à l'Al 6005-T5.
+
+\section{Analyse des candidats prioritaires et décision}
+
+L'alliage \textbf{Aluminium 6010-T6} (EN AW-6010, état T6 mis en solution et vieilli artificiellement) domine le classement QFD avec un score de $91{,}67 / 100$. Ses fiches Granta (Figures~\ref{fig:ch1_6010_fiche}, \ref{fig:ch1_6010_E_rho} et~\ref{fig:ch1_6010_meca}) confirment une limite d'élasticité élevée ($344$--$380\,\text{MPa}$, soit $R_{e,\min} = 362\,\text{MPa}$ retenu dans le comparatif normalisé), une résistance à la traction de $363$--$402\,\text{MPa}$, un module d'Young de $67{,}3$--$70{,}7\,\text{GPa}$ ($69\,\text{GPa}$ à $23\,^\circ\text{C}$) et une densité de $2\,670$--$2\,730\,\text{kg/m}^3$, avec une excellente soudabilité.
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Fiche Granta de l'Aluminium 6010-T6 : désignation et composition}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_granta_6010_fiche.jpg}
+  \end{imgframe}
+  \caption{Désignation normalisée (EN AW-6010, UNS A96010), applications automobiles et composition chimique}
+  \label{fig:ch1_6010_fiche}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Fiche Granta de l'Aluminium 6010-T6 : densité, prix et module d'Young}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_granta_6010_E_rho.jpg}
+  \end{imgframe}
+  \caption{Plages de prix ($2{,}73$--$3{,}78\,\text{EUR/kg}$), densité ($2\,670$--$2\,730\,\text{kg/m}^3$) et évolution du module d'Young avec la température}
+  \label{fig:ch1_6010_E_rho}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Fiche Granta de l'Aluminium 6010-T6 : propriétés mécaniques et fatigue}
+    \includegraphics[width=0.68\linewidth, height=0.26\textheight, keepaspectratio]{figures/ch1/fig_granta_6010_meca.jpg}
+  \end{imgframe}
+  \caption{Limite d'élasticité ($344$--$380\,\text{MPa}$), résistance en traction ($363$--$402\,\text{MPa}$), allongement ($10{,}6$--$12{,}4\,\%$) et tenue en fatigue}
+  \label{fig:ch1_6010_meca}
+\end{figure}
+
+Le Tableau~\ref{tab:ch1_detail_6010} détaille la contribution de chaque critère au score de l'Al 6010-T6, tandis que le Tableau~\ref{tab:ch1_candidats_prioritaires} synthétise les caractéristiques et actions de vérification des cinq candidats de tête ainsi que du candidat industriel de référence pour profilés extrudés (Al 6082-T6).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Décomposition du score QFD de l'Aluminium 6010-T6}
+    \small
+    \begin{tabularx}{\linewidth}{@{}X R{2.4cm} R{2.0cm} R{2.6cm}@{}}
+      \toprule
+      \textbf{Critère QFD} & \textbf{Note normalisée $q_j$} & \textbf{Poids $w_j$ (\%)} & \textbf{Contribution (/100)} \\
+      \midrule
+      Limite d'élasticité ($R_e$) & $1{,}0000$ & $14{,}46$ & $14{,}46$ \\
+      Module d'Young ($E$)        & $0{,}9610$ & $14{,}88$ & $14{,}30$ \\
+      Masse volumique ($\rho$)    & $0{,}9852$ & $11{,}98$ & $11{,}81$ \\
+      Soudabilité ($S$)           & $1{,}0000$ & $25{,}62$ & $25{,}62$ \\
+      Eau salée ($C$)             & $0{,}5000$ & $14{,}88$ & $7{,}44$ \\
+      Prix matière ($P$)          & $0{,}9875$ & $9{,}50$  & $9{,}39$ \\
+      $\text{CO}_2$ primaire      & $0{,}9987$ & $8{,}68$  & $8{,}67$ \\
+      \midrule
+      \textbf{Total}              & ---        & $\mathbf{100{,}00}$ & $\mathbf{91{,}67}$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Contributions pondérées au score QFD de l'Aluminium 6010-T6}
+  \label{tab:ch1_detail_6010}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Synthèse des candidats prioritaires et actions de validation}
+    \small
+    \begin{tabularx}{\linewidth}{@{}L{2.2cm} L{3.6cm} X L{4.2cm}@{}}
+      \toprule
+      \textbf{Candidat} & \textbf{$R_{e,\min}$ / $E_{\min}$ / $\rho_{\max}$} & \textbf{Atout principal} & \textbf{Action prioritaire} \\
+      \midrule
+      6010-T6  & $362\,\text{MPa}$ / $69\,\text{GPa}$ / $2\,700\,\text{kg/m}^3$   & Meilleur $R_e$ des $30$ ; 1\textsuperscript{er} dans les 2 scénarios & Confirmer la disponibilité en profilés et les propriétés après soudage \\
+      6009-T6  & $310\,\text{MPa}$ / $69\,\text{GPa}$ / $2\,710\,\text{kg/m}^3$   & 2\textsuperscript{e} dans les 2 scénarios                            & Vérifier la forme produit, l'état réel et la mise en \oe uvre \\
+      6022-T62 & $290\,\text{MPa}$ / $69\,\text{GPa}$ / $2\,690\,\text{kg/m}^3$   & 3\textsuperscript{e} dans les 2 scénarios                            & Confirmer la disponibilité et la compatibilité d'assemblage \\
+      6262-T6  & $240\,\text{MPa}$ / $66{,}6\,\text{GPa}$ / $2\,730\,\text{kg/m}^3$ & Eau salée \textit{Excellent}                                       & Lever la réserve sur les éléments dangereux signalés \\
+      6005-T5  & $259\,\text{MPa}$ / $69{,}1\,\text{GPa}$ / $2\,700\,\text{kg/m}^3$ & 5\textsuperscript{e} principal, 4\textsuperscript{e} alternatif      & Confirmer la section extrudée et l'état après soudage \\
+      6082-T6  & $250\,\text{MPa}$ / $70\,\text{GPa}$ / $2\,730\,\text{kg/m}^3$   & Référence industrielle en profilés creux ($t \le 5\,\text{mm}$)      & Classé 23\textsuperscript{e} en QFD (soud. \textit{Good}) ; utile en référence profilé \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Comparatif décisionnel des candidats prioritaires et de la référence industrielle en profilés}
+  \label{tab:ch1_candidats_prioritaires}
+\end{table}
+
+\begin{resultat}{Sélection issue de l'analyse Granta et QFD}
+L'application des filtres d'Ashby sous Granta Selector réduit l'espace de recherche de $387$ matériaux à $30$ alliages d'aluminium corroyés. La hiérarchisation QFD place l'\textbf{Aluminium 6010-T6} en tête ($91{,}67 / 100$), suivi du \textbf{6009-T6} ($89{,}59 / 100$) et du \textbf{6022-T62} ($88{,}93 / 100$). Ce podium demeure invariant lors du test de sensibilité sur le codage qualitatif.
+\end{resultat}
+
+\begin{remarque}
+Plusieurs points de vigilance restent à lever avant d'arrêter le choix industriel définitif : (1)~le \textbf{6262-T6} (4\textsuperscript{e}) présente une alerte d'éléments dangereux (plomb/bismuth) ; (2)~les fiches \textbf{5083-H323} et \textbf{5154-H12} nécessitent une confirmation de leur allongement suite à une anomalie d'exportation ; (3)~la disponibilité commerciale des nuances 6010-T6, 6009-T6 et 6022-T62 sous forme de profilés creux extrudés (par opposition aux tôles de carrosserie) et l'abattement mécanique dans les zones affectées thermiquement après soudage devront être validés expérimentalement.
+\end{remarque}
+
+\begin{conclusioninter}{Synthèse et transition vers la CAO}
+La démarche couplée Ashby--Granta--QFD a permis d'éliminer les aciers et le magnésium au profit de la famille des alliages d'aluminium corroyés, caractérisés par une masse volumique voisine de $2\,700\,\text{kg/m}^3$ et un module d'Young proche de $69$--$70\,\text{GPa}$. Ce socle matériel étant établi, le chapitre suivant aborde la conception géométrique sous CAO et le dimensionnement des différentes architectures du support batterie afin d'évaluer leur tenue mécanique et leur potentiel d'allègement.
+\end{conclusioninter}
