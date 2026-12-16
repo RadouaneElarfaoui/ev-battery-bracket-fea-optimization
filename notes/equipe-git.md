@@ -1,7 +1,7 @@
 ---
 type: organisation
 tags: [git, branches, workflow, equipe, lfs]
-derniere_maj: 2026-12-13
+derniere_maj: 2026-12-16
 liens:
   - INDEX.md
   - optimisation-topologique.md
@@ -18,7 +18,7 @@ liens:
 | Membre | Branche Git | Périmètre principal |
 | :--- | :--- | :--- |
 | **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `Optimisation_Topologique/` (`modele/`, `scripts/`, `images/`, `resultats/`, `cao/`, `notes/`) |
-| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `Simulations/V1_Simulation_Initiale/`, `Simulations/V2_Structure_Renforcee_Grille_130mm/`, `source projet/`, ses rapports dans `Rapports/` |
+| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `V1_Origine_55mm/`, `V2_Grille_130mm/`, `V3_Parois_Renforcees_130mm/`, `Elements_Communs_CAO/`, `source projet/`, ses rapports dans `Rapports/` |
 | **Arkhis M'hammed** | `Arkhis-cao-variantes` | CAO paramétrée & variantes géométriques |
 | **Commun** | **`main`** | Branche globale de synchronisation (Pull Requests uniquement), `Rapports/`, `notes/`, `README.md`, `CONTRIBUTING.md`, `agent.md` |
 
@@ -32,6 +32,7 @@ liens:
 ## Journal des ajouts
 - **2026-12-03** : Enregistrement de l'organisation finale des branches et dossiers (`abaqus/`, `Rapports/`, `notes/`, `source projet/`).
 - **2026-12-13** : Ajout du dossier `cao/` dans `Optimisation_Topologique/` et de la règle d'enregistrement systématique des rapports/artefacts CAO et EF en format `.md` dans le dépôt (`agent.md` règle 8).
+- **2026-12-16** : Mise à jour du périmètre de Farid vers les dossiers par version (`V1_Origine_55mm/`, `V2_Grille_130mm/`, `V3_Parois_Renforcees_130mm/`, `Elements_Communs_CAO/`).
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)

@@ -1,8 +1,8 @@
-Simulations/V2_Structure_Renforcee_Grille_130mm/**/*.cae filter=lfs diff=lfs merge=lfs -text
-Simulations/V2_Structure_Renforcee_Grille_130mm/**/*.odb filter=lfs diff=lfs merge=lfs -text
-Simulations/V2_Structure_Renforcee_Grille_130mm/M357_Grille_Validee.odb.zip.part-* filter=lfs diff=lfs merge=lfs -text
-Simulations/V1_Simulation_Initiale/**/*.cae filter=lfs diff=lfs merge=lfs -text
-Simulations/V1_Simulation_Initiale/**/*.odb filter=lfs diff=lfs merge=lfs -text
-Simulations/V3_Structure_Renforcee_130mm/**/*.cae filter=lfs diff=lfs merge=lfs -text
-Simulations/V3_Structure_Renforcee_130mm/**/*.odb filter=lfs diff=lfs merge=lfs -text
-Simulations/V3_Structure_Renforcee_130mm/**/*.inp filter=lfs diff=lfs merge=lfs -text
+V1_Origine_55mm/Simulation_Abaqus/**/*.cae filter=lfs diff=lfs merge=lfs -text
+V1_Origine_55mm/Simulation_Abaqus/**/*.odb filter=lfs diff=lfs merge=lfs -text
+V2_Grille_130mm/Simulation_Abaqus/**/*.cae filter=lfs diff=lfs merge=lfs -text
+V2_Grille_130mm/Simulation_Abaqus/**/*.odb filter=lfs diff=lfs merge=lfs -text
+V2_Grille_130mm/Simulation_Abaqus/M357_Grille_Validee.odb.zip.part-* filter=lfs diff=lfs merge=lfs -text
+V3_Parois_Renforcees_130mm/Simulation_Abaqus/**/*.cae filter=lfs diff=lfs merge=lfs -text
+V3_Parois_Renforcees_130mm/Simulation_Abaqus/**/*.odb filter=lfs diff=lfs merge=lfs -text
+V3_Parois_Renforcees_130mm/Simulation_Abaqus/**/*.inp filter=lfs diff=lfs merge=lfs -text

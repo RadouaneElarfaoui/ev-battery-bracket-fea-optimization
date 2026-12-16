@@ -19,8 +19,8 @@ Les noms officiels des membres et leurs responsabilités sont issus du document 
 | Membre | Branche personnelle | Dossiers dont il est propriétaire | Rôle |
 | :--- | :--- | :--- | :--- |
 | **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `Optimisation_Topologique/` (`cao/`, `modele/`, `scripts/`, `images/`, `resultats/`, `validation_3d/`, `validation_3d_v31/`, `notes/`) | Calculs EF, optimisation topologique (Tosca) & CAO CATIA V3.0/V3.1 |
-| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `Simulations/` (`V1`, `V2`, `V3` + convergence), `CAO/` (STEP V1–V3 & plans), `source projet/`, ses rapports dans `Rapports/` | Chef de projet, simulations V1/V2/V3 & convergence |
-| **Arkhis M'hammed** | `Arkhis-cao-variantes` | `CAO/` et variantes géométriques | CAO paramétrée & variantes géométriques |
+| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `V1_Origine_55mm/`, `V2_Grille_130mm/`, `V3_Parois_Renforcees_130mm/`, `Elements_Communs_CAO/`, `source projet/`, ses rapports dans `Rapports/` | Chef de projet, CAO & simulations V1/V2/V3 + convergence |
+| **Arkhis M'hammed** | `Arkhis-cao-variantes` | Variantes géométriques & CAO paramétrée | CAO paramétrée & variantes géométriques |
 | **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `agent.md`, `notes/`, `Rapports/`, `.gitignore`, `.gitattributes` | Branche globale propre réunissant le travail validé |
 
 ---
@@ -31,11 +31,9 @@ Ne jamais casser cette séparation :
 
 ```text
 projet-support-batterie-ev/
-├── CAO/                                       # 01_Modeles_STEP_V1_V2_V3/, 02_SolidWorks_Modeles_et_Plans/, 03_Plans_Techniques_DXF_PDF/, 04_CATIA_V31_Renforcee_H90/
-├── Simulations/                               # Toutes les simulations Abaqus (.cae & .odb, 1 dossier par version)
-│   ├── V1_Simulation_Initiale/                # V1 : dimensions initiales (Farid El Abisisi)
-│   ├── V2_Structure_Renforcee_Grille_130mm/   # V2 : structure renforcée, grille 130 mm (Farid El Abisisi)
-│   └── V3_Structure_Renforcee_130mm/          # V3 : parois renforcées 130 mm + convergence (Farid El Abisisi)
+├── V1_Origine_55mm/                           # Version 1 (55 mm) : CAO/ + Simulation_Abaqus/ (Farid El Abisisi)
+├── V2_Grille_130mm/                           # Version 2 (grille 130 mm) : CAO/ + Simulation_Abaqus/ (Farid El Abisisi)
+├── V3_Parois_Renforcees_130mm/                # Version 3 (parois renforcées 130 mm & V3.1 H90) : CAO/ + Simulation_Abaqus/ (Farid El Abisisi)
 ├── Optimisation_Topologique/                  # Optimisation topologique, CAO CATIA & validation 3D (Radouane Elarfaoui)
 │   ├── cao/                                   # Modèles CATIA (.CATPart), STEP & captures vues/coupes
 │   ├── modele/                                # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
@@ -45,6 +43,7 @@ projet-support-batterie-ev/
 │   ├── validation_3d/                         # Validation EF 3D C3D10 V3.0
 │   ├── validation_3d_v31/                     # Validation EF 3D C3D10 & convergence 6 niveaux V3.1
 │   └── notes/                                 # Notes complètes (00 à 08 + INDEX.md)
+├── Elements_Communs_CAO/                      # Plans techniques V1–V3 & Boulonnerie_SolidWorks/
 ├── Rapports/                                  # 01 à 06 : rapports finaux, soutenance (Presentation_Finale/), conception, guides Abaqus, cadrage, captures
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
 ├── source projet/                             # 01_Choix_Materiaux_Granta_QFD/, 02_Cadrage_et_Normes/, 03_CAO_Sources_Initiales/
@@ -57,7 +56,7 @@ projet-support-batterie-ev/
 
 ### Règles structurelles impératives
 1. **Un dossier par modèle `.cae` / version Abaqus** : ne jamais mélanger deux `.cae` de versions ou de membres différents dans le même dossier.
-2. **Tous les rapports PDF / DOCX dans `Rapports/`** : ne pas laisser de PDF ou Word éparpillés dans `Simulations/` ou à la racine.
+2. **Tous les rapports PDF / DOCX dans `Rapports/`** : ne pas laisser de PDF ou Word éparpillés dans `Simulation_Abaqus/` ou à la racine.
 3. **Ne pas modifier la zone d'un collègue** : aucun membre (ni son agent IA) ne doit modifier ou supprimer les fichiers binaires (`.cae`, `.step`, `.docx`, `.pdf`) d'un autre membre sans son accord explicite.
 
 ---
@@ -72,7 +71,7 @@ projet-support-batterie-ev/
 
 ### Commandes standard — Récupérer `main` dans sa branche (`main` → ma branche)
 
-> **Important (Git LFS ~4,6 Go) :** `Simulations/` contient ~4,6 Go de fichiers `.cae`/`.odb`/`.inp` via Git LFS. Sauf besoin explicite d'ouvrir ces `.odb` lourds, toujours ignorer le téléchargement LFS lors de la synchronisation :
+> **Important (Git LFS ~4,6 Go) :** `V1_Origine_55mm/Simulation_Abaqus/`, `V2_Grille_130mm/Simulation_Abaqus/` et `V3_Parois_Renforcees_130mm/Simulation_Abaqus/` contiennent les fichiers `.cae`/`.odb`/`.inp` via Git LFS. Sauf besoin explicite d'ouvrir ces `.odb` lourds, toujours ignorer le téléchargement LFS lors de la synchronisation :
 
 - **PowerShell (Windows)** :
   ```powershell

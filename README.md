@@ -35,15 +35,15 @@
 
 ```text
 projet-support-batterie-ev/
-├── CAO/                                         # Fichiers CAO classés par type et version
-│   ├── 01_Modeles_STEP_V1_V2_V3/                # Modèles STEP de V1, V2, V3
-│   ├── 02_SolidWorks_Modeles_et_Plans/          # Pièces .SLDPRT et mises en plan .SLDDRW
-│   ├── 03_Plans_Techniques_DXF_PDF/             # Plans techniques DXF et PDF (V1, V2, V3)
-│   └── 04_CATIA_V31_Renforcee_H90/              # CATPart, STEP et pack CATIA/Abaqus V3.1 H=90 mm
-├── Simulations/                                 # Simulations Abaqus (.cae & .odb) par version
-│   ├── V1_Simulation_Initiale/                  # V1 : simulation initiale (dimensions d'origine — Farid El Abisisi)
-│   ├── V2_Structure_Renforcee_Grille_130mm/     # V2 : structure renforcée, grille 130 mm (Farid El Abisisi)
-│   └── V3_Structure_Renforcee_130mm/            # V3 : parois renforcées 130 mm + études de convergence (Farid El Abisisi)
+├── V1_Origine_55mm/                             # Version 1 — Dimensions d'origine (Farid El Abisisi)
+│   ├── CAO/                                     # STEP, plans DXF/PDF & SolidWorks V1
+│   └── Simulation_Abaqus/                       # Modèles .cae, .odb & .inp V1
+├── V2_Grille_130mm/                             # Version 2 — Grille renforcée 130 mm (Farid El Abisisi)
+│   ├── CAO/                                     # STEP, plans DXF/PDF & SolidWorks V2
+│   └── Simulation_Abaqus/                       # Modèles .cae, .odb, .inp & Sauvegardes/ V2
+├── V3_Parois_Renforcees_130mm/                  # Version 3 — Parois renforcées 130 mm & V3.1 H90 (Farid El Abisisi)
+│   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks V3 & V31_CATIA_H90/
+│   └── Simulation_Abaqus/                       # Modèle V3 (15 mm) + études de convergence locale & globale
 ├── Optimisation_Topologique/                    # Optimisation topologique, CAO CATIA & validation 3D (Radouane Elarfaoui)
 │   ├── cao/                                     # CATIA V5 (.CATPart), STEP V3.0 (24,23 kg) & V3.1 S9_Sweet_H80 (31,99 kg)
 │   ├── modele/                                  # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
@@ -53,6 +53,7 @@ projet-support-batterie-ev/
 │   ├── validation_3d/                           # Validation EF 3D C3D10 de la V3.0
 │   ├── validation_3d_v31/                       # Validation EF 3D C3D10 & convergence 6 niveaux V3.1 (S9_Sweet_H80)
 │   └── notes/                                   # Notes complètes (00 à 08 + INDEX.md)
+├── Elements_Communs_CAO/                        # Recueil plans V1–V3 et Boulonnerie_SolidWorks/ (M10×70, M10×145, Ø20)
 ├── notes/                                       # Base mémoire globale interconnectée (.md)
 ├── Rapports/                                    # Rapports, soutenance, guides et captures organisés
 │   ├── 01 - Rapport final/                      # Rapport final DOCX / PDF et trame
@@ -73,10 +74,10 @@ projet-support-batterie-ev/
 
 | Pôle / Version | Dossier | Responsable | Description |
 | :--- | :--- | :--- | :--- |
-| **CAO (V1, V2, V3 + Plans)** | [CAO/](CAO/) | Farid El Abisisi / Arkhis M'hammed | [Modèles STEP V1–V3](CAO/01_Modeles_STEP_V1_V2_V3/), [SolidWorks](CAO/02_SolidWorks_Modeles_et_Plans/), [plans DXF/PDF](CAO/03_Plans_Techniques_DXF_PDF/) et [CATIA V3.1 H90](CAO/04_CATIA_V31_Renforcee_H90/) |
-| **V1 — Simulation initiale** | [Simulations/V1_Simulation_Initiale/](Simulations/V1_Simulation_Initiale/) | Farid El Abisisi | [Modèle CAE initial](Simulations/V1_Simulation_Initiale/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) aux **dimensions d'origine** |
-| **V2 — Structure renforcée** | [Simulations/V2_Structure_Renforcee_Grille_130mm/](Simulations/V2_Structure_Renforcee_Grille_130mm/) | Farid El Abisisi | [Modèle CAE renforcé](Simulations/V2_Structure_Renforcee_Grille_130mm/M357_Grille_130mm_4_Cas.cae) (grille 130 mm) |
-| **V3 — Parois renforcées 130 mm** | [Simulations/V3_Structure_Renforcee_130mm/](Simulations/V3_Structure_Renforcee_130mm/) | Farid El Abisisi | [Modèle CAE V3](Simulations/V3_Structure_Renforcee_130mm/M357_Grille_130mm_Parois_Renforcees.cae) et études de convergence (`Convergence_Locale_10_5_3_2mm/`, `Convergence_M1_17p75mm/`) |
+| **V1 — Dimensions d'origine (55 mm)** | [V1_Origine_55mm/](V1_Origine_55mm/) | Farid El Abisisi | [CAO & plans](V1_Origine_55mm/CAO/) + [Modèle CAE initial](V1_Origine_55mm/Simulation_Abaqus/M357_Batterie_1450x1259_Avec_Cas_Combine.cae) |
+| **V2 — Grille renforcée (130 mm)** | [V2_Grille_130mm/](V2_Grille_130mm/) | Farid El Abisisi | [CAO & plans](V2_Grille_130mm/CAO/) + [Modèle CAE renforcé](V2_Grille_130mm/Simulation_Abaqus/M357_Grille_130mm_4_Cas.cae) |
+| **V3 — Parois renforcées (130 mm)** | [V3_Parois_Renforcees_130mm/](V3_Parois_Renforcees_130mm/) | Farid El Abisisi | [CAO, plans & CATIA V3.1 H90](V3_Parois_Renforcees_130mm/CAO/) + [Modèle CAE V3](V3_Parois_Renforcees_130mm/Simulation_Abaqus/M357_Grille_130mm_Parois_Renforcees.cae) et convergences |
+| **Éléments communs CAO** | [Elements_Communs_CAO/](Elements_Communs_CAO/) | Farid El Abisisi | [Plans multi-versions](Elements_Communs_CAO/M357_Plans_Techniques_V1_V2_V3.pdf) et [boulonnerie SolidWorks](Elements_Communs_CAO/Boulonnerie_SolidWorks/) |
 | **Optimisation topologique & V3.1** | [Optimisation_Topologique/](Optimisation_Topologique/) | Radouane Elarfaoui | Tosca (`f1 = 59,27 Hz`), CAO CATIA V3.0 (`24,23 kg`) & **V3.1 `S9_Sweet_H80` (`31,99 kg`, `f1 = 56,91 Hz`, `n >= 1,99`, `EC3 = 0,789`)** — [index des notes](Optimisation_Topologique/notes/INDEX.md) |
 | **Mémoire projet (`notes/`)** | [notes/](notes/INDEX.md) | Équipe M357 | Base de connaissances interconnectée et [journal des décisions](notes/decisions-et-soutenance.md) |
 | **CAO & variantes** | *(à venir sur `Arkhis-cao-variantes`)* | Arkhis M'hammed | CAO paramétrée et reconstruction des variantes |

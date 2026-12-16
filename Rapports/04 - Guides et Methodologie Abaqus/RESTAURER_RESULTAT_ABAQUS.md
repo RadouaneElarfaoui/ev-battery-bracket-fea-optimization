@@ -10,7 +10,7 @@ git lfs pull
 Le résultat M357_Grille_Validee.odb est fourni sous forme d’une archive ZIP sans perte en 3 parties. Les commandes ci-dessous reconstituent le fichier dans son dossier d’origine et vérifient son empreinte SHA-256. Elles utilisent Python 3 sur Windows.
 
 ```powershell
-$dir = (Resolve-Path -LiteralPath '.\abaqus\V2_Structure_Renforcee_Grille_130mm').Path
+$dir = (Resolve-Path -LiteralPath '.\V2_Grille_130mm\Simulation_Abaqus').Path
 $odb = Join-Path $dir 'M357_Grille_Validee.odb'
 if (Test-Path -LiteralPath $odb) { throw "Le résultat ODB existe déjà." }
 $parts = @(Get-ChildItem -LiteralPath $dir -File -Filter 'M357_Grille_Validee.odb.zip.part-*' | Sort-Object Name)
