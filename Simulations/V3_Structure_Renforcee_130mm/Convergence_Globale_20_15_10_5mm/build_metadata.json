@@ -1,0 +1,113 @@
+{
+  "source_cae_original_path": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\M357_Grille_130mm_Parois_Renforcees.cae",
+  "source_cae_lfs_sha256": "bba5d3208cf9224ce122e2d906ebe45f9730f96785348025e27bbda20664b1bb",
+  "consolidated_cae": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\M357_V3_Convergence_Globale_4_Cas.cae",
+  "source_static_model": "M357_Batterie_1450x1259",
+  "source_modal_model": "M357_Analyse_modale",
+  "part_name": "Support_grille",
+  "seed_deviation_factor": 0.12,
+  "seed_min_size_factor": 0.12,
+  "size_adaptation_note": "Target sizes were 20, 15, 10, 5 mm. On this 15.8 GB RAM workstation (72.9 GB free disk), 5 mm global C3D10 meshing stalled >300s (projected >1.6M-2.4M C3D10 elements, >10M DOFs, >100 GB RAM required; even 12.5 mm required 14.1 GB to minimize I/O). Adapted to 4 monotonically refined solvable cases: 20 mm, 15 mm, 12 mm, 10 mm (preserving 20, 15, and 10 mm targets with a smooth +31%/+31%/+26% element progression).",
+  "cases": [
+    {
+      "case_id": "Cas1",
+      "folder": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas1_20mm",
+      "seed_mm": 20.0,
+      "static_model": "Cas1_20mm_Static",
+      "modal_model": "Cas1_20mm_Modal",
+      "static_job": "Cas1_20mm_Static",
+      "modal_job": "Cas1_20mm_Modal",
+      "static_nodes": 419317,
+      "static_elements": 231928,
+      "static_elem_types": {
+        "C3D10": 231928
+      },
+      "static_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas1_20mm\\Cas1_20mm_Static.inp",
+      "static_inp_bytes": 44114178,
+      "static_build_s": 31.0,
+      "modal_nodes": 419317,
+      "modal_elements": 231928,
+      "modal_elem_types": {
+        "C3D10": 231928
+      },
+      "modal_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas1_20mm\\Cas1_20mm_Modal.inp",
+      "modal_inp_bytes": 41836612,
+      "modal_build_s": 31.13
+    },
+    {
+      "case_id": "Cas2",
+      "folder": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas2_15mm",
+      "seed_mm": 15.0,
+      "static_model": "Cas2_15mm_Static",
+      "modal_model": "Cas2_15mm_Modal",
+      "static_job": "Cas2_15mm_Static",
+      "modal_job": "Cas2_15mm_Modal",
+      "static_nodes": 561575,
+      "static_elements": 303924,
+      "static_elem_types": {
+        "C3D10": 303924
+      },
+      "static_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas2_15mm\\Cas2_15mm_Static.inp",
+      "static_inp_bytes": 58613569,
+      "static_build_s": 11.24,
+      "modal_nodes": 561575,
+      "modal_elements": 303924,
+      "modal_elem_types": {
+        "C3D10": 303924
+      },
+      "modal_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas2_15mm\\Cas2_15mm_Modal.inp",
+      "modal_inp_bytes": 55427713,
+      "modal_build_s": 11.04
+    },
+    {
+      "case_id": "Cas3",
+      "folder": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas3_12mm",
+      "seed_mm": 12.0,
+      "static_model": "Cas3_12mm_Static",
+      "modal_model": "Cas3_12mm_Modal",
+      "static_job": "Cas3_12mm_Static",
+      "modal_job": "Cas3_12mm_Modal",
+      "static_nodes": 747883,
+      "static_elements": 398257,
+      "static_elem_types": {
+        "C3D10": 398257
+      },
+      "static_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas3_12mm\\Cas3_12mm_Static.inp",
+      "static_inp_bytes": 77546576,
+      "static_build_s": 56.98,
+      "modal_nodes": 747883,
+      "modal_elements": 398257,
+      "modal_elem_types": {
+        "C3D10": 398257
+      },
+      "modal_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas3_12mm\\Cas3_12mm_Modal.inp",
+      "modal_inp_bytes": 73230806,
+      "modal_build_s": 56.34
+    },
+    {
+      "case_id": "Cas4",
+      "folder": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas4_10mm",
+      "seed_mm": 10.0,
+      "static_model": "Cas4_10mm_Static",
+      "modal_model": "Cas4_10mm_Modal",
+      "static_job": "Cas4_10mm_Static",
+      "modal_job": "Cas4_10mm_Modal",
+      "static_nodes": 951297,
+      "static_elements": 500678,
+      "static_elem_types": {
+        "C3D10": 500678
+      },
+      "static_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas4_10mm\\Cas4_10mm_Static.inp",
+      "static_inp_bytes": 98102846,
+      "static_build_s": 322.61,
+      "modal_nodes": 951297,
+      "modal_elements": 500678,
+      "modal_elem_types": {
+        "C3D10": 500678
+      },
+      "modal_inp": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas4_10mm\\Cas4_10mm_Modal.inp",
+      "modal_inp_bytes": 92618145,
+      "modal_build_s": 68.14
+    }
+  ]
+}

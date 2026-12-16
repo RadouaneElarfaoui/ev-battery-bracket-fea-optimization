@@ -1,0 +1,662 @@
+{
+  "study": "Etude de convergence globale du maillage - Modele V3 (Support_grille, C3D10)",
+  "consolidated_cae": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\M357_V3_Convergence_Globale_4_Cas.cae",
+  "source_cae_original_path": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\M357_Grille_130mm_Parois_Renforcees.cae",
+  "size_adaptation_note": "Target sizes were 20, 15, 10, 5 mm. On this 15.8 GB RAM workstation (72.9 GB free disk), 5 mm global C3D10 meshing stalled >300s (projected >1.6M-2.4M C3D10 elements, >10M DOFs, >100 GB RAM required; even 12.5 mm required 14.1 GB to minimize I/O). Adapted to 4 monotonically refined solvable cases: 20 mm, 15 mm, 12 mm, 10 mm (preserving 20, 15, and 10 mm targets with a smooth +31%/+31%/+26% element progression).",
+  "requirements": {
+    "F1_min_hz": 50.0,
+    "convergence_criterion_pct": 1.0,
+    "material": "Al 6010-T6",
+    "Re_mpa": 362.0,
+    "safety_factor": 1.5,
+    "sigma_adm_mpa": 241.3,
+    "u_max_mm": 3.0
+  },
+  "cases": [
+    {
+      "case_id": "Cas1",
+      "case_name": "Cas1_20mm",
+      "seed_mm": 20.0,
+      "support_nodes": 419317,
+      "support_elements": 231928,
+      "total_odb_nodes": 419323,
+      "total_odb_elements": 231934,
+      "F1_hz": 59.791,
+      "modes_1_to_5_hz": [
+        59.791,
+        65.355,
+        75.981,
+        76.619,
+        105.93
+      ],
+      "mode1_verification": {
+        "dominant_direction": "Z",
+        "energy_fraction": {
+          "X": 0.0004,
+          "Y": 0.0189,
+          "Z": 0.9807
+        },
+        "max_U_magnitude": 2.513799,
+        "max_U_vector": [
+          -0.013682,
+          -0.000565,
+          -2.513762
+        ],
+        "max_U_node_dominant_direction": "Z",
+        "max_U_node_label": 34730,
+        "max_U_instance": "SUPPORT",
+        "max_U_coords_mm": [
+          -800.0,
+          0.181,
+          -42.71
+        ],
+        "effective_mass": {
+          "X": 4.7292e-06,
+          "Y": 1.0342e-07,
+          "Z": 0.36213,
+          "RX": 0.0271892,
+          "RY": 2.0997,
+          "RZ": 9.06351e-05
+        },
+        "participation_factors": {
+          "X": -0.00217467,
+          "Y": -0.00032159,
+          "Z": -0.60177,
+          "RX": 0.16489,
+          "RY": -1.449,
+          "RZ": 0.00952025
+        },
+        "generalized_mass": 1.0
+      },
+      "critical_step": "Combine_Poids_X28g_Y15g",
+      "max_mises_mpa": 148.974,
+      "max_element_label": 165474,
+      "max_element_coords_mm": [
+        496.03,
+        -481.9,
+        -13.43
+      ],
+      "p99_mises_mpa": 54.929,
+      "p995_mises_mpa": 63.742,
+      "p999_mises_mpa": 82.001,
+      "peak_to_p99_ratio": 2.712,
+      "peak_to_p995_ratio": 2.337,
+      "dist_to_bc_mm": 239.49,
+      "peak_on_bc_node": false,
+      "peak_near_bc": false,
+      "peak_location_type": "sharp_corner/local_concentration",
+      "max_U_mm": 1.4313,
+      "steps_summary": {
+        "Poids": {
+          "max_mises_mpa": 11.956,
+          "p995_mises_mpa": 4.317,
+          "max_element_label": 81274,
+          "max_element_coords_mm": [
+            499.38,
+            -691.54,
+            -12.29
+          ],
+          "dist_to_bc_mm": 36.11,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 0.1391
+        },
+        "Longitudinal_X_pos_28g": {
+          "max_mises_mpa": 143.561,
+          "p995_mises_mpa": 58.063,
+          "max_element_label": 222005,
+          "max_element_coords_mm": [
+            -534.65,
+            -702.23,
+            -7.6
+          ],
+          "dist_to_bc_mm": 23.32,
+          "peak_location_type": "fixation/BC",
+          "max_U_mm": 1.191
+        },
+        "Transversal_Y_pos_15g": {
+          "max_mises_mpa": 48.687,
+          "p995_mises_mpa": 26.099,
+          "max_element_label": 65537,
+          "max_element_coords_mm": [
+            -520.39,
+            707.07,
+            -12.39
+          ],
+          "dist_to_bc_mm": 15.42,
+          "peak_location_type": "fixation/BC",
+          "max_U_mm": 0.3404
+        },
+        "Combine_Poids_X28g_Y15g": {
+          "max_mises_mpa": 148.974,
+          "p995_mises_mpa": 63.742,
+          "max_element_label": 165474,
+          "max_element_coords_mm": [
+            496.03,
+            -481.9,
+            -13.43
+          ],
+          "dist_to_bc_mm": 239.49,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.4313
+        }
+      },
+      "timing": {
+        "static_cpu_s": 198.0,
+        "static_wall_dat_s": 216.0,
+        "static_wall_measured_s": 269.26,
+        "static_wall_s": 269.26,
+        "modal_cpu_s": 134.0,
+        "modal_wall_dat_s": 620.0,
+        "modal_wall_measured_s": 679.16,
+        "modal_wall_s": 679.16,
+        "total_cpu_s": 332.0,
+        "total_wall_s": 948.42
+      },
+      "rel_err_F1_pct": null,
+      "delta_F1_pct": null,
+      "rel_err_VM_pct": null,
+      "delta_VM_pct": null,
+      "rel_err_p995_pct": null,
+      "delta_p995_pct": null,
+      "rel_err_p99_pct": null,
+      "delta_p99_pct": null
+    },
+    {
+      "case_id": "Cas2",
+      "case_name": "Cas2_15mm",
+      "seed_mm": 15.0,
+      "support_nodes": 561575,
+      "support_elements": 303924,
+      "total_odb_nodes": 561581,
+      "total_odb_elements": 303930,
+      "F1_hz": 58.581,
+      "modes_1_to_5_hz": [
+        58.581,
+        64.45,
+        75.47,
+        75.703,
+        105.41
+      ],
+      "mode1_verification": {
+        "dominant_direction": "Z",
+        "energy_fraction": {
+          "X": 0.0004,
+          "Y": 0.0148,
+          "Z": 0.9848
+        },
+        "max_U_magnitude": 2.448789,
+        "max_U_vector": [
+          -0.010537,
+          0.000847,
+          2.448766
+        ],
+        "max_U_node_dominant_direction": "Z",
+        "max_U_node_label": 528857,
+        "max_U_instance": "SUPPORT",
+        "max_U_coords_mm": [
+          800.0,
+          -0.134,
+          -51.094
+        ],
+        "effective_mass": {
+          "X": 6.50999e-09,
+          "Y": 1.18773e-07,
+          "Z": 0.3624,
+          "RX": 0.0294667,
+          "RY": 0.00126055,
+          "RZ": 0.000226283
+        },
+        "participation_factors": {
+          "X": 8.06845e-05,
+          "Y": 0.000344634,
+          "Z": 0.602,
+          "RX": -0.17166,
+          "RY": -0.0355042,
+          "RZ": -0.0150427
+        },
+        "generalized_mass": 1.0
+      },
+      "critical_step": "Combine_Poids_X28g_Y15g",
+      "max_mises_mpa": 166.957,
+      "max_element_label": 203376,
+      "max_element_coords_mm": [
+        497.47,
+        -682.32,
+        -7.75
+      ],
+      "p99_mises_mpa": 57.222,
+      "p995_mises_mpa": 66.674,
+      "p999_mises_mpa": 85.205,
+      "peak_to_p99_ratio": 2.918,
+      "peak_to_p995_ratio": 2.504,
+      "dist_to_bc_mm": 44.07,
+      "peak_on_bc_node": false,
+      "peak_near_bc": false,
+      "peak_location_type": "sharp_corner/local_concentration",
+      "max_U_mm": 1.5242,
+      "steps_summary": {
+        "Poids": {
+          "max_mises_mpa": 12.777,
+          "p995_mises_mpa": 4.485,
+          "max_element_label": 105001,
+          "max_element_coords_mm": [
+            5.33,
+            697.92,
+            -7.51
+          ],
+          "dist_to_bc_mm": 22.98,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 0.1429
+        },
+        "Longitudinal_X_pos_28g": {
+          "max_mises_mpa": 147.601,
+          "p995_mises_mpa": 61.036,
+          "max_element_label": 106370,
+          "max_element_coords_mm": [
+            -537.39,
+            -705.02,
+            -7.58
+          ],
+          "dist_to_bc_mm": 23.23,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.2603
+        },
+        "Transversal_Y_pos_15g": {
+          "max_mises_mpa": 55.145,
+          "p995_mises_mpa": 26.273,
+          "max_element_label": 281880,
+          "max_element_coords_mm": [
+            -519.75,
+            707.27,
+            -12.49
+          ],
+          "dist_to_bc_mm": 15.3,
+          "peak_location_type": "fixation/BC",
+          "max_U_mm": 0.3571
+        },
+        "Combine_Poids_X28g_Y15g": {
+          "max_mises_mpa": 166.957,
+          "p995_mises_mpa": 66.674,
+          "max_element_label": 203376,
+          "max_element_coords_mm": [
+            497.47,
+            -682.32,
+            -7.75
+          ],
+          "dist_to_bc_mm": 44.07,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.5242
+        }
+      },
+      "timing": {
+        "static_cpu_s": 193.0,
+        "static_wall_dat_s": 142.0,
+        "static_wall_measured_s": 200.06,
+        "static_wall_s": 200.06,
+        "modal_cpu_s": 122.0,
+        "modal_wall_dat_s": 257.0,
+        "modal_wall_measured_s": 311.38,
+        "modal_wall_s": 311.38,
+        "total_cpu_s": 315.0,
+        "total_wall_s": 511.44
+      },
+      "rel_err_F1_pct": 2.024,
+      "delta_F1_pct": -2.024,
+      "rel_err_VM_pct": 12.071,
+      "delta_VM_pct": 12.071,
+      "rel_err_p995_pct": 4.6,
+      "delta_p995_pct": 4.6,
+      "rel_err_p99_pct": 4.174,
+      "delta_p99_pct": 4.174
+    },
+    {
+      "case_id": "Cas3",
+      "case_name": "Cas3_12mm",
+      "seed_mm": 12.0,
+      "support_nodes": 747883,
+      "support_elements": 398257,
+      "total_odb_nodes": 747889,
+      "total_odb_elements": 398263,
+      "F1_hz": 58.003,
+      "modes_1_to_5_hz": [
+        58.003,
+        64.059,
+        74.958,
+        75.571,
+        105.19
+      ],
+      "mode1_verification": {
+        "dominant_direction": "Z",
+        "energy_fraction": {
+          "X": 0.0004,
+          "Y": 0.0126,
+          "Z": 0.9871
+        },
+        "max_U_magnitude": 2.42755,
+        "max_U_vector": [
+          -0.013072,
+          0.000609,
+          2.427515
+        ],
+        "max_U_node_dominant_direction": "Z",
+        "max_U_node_label": 61397,
+        "max_U_instance": "SUPPORT",
+        "max_U_coords_mm": [
+          800.0,
+          2.671,
+          -49.531
+        ],
+        "effective_mass": {
+          "X": 4.66716e-08,
+          "Y": 4.40689e-09,
+          "Z": 0.36253,
+          "RX": 0.000653611,
+          "RY": 0.0592263,
+          "RZ": 0.000669736
+        },
+        "participation_factors": {
+          "X": -0.000216036,
+          "Y": 6.63844e-05,
+          "Z": 0.6021,
+          "RX": 0.0255658,
+          "RY": -0.24336,
+          "RZ": 0.0258793
+        },
+        "generalized_mass": 1.0
+      },
+      "critical_step": "Combine_Poids_X28g_Y15g",
+      "max_mises_mpa": 203.774,
+      "max_element_label": 398014,
+      "max_element_coords_mm": [
+        535.05,
+        -702.62,
+        -7.59
+      ],
+      "p99_mises_mpa": 58.841,
+      "p995_mises_mpa": 68.673,
+      "p999_mises_mpa": 87.575,
+      "peak_to_p99_ratio": 3.463,
+      "peak_to_p995_ratio": 2.967,
+      "dist_to_bc_mm": 23.27,
+      "peak_on_bc_node": false,
+      "peak_near_bc": false,
+      "peak_location_type": "sharp_corner/local_concentration",
+      "max_U_mm": 1.5951,
+      "steps_summary": {
+        "Poids": {
+          "max_mises_mpa": 13.775,
+          "p995_mises_mpa": 4.441,
+          "max_element_label": 119428,
+          "max_element_coords_mm": [
+            8.62,
+            698.62,
+            -7.52
+          ],
+          "dist_to_bc_mm": 23.32,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 0.1456
+        },
+        "Longitudinal_X_pos_28g": {
+          "max_mises_mpa": 167.259,
+          "p995_mises_mpa": 62.576,
+          "max_element_label": 33476,
+          "max_element_coords_mm": [
+            534.53,
+            702.29,
+            -7.53
+          ],
+          "dist_to_bc_mm": 23.18,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.3116
+        },
+        "Transversal_Y_pos_15g": {
+          "max_mises_mpa": 53.358,
+          "p995_mises_mpa": 26.409,
+          "max_element_label": 84101,
+          "max_element_coords_mm": [
+            -514.78,
+            697.57,
+            -7.46
+          ],
+          "dist_to_bc_mm": 23.28,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 0.3756
+        },
+        "Combine_Poids_X28g_Y15g": {
+          "max_mises_mpa": 203.774,
+          "p995_mises_mpa": 68.673,
+          "max_element_label": 398014,
+          "max_element_coords_mm": [
+            535.05,
+            -702.62,
+            -7.59
+          ],
+          "dist_to_bc_mm": 23.27,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.5951
+        }
+      },
+      "timing": {
+        "static_cpu_s": 393.0,
+        "static_wall_dat_s": 6408.0,
+        "static_wall_measured_s": 2391.36,
+        "static_wall_s": 2391.36,
+        "modal_cpu_s": 358.0,
+        "modal_wall_dat_s": 1018.0,
+        "modal_wall_measured_s": 1074.96,
+        "modal_wall_s": 1074.96,
+        "total_cpu_s": 751.0,
+        "total_wall_s": 3466.32
+      },
+      "rel_err_F1_pct": 0.987,
+      "delta_F1_pct": -0.987,
+      "rel_err_VM_pct": 22.052,
+      "delta_VM_pct": 22.052,
+      "rel_err_p995_pct": 2.998,
+      "delta_p995_pct": 2.998,
+      "rel_err_p99_pct": 2.829,
+      "delta_p99_pct": 2.829
+    },
+    {
+      "case_id": "Cas4",
+      "case_name": "Cas4_10mm",
+      "seed_mm": 10.0,
+      "support_nodes": 951297,
+      "support_elements": 500678,
+      "total_odb_nodes": 951303,
+      "total_odb_elements": 500684,
+      "F1_hz": 57.705,
+      "modes_1_to_5_hz": [
+        57.705,
+        63.845,
+        74.728,
+        75.494,
+        105.09
+      ],
+      "mode1_verification": {
+        "dominant_direction": "Z",
+        "energy_fraction": {
+          "X": 0.0003,
+          "Y": 0.0114,
+          "Z": 0.9883
+        },
+        "max_U_magnitude": 2.415331,
+        "max_U_vector": [
+          -0.012525,
+          1.4e-05,
+          2.415299
+        ],
+        "max_U_node_dominant_direction": "Z",
+        "max_U_node_label": 494838,
+        "max_U_instance": "SUPPORT",
+        "max_U_coords_mm": [
+          800.0,
+          0.644,
+          -55.128
+        ],
+        "effective_mass": {
+          "X": 5.90883e-08,
+          "Y": 1.0796e-08,
+          "Z": 0.36254,
+          "RX": 0.0018685,
+          "RY": 0.0272545,
+          "RZ": 0.000556367
+        },
+        "participation_factors": {
+          "X": -0.000243081,
+          "Y": 0.000103904,
+          "Z": 0.60211,
+          "RX": -0.0432261,
+          "RY": -0.16509,
+          "RZ": -0.0235874
+        },
+        "generalized_mass": 1.0
+      },
+      "critical_step": "Combine_Poids_X28g_Y15g",
+      "max_mises_mpa": 218.221,
+      "max_element_label": 81012,
+      "max_element_coords_mm": [
+        532.63,
+        -700.79,
+        -7.53
+      ],
+      "p99_mises_mpa": 59.209,
+      "p995_mises_mpa": 69.276,
+      "p999_mises_mpa": 88.051,
+      "peak_to_p99_ratio": 3.686,
+      "peak_to_p995_ratio": 3.15,
+      "dist_to_bc_mm": 23.25,
+      "peak_on_bc_node": false,
+      "peak_near_bc": false,
+      "peak_location_type": "sharp_corner/local_concentration",
+      "max_U_mm": 1.6209,
+      "steps_summary": {
+        "Poids": {
+          "max_mises_mpa": 14.545,
+          "p995_mises_mpa": 4.391,
+          "max_element_label": 119666,
+          "max_element_coords_mm": [
+            -2.02,
+            -697.1,
+            -7.51
+          ],
+          "dist_to_bc_mm": 23.26,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 0.1467
+        },
+        "Longitudinal_X_pos_28g": {
+          "max_mises_mpa": 171.606,
+          "p995_mises_mpa": 63.257,
+          "max_element_label": 491161,
+          "max_element_coords_mm": [
+            534.8,
+            -702.38,
+            -7.53
+          ],
+          "dist_to_bc_mm": 23.28,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.3309
+        },
+        "Transversal_Y_pos_15g": {
+          "max_mises_mpa": 55.8,
+          "p995_mises_mpa": 26.243,
+          "max_element_label": 360611,
+          "max_element_coords_mm": [
+            518.1,
+            696.92,
+            -7.39
+          ],
+          "dist_to_bc_mm": 23.41,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 0.3821
+        },
+        "Combine_Poids_X28g_Y15g": {
+          "max_mises_mpa": 218.221,
+          "p995_mises_mpa": 69.276,
+          "max_element_label": 81012,
+          "max_element_coords_mm": [
+            532.63,
+            -700.79,
+            -7.53
+          ],
+          "dist_to_bc_mm": 23.25,
+          "peak_location_type": "sharp_corner/local_concentration",
+          "max_U_mm": 1.6209
+        }
+      },
+      "timing": {
+        "static_cpu_s": 306.0,
+        "static_wall_dat_s": 717.0,
+        "static_wall_measured_s": 801.76,
+        "static_wall_s": 801.76,
+        "modal_cpu_s": 294.0,
+        "modal_wall_dat_s": 4457.0,
+        "modal_wall_measured_s": 4513.41,
+        "modal_wall_s": 4513.41,
+        "total_cpu_s": 600.0,
+        "total_wall_s": 5315.17
+      },
+      "rel_err_F1_pct": 0.514,
+      "delta_F1_pct": -0.514,
+      "rel_err_VM_pct": 7.09,
+      "delta_VM_pct": 7.09,
+      "rel_err_p995_pct": 0.878,
+      "delta_p995_pct": 0.878,
+      "rel_err_p99_pct": 0.625,
+      "delta_p99_pct": 0.625
+    }
+  ],
+  "transitions": [
+    {
+      "from_case": "Cas1",
+      "to_case": "Cas2",
+      "label": "Cas1 (20 mm) -> Cas2 (15 mm)",
+      "elem_ratio": 1.31,
+      "rel_err_F1_pct": 2.024,
+      "delta_F1_pct": -2.024,
+      "F1_converged_1pct": false,
+      "rel_err_VM_pct": 12.071,
+      "delta_VM_pct": 12.071,
+      "VM_converged_1pct": false,
+      "rel_err_p995_pct": 4.6,
+      "delta_p995_pct": 4.6,
+      "p995_converged_1pct": false,
+      "rel_err_p99_pct": 4.174,
+      "delta_p99_pct": 4.174
+    },
+    {
+      "from_case": "Cas2",
+      "to_case": "Cas3",
+      "label": "Cas2 (15 mm) -> Cas3 (12 mm)",
+      "elem_ratio": 1.31,
+      "rel_err_F1_pct": 0.987,
+      "delta_F1_pct": -0.987,
+      "F1_converged_1pct": true,
+      "rel_err_VM_pct": 22.052,
+      "delta_VM_pct": 22.052,
+      "VM_converged_1pct": false,
+      "rel_err_p995_pct": 2.998,
+      "delta_p995_pct": 2.998,
+      "p995_converged_1pct": false,
+      "rel_err_p99_pct": 2.829,
+      "delta_p99_pct": 2.829
+    },
+    {
+      "from_case": "Cas3",
+      "to_case": "Cas4",
+      "label": "Cas3 (12 mm) -> Cas4 (10 mm)",
+      "elem_ratio": 1.257,
+      "rel_err_F1_pct": 0.514,
+      "delta_F1_pct": -0.514,
+      "F1_converged_1pct": true,
+      "rel_err_VM_pct": 7.09,
+      "delta_VM_pct": 7.09,
+      "VM_converged_1pct": false,
+      "rel_err_p995_pct": 0.878,
+      "delta_p995_pct": 0.878,
+      "p995_converged_1pct": true,
+      "rel_err_p99_pct": 0.625,
+      "delta_p99_pct": 0.625
+    }
+  ]
+}

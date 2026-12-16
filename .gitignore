@@ -46,3 +46,14 @@ venv/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# --- Fichiers lourds locaux, doublons et temporaires ---
+*.inp
+tmp/
+Comparaison_K1_K2_K3_CAE_ODB/
+Convergence_K3_Fichiers_Complets/
+Rapports/Archives/
+Simulations/V3_Structure_Renforcee_130mm/Convergence_Globale_20_15_10_5mm/M357_V3_Convergence_Globale_4_Cas.cae
+CAO/V31_Renforcee_CATIA_Abaqus.zip
+presenation/ppt finale de support.pptx
+Rapports/02 - Soutenance/Version 38 diapositives/M357 - Soutenance avec discours de 20 minutes dans les notes.pptx

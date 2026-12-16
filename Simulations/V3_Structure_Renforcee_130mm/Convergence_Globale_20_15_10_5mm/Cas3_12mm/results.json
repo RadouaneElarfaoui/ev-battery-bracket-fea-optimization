@@ -1,0 +1,544 @@
+{
+  "case_name": "Cas3_12mm",
+  "case_dir": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas3_12mm",
+  "seed_mm": 12.0,
+  "num_nodes": 747889,
+  "num_elements": 398263,
+  "instances": {
+    "SUPPORT": {
+      "num_nodes": 747883,
+      "num_elements": 398257,
+      "element_types": {
+        "C3D10": 398257
+      }
+    }
+  },
+  "static_odb": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas3_12mm\\Cas3_12mm_Static.odb",
+  "modal_odb": "c:\\Users\\farid\\Desktop\\PROJET SUPPORT\\Simulations\\V3_Structure_Renforcee_130mm\\Convergence_Globale_20_15_10_5mm\\Cas3_12mm\\Cas3_12mm_Modal.odb",
+  "modal": {
+    "F1_hz": 58.003,
+    "modes_1_to_5": [
+      {
+        "mode": 1,
+        "frame_id": 1,
+        "frequency_hz": 58.003,
+        "description": "Mode         1: Value =  1.32820E+05 Freq =   58.003     (cycles/time)",
+        "generalized_mass": 1.0,
+        "participation_factors": {
+          "X": -0.000216036,
+          "Y": 6.63844e-05,
+          "Z": 0.6021,
+          "RX": 0.0255658,
+          "RY": -0.24336,
+          "RZ": 0.0258793
+        },
+        "effective_mass": {
+          "X": 4.66716e-08,
+          "Y": 4.40689e-09,
+          "Z": 0.36253,
+          "RX": 0.000653611,
+          "RY": 0.0592263,
+          "RZ": 0.000669736
+        }
+      },
+      {
+        "mode": 2,
+        "frame_id": 1,
+        "frequency_hz": 64.059,
+        "description": "Mode         2: Value =  1.62004E+05 Freq =   64.059     (cycles/time)",
+        "generalized_mass": 1.0,
+        "participation_factors": {
+          "X": -0.37369,
+          "Y": -7.17544e-06,
+          "Z": -0.000540068,
+          "RX": 0.0384644,
+          "RY": -233.62,
+          "RZ": 0.0437623
+        }
+      },
+      {
+        "mode": 3,
+        "frame_id": 1,
+        "frequency_hz": 74.958,
+        "description": "Mode         3: Value =  2.21817E+05 Freq =   74.958     (cycles/time)",
+        "generalized_mass": 1.0,
+        "participation_factors": {
+          "X": 0.47573,
+          "Y": 0.000138139,
+          "Z": -0.000149094,
+          "RX": -0.00752813,
+          "RY": -129.05,
+          "RZ": 0.0192026
+        }
+      },
+      {
+        "mode": 4,
+        "frame_id": 1,
+        "frequency_hz": 75.571,
+        "description": "Mode         4: Value =  2.25463E+05 Freq =   75.571     (cycles/time)",
+        "generalized_mass": 1.0,
+        "participation_factors": {
+          "X": 0.000124604,
+          "Y": -0.58732,
+          "Z": 4.24206e-05,
+          "RX": 96.673,
+          "RY": -0.0171298,
+          "RZ": -0.0120392
+        },
+        "effective_mass": {
+          "X": 1.5526e-08,
+          "Y": 0.34494,
+          "Z": 1.79951e-09,
+          "RX": 9345.6,
+          "RY": 0.000293429,
+          "RZ": 0.000144942
+        }
+      },
+      {
+        "mode": 5,
+        "frame_id": 1,
+        "frequency_hz": 105.19,
+        "description": "Mode         5: Value =  4.36862E+05 Freq =   105.19     (cycles/time)",
+        "generalized_mass": 1.0,
+        "participation_factors": {
+          "X": -2.32497e-05,
+          "Y": -8.13906e-06,
+          "Z": 4.39583e-05,
+          "RX": -0.0440961,
+          "RY": -0.036318,
+          "RZ": -343.54
+        },
+        "effective_mass": {
+          "X": 5.40549e-10,
+          "Y": 6.62442e-11,
+          "Z": 1.93233e-09,
+          "RX": 0.00194447,
+          "RY": 0.001319,
+          "RZ": 118021.0
+        }
+      }
+    ],
+    "num_modes_extracted": 10,
+    "mode1_verification": {
+      "dominant_direction": "Z",
+      "energy_fraction": {
+        "X": 0.0004,
+        "Y": 0.0126,
+        "Z": 0.9871
+      },
+      "max_U_magnitude": 2.42755,
+      "max_U_vector": [
+        -0.013072,
+        0.000609,
+        2.427515
+      ],
+      "max_U_node_dominant_direction": "Z",
+      "max_U_node_label": 61397,
+      "max_U_instance": "SUPPORT",
+      "max_U_coords_mm": [
+        800.0,
+        2.671,
+        -49.531
+      ],
+      "effective_mass": {
+        "X": 4.66716e-08,
+        "Y": 4.40689e-09,
+        "Z": 0.36253,
+        "RX": 0.000653611,
+        "RY": 0.0592263,
+        "RZ": 0.000669736
+      },
+      "participation_factors": {
+        "X": -0.000216036,
+        "Y": 6.63844e-05,
+        "Z": 0.6021,
+        "RX": 0.0255658,
+        "RY": -0.24336,
+        "RZ": 0.0258793
+      },
+      "generalized_mass": 1.0
+    },
+    "dat_parsed": true,
+    "total_effective_mass": null
+  },
+  "static": {
+    "critical_step": "Combine_Poids_X28g_Y15g",
+    "max_mises_mpa": 203.774,
+    "max_element_label": 398014,
+    "max_instance": "SUPPORT",
+    "max_element_coords_mm": [
+      535.05,
+      -702.62,
+      -7.59
+    ],
+    "p99_mises_mpa": 58.841,
+    "p995_mises_mpa": 68.673,
+    "p999_mises_mpa": 87.575,
+    "peak_to_p99_ratio": 3.463,
+    "peak_to_p995_ratio": 2.967,
+    "dist_to_bc_mm": 23.27,
+    "peak_on_bc_node": false,
+    "peak_near_bc": false,
+    "peak_location_type": "sharp_corner/local_concentration",
+    "max_U_mm": 1.5951,
+    "bc_sets_detected": [
+      "ASSEMBLY.B1",
+      "ASSEMBLY.B2",
+      "ASSEMBLY.B3",
+      "ASSEMBLY.B4",
+      "ASSEMBLY.B5",
+      "ASSEMBLY.B6"
+    ],
+    "num_bc_nodes_detected": 6,
+    "steps": {
+      "Poids": {
+        "max_mises_mpa": 13.775,
+        "max_element_label": 119428,
+        "max_instance": "SUPPORT",
+        "max_element_coords_mm": [
+          8.62,
+          698.62,
+          -7.52
+        ],
+        "p50_mises_mpa": 0.496,
+        "p95_mises_mpa": 2.449,
+        "p99_mises_mpa": 3.896,
+        "p995_mises_mpa": 4.441,
+        "p999_mises_mpa": 6.353,
+        "peak_to_p99_ratio": 3.536,
+        "peak_to_p995_ratio": 3.102,
+        "dist_to_bc_mm": 23.32,
+        "peak_on_bc_node": false,
+        "peak_near_bc": false,
+        "peak_location_type": "sharp_corner/local_concentration",
+        "max_U_mm": 0.1456,
+        "top5_elements": [
+          {
+            "mises_mpa": 13.775,
+            "instance": "SUPPORT",
+            "element_label": 119428,
+            "coords_mm": [
+              8.62,
+              698.62,
+              -7.52
+            ],
+            "dist_to_bc_mm": 23.32,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 13.375,
+            "instance": "SUPPORT",
+            "element_label": 75324,
+            "coords_mm": [
+              6.06,
+              697.77,
+              -7.52
+            ],
+            "dist_to_bc_mm": 23.31,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 13.329,
+            "instance": "SUPPORT",
+            "element_label": 79512,
+            "coords_mm": [
+              -528.35,
+              -698.48,
+              -7.46
+            ],
+            "dist_to_bc_mm": 23.34,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 13.232,
+            "instance": "SUPPORT",
+            "element_label": 243708,
+            "coords_mm": [
+              8.6,
+              -698.66,
+              -7.61
+            ],
+            "dist_to_bc_mm": 23.29,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 13.172,
+            "instance": "SUPPORT",
+            "element_label": 393522,
+            "coords_mm": [
+              1.92,
+              -696.82,
+              -7.43
+            ],
+            "dist_to_bc_mm": 23.51,
+            "on_bc_node": false
+          }
+        ]
+      },
+      "Longitudinal_X_pos_28g": {
+        "max_mises_mpa": 167.259,
+        "max_element_label": 33476,
+        "max_instance": "SUPPORT",
+        "max_element_coords_mm": [
+          534.53,
+          702.29,
+          -7.53
+        ],
+        "p50_mises_mpa": 10.12,
+        "p95_mises_mpa": 36.511,
+        "p99_mises_mpa": 55.424,
+        "p995_mises_mpa": 62.576,
+        "p999_mises_mpa": 78.341,
+        "peak_to_p99_ratio": 3.018,
+        "peak_to_p995_ratio": 2.673,
+        "dist_to_bc_mm": 23.18,
+        "peak_on_bc_node": false,
+        "peak_near_bc": false,
+        "peak_location_type": "sharp_corner/local_concentration",
+        "max_U_mm": 1.3116,
+        "top5_elements": [
+          {
+            "mises_mpa": 167.259,
+            "instance": "SUPPORT",
+            "element_label": 33476,
+            "coords_mm": [
+              534.53,
+              702.29,
+              -7.53
+            ],
+            "dist_to_bc_mm": 23.18,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 163.27,
+            "instance": "SUPPORT",
+            "element_label": 398014,
+            "coords_mm": [
+              535.05,
+              -702.62,
+              -7.59
+            ],
+            "dist_to_bc_mm": 23.27,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 163.13,
+            "instance": "SUPPORT",
+            "element_label": 33547,
+            "coords_mm": [
+              532.35,
+              700.7,
+              -7.53
+            ],
+            "dist_to_bc_mm": 23.18,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 160.583,
+            "instance": "SUPPORT",
+            "element_label": 53306,
+            "coords_mm": [
+              -535.25,
+              -702.7,
+              -7.57
+            ],
+            "dist_to_bc_mm": 23.34,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 159.333,
+            "instance": "SUPPORT",
+            "element_label": 79512,
+            "coords_mm": [
+              -528.35,
+              -698.48,
+              -7.46
+            ],
+            "dist_to_bc_mm": 23.34,
+            "on_bc_node": false
+          }
+        ]
+      },
+      "Transversal_Y_pos_15g": {
+        "max_mises_mpa": 53.358,
+        "max_element_label": 84101,
+        "max_instance": "SUPPORT",
+        "max_element_coords_mm": [
+          -514.78,
+          697.57,
+          -7.46
+        ],
+        "p50_mises_mpa": 2.903,
+        "p95_mises_mpa": 14.866,
+        "p99_mises_mpa": 22.748,
+        "p995_mises_mpa": 26.409,
+        "p999_mises_mpa": 34.426,
+        "peak_to_p99_ratio": 2.346,
+        "peak_to_p995_ratio": 2.02,
+        "dist_to_bc_mm": 23.28,
+        "peak_on_bc_node": false,
+        "peak_near_bc": false,
+        "peak_location_type": "sharp_corner/local_concentration",
+        "max_U_mm": 0.3756,
+        "top5_elements": [
+          {
+            "mises_mpa": 53.358,
+            "instance": "SUPPORT",
+            "element_label": 84101,
+            "coords_mm": [
+              -514.78,
+              697.57,
+              -7.46
+            ],
+            "dist_to_bc_mm": 23.28,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 52.68,
+            "instance": "SUPPORT",
+            "element_label": 95107,
+            "coords_mm": [
+              511.22,
+              698.49,
+              -7.4
+            ],
+            "dist_to_bc_mm": 23.48,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 51.308,
+            "instance": "SUPPORT",
+            "element_label": 84005,
+            "coords_mm": [
+              -517.47,
+              697.15,
+              -7.46
+            ],
+            "dist_to_bc_mm": 23.25,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 51.12,
+            "instance": "SUPPORT",
+            "element_label": 261856,
+            "coords_mm": [
+              496.25,
+              -602.08,
+              -10.69
+            ],
+            "dist_to_bc_mm": 120.48,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 51.059,
+            "instance": "SUPPORT",
+            "element_label": 97326,
+            "coords_mm": [
+              -525.8,
+              -697.62,
+              -7.46
+            ],
+            "dist_to_bc_mm": 23.38,
+            "on_bc_node": false
+          }
+        ]
+      },
+      "Combine_Poids_X28g_Y15g": {
+        "max_mises_mpa": 203.774,
+        "max_element_label": 398014,
+        "max_instance": "SUPPORT",
+        "max_element_coords_mm": [
+          535.05,
+          -702.62,
+          -7.59
+        ],
+        "p50_mises_mpa": 10.684,
+        "p95_mises_mpa": 38.689,
+        "p99_mises_mpa": 58.841,
+        "p995_mises_mpa": 68.673,
+        "p999_mises_mpa": 87.575,
+        "peak_to_p99_ratio": 3.463,
+        "peak_to_p995_ratio": 2.967,
+        "dist_to_bc_mm": 23.27,
+        "peak_on_bc_node": false,
+        "peak_near_bc": false,
+        "peak_location_type": "sharp_corner/local_concentration",
+        "max_U_mm": 1.5951,
+        "top5_elements": [
+          {
+            "mises_mpa": 203.774,
+            "instance": "SUPPORT",
+            "element_label": 398014,
+            "coords_mm": [
+              535.05,
+              -702.62,
+              -7.59
+            ],
+            "dist_to_bc_mm": 23.27,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 201.641,
+            "instance": "SUPPORT",
+            "element_label": 48948,
+            "coords_mm": [
+              525.73,
+              -697.49,
+              -7.61
+            ],
+            "dist_to_bc_mm": 23.51,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 199.727,
+            "instance": "SUPPORT",
+            "element_label": 15444,
+            "coords_mm": [
+              528.28,
+              -698.27,
+              -7.61
+            ],
+            "dist_to_bc_mm": 23.53,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 190.957,
+            "instance": "SUPPORT",
+            "element_label": 397948,
+            "coords_mm": [
+              527.18,
+              -697.2,
+              -7.61
+            ],
+            "dist_to_bc_mm": 24.17,
+            "on_bc_node": false
+          },
+          {
+            "mises_mpa": 181.607,
+            "instance": "SUPPORT",
+            "element_label": 33661,
+            "coords_mm": [
+              536.5,
+              -703.07,
+              -7.59
+            ],
+            "dist_to_bc_mm": 23.91,
+            "on_bc_node": false
+          }
+        ]
+      }
+    }
+  },
+  "timing": {
+    "static_cpu_s": 393.0,
+    "static_wall_dat_s": 6408.0,
+    "static_wall_measured_s": 2391.36,
+    "static_wall_s": 2391.36,
+    "modal_cpu_s": 358.0,
+    "modal_wall_dat_s": 1018.0,
+    "modal_wall_measured_s": 1074.96,
+    "modal_wall_s": 1074.96,
+    "total_cpu_s": 751.0,
+    "total_wall_s": 3466.32
+  }
+}
