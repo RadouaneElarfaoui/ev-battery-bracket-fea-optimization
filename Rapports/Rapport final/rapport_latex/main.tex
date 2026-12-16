@@ -1,0 +1,47 @@
+\pdfminorversion=7
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{styles}
+
+% Optional: Override header/footer metadata
+\renewcommand{\reportinstitution}{\textbf{ENSA Fès -- USMBA}}
+\renewcommand{\reportsupervisor}{Pr. Fatima Ezzahra Fekak}
+
+\begin{document}
+
+% --- Cover Page ---
+\hypersetup{pageanchor=false}
+\input{cover_page}
+\clearpage
+\hypersetup{pageanchor=true}
+
+% --- Frontmatter ---
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\input{chapters/00_frontmatter}
+
+% --- Tables of Contents, Figures, Tables ---
+\clearpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\linespread{0.92}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% --- Main Chapters ---
+\input{chapters/01_introduction}
+\clearpage
+\input{chapters/01_choix_materiau}
+\clearpage
+\input{chapters/02_conception_et_simulations}
+\clearpage
+\input{chapters/04_optimisation}
+\clearpage
+\input{chapters/05_annexes}
+
+\end{document}

@@ -1,0 +1,350 @@
+% ============================================================================
+% 04_optimisation.tex : Chapitre 4 (Optimisation du support) & Conclusion générale
+% ============================================================================
+
+\chapter{Optimisation du support}
+\label{chap:optimisation}
+
+\section{Problématique d'optimisation et formulation du modèle 3D}
+
+À l'issue du Chapitre~3, l'architecture renforcée \textbf{V3} ($45{,}50\,\text{kg}$, hauteur $130\,\text{mm}$) satisfait l'ensemble des critères mécaniques et vibratoires du cahier des charges, mais présente une masse importante au regard de l'objectif d'allègement du véhicule électrique. L'optimisation structurale vise donc à minimiser la masse du support en aluminium 6010-T6 ($E = 69\,000\,\text{MPa}$, $\nu = 0{,}33$, $\rho = 2\,700\,\text{kg/m}^3$, $R_e = 362\,\text{MPa}$) tout en respectant simultanément la tenue statique, la rigidité modale et la résistance des assemblages boulonnés.
+
+\begin{definition}{Problème d'optimisation sous contraintes}
+L'optimisation consiste à rechercher une géométrie allégée minimisant la masse $m_{\text{supp}}$ sous les contraintes de sécurité : coefficient de sécurité statique $n = R_e / \sigma_{\text{VM},\max} \ge 1{,}50$ (soit $\sigma_{\text{adm}} = 241{,}33\,\text{MPa}$), flèche maximale $u_{\max} \le 3{,}0\,\text{mm}$, première fréquence propre $f_1 > 50{,}0\,\text{Hz}$ et critère d'interaction Eurocode~3 des fixations châssis $\text{EC3} \le 1{,}00$.
+\end{definition}
+
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4mm]
+\begin{kpibox}{$31{,}99\,\text{kg}$}{Masse optimisée (V4 renforcée)}
+Allègement de $-29{,}7\,\%$ par rapport à la référence V3 ($45{,}50\,\text{kg}$).
+\end{kpibox}
+\begin{kpibox}{$56{,}91\,\text{Hz}$}{Fréquence $f_1$ (V4 renforcée)}
+Marge vibratoire de $+13{,}8\,\%$ au-dessus du seuil ONU R100 ($50\,\text{Hz}$).
+\end{kpibox}
+\end{tcbraster}
+
+\begin{hypothese}{Protocole EF 3D solide et vérification Eurocode 3}
+Les deux variantes d'optimisation (\textbf{V4} et \textbf{V4 renforcée}) sont modélisées en éléments finis volumiques 3D à partir de géométries \textsc{STEP} maillées en tétraèdres quadratiques \texttt{C3D10}. La masse du pack ($330\,\text{kg}$) et ses inerties ($I_{11}=44\,380$, $I_{22}=58\,600$, $I_{33}=101\,400\,\text{t}\cdot\text{mm}^2$) sont couplées (\texttt{DISTRIBUTING}) aux six appuis $A_1$--$A_6$ ($R_{\text{pad}}=22\,\text{mm}$) et au noyau central ($R=30\,\text{mm}$), tandis que la masse propre du support est intégrée à chaque pas de calcul. Cinq cas statiques sont évalués après l'analyse modale (Lanczos) : poids propre ($1g$), choc $X$ ($28g$), choc $Y$ ($15g$), torsion diagonale ($\pm 5\,000\,\text{N}$ sur $A_1/A_6$ vs $A_3/A_4$) et cas combiné ($1g + 28g\,X + 15g\,Y$).
+\end{hypothese}
+
+\begin{eqbox}{Critère d'interaction Eurocode 3 sur les vis $B_1$--$B_6$}
+\begin{gather*}
+\text{EC3} = \frac{V_{\text{Ed}}}{F_{v,\text{Rd}}} + \frac{N_{\text{Ed}}}{1{,}4\,F_{t,\text{Rd}}} \le 1{,}00 \\
+\begin{cases}
+\text{M10 cl. 10.9 } (A_s = 58{,}0\,\text{mm}^2) : F_{v,\text{Rd}} = 23{,}20\,\text{kN},\; F_{t,\text{Rd}} = 41{,}76\,\text{kN} \\
+\text{M12 cl. 10.9 } (A_s = 84{,}3\,\text{mm}^2) : F_{v,\text{Rd}} = 33{,}72\,\text{kN},\; F_{t,\text{Rd}} = 60{,}70\,\text{kN}
+\end{cases}
+\end{gather*}
+\end{eqbox}
+
+\begin{remarque}
+Par rapport aux simulations du Chapitre~3 (basées sur des modèles de référence à $4$ cas statiques), la campagne d'optimisation ajoute un cas de torsion diagonale, intègre systématiquement l'inertie propre du support dans tous les pas statiques et applique un contrôle normatif Eurocode~3 sur les réactions des six ancrages châssis $B_1$--$B_6$, ainsi qu'un suivi des zones affectées thermiquement (ZAT/HAZ : $105$--$114\,\text{MPa}$).
+\end{remarque}
+
+\section{Version V4 : Variante optimisée initiale}
+
+La première variante issue de l'optimisation (\textbf{V4}, voir Annexe~\ref{ann:dessins_cao}) explore un allègement maximal par emploi de profilés creux rectangulaires \texttt{RHS 56 $\times$ 55 $\times$ 4,0\,mm} de hauteur $55\,\text{mm}$ ($1\,520 \times 1\,496 \times 55\,\text{mm}$, bras de levier $84{,}502\,\text{mm}$), pour un volume de $8{,}974 \times 10^6\,\text{mm}^3$ et une masse de \textbf{$24{,}23\,\text{kg}$} (soit $-46{,}7\,\%$ par rapport à V3). Le maillage \texttt{C3D10} comporte $149\,617$ éléments et $298\,936$ nœuds (Figure~\ref{fig:ch4_v4_maillage}), avec des fixations châssis $B_1$--$B_6$ en M10 classe 10.9.
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Maillage C3D10 de la version V4}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_maillage.png}
+  \end{imgframe}
+  \caption{Maillage volumique \texttt{C3D10} de la version V4 ($149\,617$ éléments, $298\,936$ nœuds)}
+  \label{fig:ch4_v4_maillage}
+\end{figure}
+
+Les résultats complets de la simulation sont regroupés dans le Tableau~\ref{tab:ch4_v4_res} et illustrés par les cartes de contraintes, de déplacements et de déformée modale (Figures~\ref{fig:ch4_v4_vm_x} à~\ref{fig:ch4_v4_mode1}).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Résultats EF de la version V4 ($24{,}23\,\text{kg}$)}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabularx}{\linewidth}{@{}L{2.8cm} R{2.0cm} R{1.9cm} R{1.6cm} R{1.8cm} R{2.1cm} X@{}}
+      \toprule
+      \textbf{Cas de charge} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{$P_{99{,}9}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$u_{\max}$ (mm)} & \textbf{$\text{EC3}_{\max}$ (Vis)} & \textbf{Statut CDC} \\
+      \midrule
+      Poids propre ($1g$) & $34{,}48$ & $17{,}44$ & $10{,}50$ & $0{,}536$ & $0{,}009$ (B2) & Conforme \\
+      Choc X ($28g$) & $298{,}56$ & $146{,}74$ & $1{,}21$ & $1{,}681$ & $0{,}953$ (B1) & Non conforme ($n < 1{,}5$) \\
+      Choc Y ($15g$) & $131{,}94$ & $62{,}44$ & $2{,}74$ & $0{,}746$ & $0{,}492$ (B5) & Conforme \\
+      Torsion ($\pm 5\,\text{kN}$) & $127{,}32$ & $64{,}42$ & $2{,}84$ & $0{,}671$ & $0{,}101$ (B3) & Conforme \\
+      Combiné ($X + Y$) & $357{,}72$ & $160{,}16$ & $1{,}01$ & $2{,}133$ & $1{,}203$ (B1) & Non conforme ($n$, EC3) \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Synthèse des grandeurs statiques et boulonnerie M10 pour la version V4}
+  \label{tab:ch4_v4_res}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Contrainte de von Mises -- Choc X (V4)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_chocX.png}
+  \end{imgframe}
+  \caption{Champ de contrainte de von Mises sous choc longitudinal $28g$ sur V4 ($\sigma_{\max} = 298{,}56\,\text{MPa}$)}
+  \label{fig:ch4_v4_vm_x}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Contrainte de von Mises -- Choc Y (V4)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_chocY.png}
+  \end{imgframe}
+  \caption{Champ de contrainte de von Mises sous choc transversal $15g$ sur V4 ($\sigma_{\max} = 131{,}94\,\text{MPa}$)}
+  \label{fig:ch4_v4_vm_y}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Contrainte de von Mises -- Torsion (V4)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_vonmises_torsion.png}
+  \end{imgframe}
+  \caption{Champ de contrainte de von Mises sous torsion diagonale sur V4 ($\sigma_{\max} = 127{,}32\,\text{MPa}$)}
+  \label{fig:ch4_v4_vm_t}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Déplacement maximal -- Choc X (V4)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_deplacement_chocX.png}
+  \end{imgframe}
+  \caption{Déplacement total sous choc longitudinal $28g$ sur V4 ($u_{\max} = 1{,}681\,\text{mm}$)}
+  \label{fig:ch4_v4_u_x}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Mode propre 1 -- $f_1 = 34{,}04\,\text{Hz}$ (V4)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_mode1.png}
+  \end{imgframe}
+  \caption{Premier mode propre de flexion verticale de la version V4 ($f_1 = 34{,}038\,\text{Hz} < 50\,\text{Hz}$)}
+  \label{fig:ch4_v4_mode1}
+\end{figure}
+
+\begin{remarque}
+\textbf{Verdict sur V4 (NON CONFORME) :} bien que la masse chute à $24{,}23\,\text{kg}$, la faible hauteur ($55\,\text{mm}$) entraîne trois non-conformités majeures : (1)~une première fréquence propre $f_1 = 34{,}038\,\text{Hz} < 50{,}0\,\text{Hz}$ (modes suivants à $57{,}63$, $82{,}63$, $90{,}03$ et $106{,}02\,\text{Hz}$) ; (2)~un dépassement de contrainte sous choc combiné ($\sigma_{\text{VM,max}} = 357{,}72\,\text{MPa}$, soit $n = 1{,}01 < 1{,}50$) et sous choc $X$ ($n = 1{,}21$) ; (3)~une surcharge des vis M10 au point critique $B_1$ ($\text{EC3} = 1{,}203 > 1{,}00$). Ces limites imposent l'évolution vers la variante \textbf{V4 renforcée}.
+\end{remarque}
+
+\section{Version V4 renforcée : Optimisation et validation}
+
+Pour lever simultanément les verrous vibratoire, structural et boulonnier, l'architecture \textbf{V4 renforcée} (voir Annexe~\ref{ann:dessins_cao}) rehausse le châssis à \textbf{$H = 80\,\text{mm}$} ($1\,520 \times 1\,496 \times 80\,\text{mm}$, bras de levier conservé à $84{,}502\,\text{mm}$) avec des parois optimisées ($t_w = 3{,}0\,\text{mm}$, $t_f = 4{,}3\,\text{mm}$), une largeur de montant de $76\,\text{mm}$, des diagonales de $56\,\text{mm}$, quatre renforts d'angle de $44\,\text{mm}$, un noyau central $R55/R50\,\text{mm}$ et des bossages élargis ($R20\,\text{mm}$ en $A$, $R26\,\text{mm}$ en $B$). Les six vis châssis $B_1$--$B_6$ sont passées en \textbf{M12 classe 10.9} ($R_{\text{alésage}} = 6{,}5\,\text{mm}$). Le volume atteint $11\,848\,228{,}29\,\text{mm}^3$, soit une masse de \textbf{$31{,}99\,\text{kg}$} ($-29{,}7\,\%$ par rapport à V3).
+
+\subsection{Étude de convergence du maillage et des critères EC3}
+
+Six raffinements successifs de maillage \texttt{C3D10} ont été évalués, du Maillage~1 ($42{,}0\,\text{mm}$, $20\,371$ éléments) au Maillage~6 de référence ($19{,}0\,\text{mm}$, $104\,193$ éléments, $186\,829$ nœuds, $560\,487$ degrés de liberté, Figure~\ref{fig:ch4_v4r_maillage}). Le Tableau~\ref{tab:ch4_v4r_conv} et les Figures~\ref{fig:ch4_v4r_conv_m}--\ref{fig:ch4_v4r_conv_ec3} confirment la stabilité numérique de la solution : entre le Maillage~5 ($21{,}5\,\text{mm}$) et le Maillage~6 ($19{,}0\,\text{mm}$), la variation relative est de $-0{,}75\,\%$ sur $f_1$, $+0{,}74\,\%$ sur $u_{\max,\text{ChocX}}$ et $+0{,}06\,\%$ sur le critère $\text{EC3}_{\text{Combine}}$.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Convergence du maillage C3D10 (V4 renforcée)}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabularx}{\linewidth}{@{}L{2.5cm} R{1.5cm} R{1.7cm} R{1.7cm} R{1.9cm} R{2.0cm} X@{}}
+      \toprule
+      \textbf{Maillage} & \textbf{Pas (mm)} & \textbf{Éléments} & \textbf{$f_1$ (Hz)} & \textbf{$u_{\max,X}$ (mm)} & \textbf{$\sigma_{\text{comb}}$ (MPa)} & \textbf{$\text{EC3}_{\text{comb}}$} \\
+      \midrule
+      Maillage 1 & $42{,}0$ & $20\,371$ & $62{,}042$ & $0{,}6958$ & $133{,}79$ & $0{,}7856$ \\
+      Maillage 2 & $33{,}0$ & $31\,316$ & $60{,}882$ & $0{,}7013$ & $128{,}02$ & $0{,}7875$ \\
+      Maillage 3 & $28{,}5$ & $43\,178$ & $59{,}349$ & $0{,}7134$ & $157{,}66$ & $0{,}7875$ \\
+      Maillage 4 & $24{,}5$ & $60\,614$ & $58{,}561$ & $0{,}7282$ & $172{,}16$ & $0{,}7881$ \\
+      Maillage 5 & $21{,}5$ & $90\,866$ & $57{,}334$ & $0{,}7433$ & $173{,}81$ & $0{,}7888$ \\
+      Maillage 6 (réf.) & $19{,}0$ & $104\,193$ & $56{,}906$ & $0{,}7488$ & $181{,}57$ & $0{,}7893$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Évolution des grandeurs modales, statiques et EC3 selon le maillage (V4 renforcée)}
+  \label{tab:ch4_v4r_conv}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Maillage C3D10 de référence 19\,mm (V4 renforcée)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_maillage.png}
+  \end{imgframe}
+  \caption{Maillage volumique \texttt{C3D10} de la version V4 renforcée ($104\,193$ éléments, $186\,829$ nœuds)}
+  \label{fig:ch4_v4r_maillage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Convergence -- Fréquence et déplacement (V4 renforcée)}
+    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_convergence_maillage.png}
+  \end{imgframe}
+  \caption{Courbes de convergence de $f_1$, $u_{\max}$ et de l'énergie de déformation (V4 renforcée)}
+  \label{fig:ch4_v4r_conv_m}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Convergence -- Contraintes et EC3 (V4 renforcée)}
+    \includegraphics[width=0.72\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_convergence_contraintes_ec3.png}
+  \end{imgframe}
+  \caption{Convergence des contraintes de von Mises ($P_{99{,}9}$, pic) et du ratio EC3 M12 (V4 renforcée)}
+  \label{fig:ch4_v4r_conv_ec3}
+\end{figure}
+
+\subsection{Résultats détaillés et validation de V4 renforcée}
+
+Au maillage de référence de $19{,}0\,\text{mm}$, l'ensemble des cas de charge est synthétisé dans le Tableau~\ref{tab:ch4_v4r_res} et illustré par les Figures~\ref{fig:ch4_v4r_vm_x} à~\ref{fig:ch4_v4r_mode1}. Les fréquences propres s'établissent à $56{,}906\,\text{Hz}$ (mode~1), $93{,}682\,\text{Hz}$ (mode~2), $122{,}05\,\text{Hz}$ (mode~3), $122{,}08\,\text{Hz}$ (mode~4), $137{,}16\,\text{Hz}$ (mode~5) et $137{,}51\,\text{Hz}$ (mode~6).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Résultats EF de V4 renforcée ($31{,}99\,\text{kg}$)}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\linewidth}{@{}L{2.5cm} R{1.9cm} R{1.8cm} R{1.5cm} R{1.7cm} R{2.0cm} X@{}}
+      \toprule
+      \textbf{Cas de charge} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{$P_{99{,}9}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$u_{\max}$ (mm)} & \textbf{$\text{EC3}_{\max}$ (M12)} & \textbf{Statut CDC} \\
+      \midrule
+      Poids propre ($1g$) & $16{,}22$ & $8{,}15$ & $22{,}31$ & $0{,}169$ & $0{,}002$ (B5) & Conforme \\
+      Choc X ($28g$) & $175{,}91$ & $81{,}14$ & $2{,}06$ & $0{,}749$ & $0{,}612$ (B1) & Conforme \\
+      Choc Y ($15g$) & $58{,}77$ & $33{,}65$ & $6{,}16$ & $0{,}258$ & $0{,}397$ (B2) & Conforme \\
+      Torsion ($\pm 5\,\text{kN}$) & $78{,}57$ & $37{,}29$ & $4{,}61$ & $0{,}263$ & $0{,}053$ (B3) & Conforme \\
+      Combiné ($X + Y$) & $181{,}57$ & $89{,}38$ & $1{,}99$ & $0{,}822$ & $0{,}789$ (B1) & \textbf{Conforme} \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Synthèse des grandeurs statiques et boulonnerie M12 pour V4 renforcée}
+  \label{tab:ch4_v4r_res}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Contrainte de von Mises -- Choc X (V4 renforcée)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_vonmises_chocX.png}
+  \end{imgframe}
+  \caption{Champ de contrainte de von Mises sous choc longitudinal $28g$ sur V4 renforcée ($\sigma_{\max} = 175{,}91\,\text{MPa}$)}
+  \label{fig:ch4_v4r_vm_x}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Contrainte de von Mises -- Choc Y (V4 renforcée)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_vonmises_chocY.png}
+  \end{imgframe}
+  \caption{Champ de contrainte de von Mises sous choc transversal $15g$ sur V4 renforcée ($\sigma_{\max} = 58{,}77\,\text{MPa}$)}
+  \label{fig:ch4_v4r_vm_y}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Contrainte de von Mises -- Torsion (V4 renforcée)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_vonmises_torsion.png}
+  \end{imgframe}
+  \caption{Champ de contrainte de von Mises sous torsion diagonale sur V4 renforcée ($\sigma_{\max} = 78{,}57\,\text{MPa}$)}
+  \label{fig:ch4_v4r_vm_t}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Déplacement maximal -- Choc X (V4 renforcée)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_deplacement_chocX.png}
+  \end{imgframe}
+  \caption{Déplacement total sous choc longitudinal $28g$ sur V4 renforcée ($u_{\max} = 0{,}749\,\text{mm}$)}
+  \label{fig:ch4_v4r_u_x}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Mode propre 1 -- $f_1 = 56{,}91\,\text{Hz}$ (V4 renforcée)}
+    \includegraphics[width=0.62\linewidth, height=0.24\textheight, keepaspectratio]{figures/ch4/val3d_v31_mode1.png}
+  \end{imgframe}
+  \caption{Premier mode propre de l'architecture V4 renforcée ($f_1 = 56{,}906\,\text{Hz} > 50\,\text{Hz}$)}
+  \label{fig:ch4_v4r_mode1}
+\end{figure}
+
+\section{Synthèse comparative et bilan de l'optimisation}
+
+Le Tableau~\ref{tab:ch4_comparatif_opt} compare directement l'architecture de référence \textbf{V3} (Chapitre~3) aux deux versions issues de l'optimisation (\textbf{V4} et \textbf{V4 renforcée}).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Comparatif V3 vs V4 et V4 renforcée}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabularx}{\linewidth}{@{}L{3.2cm} R{2.4cm} R{2.4cm} R{2.6cm} X@{}}
+      \toprule
+      \textbf{Indicateur (Cas combiné)} & \textbf{V3 (12\,mm)} & \textbf{V4 (initiale)} & \textbf{V4 renforcée} & \textbf{Gain V4 renf. vs V3} \\
+      \midrule
+      Hauteur / Vis B & $130\,\text{mm}$ / M12 & $55\,\text{mm}$ / M10 & $80\,\text{mm}$ / M12 & Encombrement $-38{,}5\,\%$ \\
+      Masse support (kg) & $45{,}50$ & $24{,}23$ & $\mathbf{31{,}99}$ & $\mathbf{-13{,}51\,\text{kg}\;(-29{,}7\,\%)}$ \\
+      $\sigma_{\text{VM,max}}$ (MPa) & $203{,}77$ & $357{,}72$ & $181{,}57$ & $-10{,}9\,\%$ ($P_{99{,}9} = 89{,}38\,\text{MPa}$) \\
+      Coefficient $n$ ($\ge 1{,}5$) & $1{,}78$ & $1{,}01$ & $\mathbf{1{,}99}$ & $+11{,}8\,\%$ de marge \\
+      Déplacement $u_{\max}$ (mm) & $1{,}595$ & $2{,}133$ & $\mathbf{0{,}822}$ & $-48{,}5\,\%$ ($< 3{,}0\,\text{mm}$) \\
+      Fréquence $f_1$ (Hz) & $58{,}003$ & $34{,}038$ & $\mathbf{56{,}906}$ & $> 50{,}0\,\text{Hz}$ ($+13{,}8\,\%$) \\
+      Ratio $\text{EC3}_{\max}$ ($\le 1{,}0$) & --- & $1{,}203$ (M10) & $\mathbf{0{,}789}$ (M12) & Conforme ($21{,}1\,\%$ marge) \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Comparaison de la référence V3 et des versions optimisées V4 et V4 renforcée}
+  \label{tab:ch4_comparatif_opt}
+\end{table}
+
+\begin{resultat}{Validation de l'architecture V4 renforcée}
+La configuration \textbf{V4 renforcée} concilie un allègement de \textbf{$-29{,}7\,\%$} ($31{,}99\,\text{kg}$ contre $45{,}50\,\text{kg}$ pour V3) et une conformité intégrale : $n = 1{,}99 \ge 1{,}50$ ($\sigma_{\text{VM,max}} = 181{,}57\,\text{MPa}$ en cas combiné), flèche réduite à $u_{\max} = 0{,}822\,\text{mm}$, fréquence propre $f_1 = 56{,}906\,\text{Hz} > 50{,}0\,\text{Hz}$, contrainte nominale $P_{99{,}9} = 89{,}38\,\text{MPa} < 105\,\text{MPa}$ en zone ZAT et interaction boulon M12 $\text{EC3} = 0{,}789 \le 1{,}00$.
+\end{resultat}
+
+\begin{conclusioninter}{Bilan du chapitre d'optimisation}
+Le passage de la référence V3 ($45{,}50\,\text{kg}$) à la version initiale V4 ($24{,}23\,\text{kg}$, trop souple et surchargée), puis à la variante \textbf{V4 renforcée} ($31{,}99\,\text{kg}$, hauteur $80\,\text{mm}$, renforts d'angle et vis M12), permet de réduire la masse de près d'un tiers tout en améliorant la rigidité statique et les marges de sécurité.
+\end{conclusioninter}
+
+\clearpage
+
+% ============================================================================
+% CONCLUSION GÉNÉRALE
+% ============================================================================
+
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+\markboth{Conclusion générale}{}
+
+Ce projet d'ingénierie a couvert l'ensemble du cycle de développement — du cadrage fonctionnel à l'optimisation structurale 3D — d'un support sous-plancher destiné au maintien d'un pack batterie de véhicule électrique de $330\,\text{kg}$ ($1\,450 \times 1\,259 \times 169\,\text{mm}$). La méthodologie mise en \oe uvre garantit le respect des exigences de rétention mécanique et de comportement vibratoire issues du règlement ONU R100 (Annexe~9C) et du cahier des charges M357.
+
+\section*{Bilan des travaux réalisés}
+
+Les principaux acquis de l'étude s'articulent autour de quatre étapes complémentaires, synthétisées dans le Tableau~\ref{tab:bilan_general_projet} :
+
+\begin{enumerate}
+  \item \textbf{Cadrage et cahier des charges :} l'analyse fonctionnelle (QQOQCP, bête à cornes, diagramme pieuvre) a formalisé les chargements statiques équivalents — poids propre ($1g$), choc longitudinal ($\pm 28g$) et choc transversal ($\pm 15g$) — ainsi que les critères d'acceptation : coefficient de sécurité $n \ge 1{,}50$, déplacement maximal $u_{\max} \le 3{,}0\,\text{mm}$ et première fréquence propre $f_1 > 50{,}0\,\text{Hz}$.
+  \item \textbf{Sélection multicritère du matériau :} le criblage d'Ashby sous Granta Selector ($387$ matériaux filtrés à $30$ alliages d'aluminium corroyés) couplé à une matrice QFD a retenu l'\textbf{Aluminium 6010-T6} ($91{,}67/100$), offrant le meilleur compromis entre légèreté ($\rho = 2\,700\,\text{kg/m}^3$), rigidité ($E = 69\,\text{GPa}$), résistance ($R_e = 362\,\text{MPa}$, $\sigma_{\text{adm}} = 241{,}33\,\text{MPa}$) et soudabilité.
+  \item \textbf{Conception CAO, simulations Abaqus (V1 $\to$ V3) et fixations :} l'approche itérative a montré l'insuffisance modale de V1 ($55\,\text{mm}$, $f_1 = 39{,}049\,\text{Hz}$) et la faible marge statique de V2 ($34{,}25\,\text{kg}$, $n = 1{,}52$), avant de valider la référence \textbf{V3} ($45{,}50\,\text{kg}$, $130\,\text{mm}$) au maillage optimal de $12\,\text{mm}$ ($n = 1{,}78$, $f_1 = 58{,}003\,\text{Hz}$) et de dimensionner les liaisons en M10 (groupe~A) et M12 classe 10.9 (groupe~B).
+  \item \textbf{Optimisation structurale (V3 $\to$ V4 $\to$ V4 renforcée) :} après avoir identifié les limites d'un allègement extrême sur V4 ($24{,}23\,\text{kg}$, $f_1 = 34{,}04\,\text{Hz}$, $n = 1{,}01$, $\text{EC3} = 1{,}203$), l'architecture \textbf{V4 renforcée} ($H = 80\,\text{mm}$, $31{,}99\,\text{kg}$) réduit la masse de \textbf{$-29{,}7\,\%$} par rapport à V3 tout en améliorant les marges ($n = 1{,}99$, $u_{\max} = 0{,}822\,\text{mm}$, $f_1 = 56{,}906\,\text{Hz}$, $\text{EC3} = 0{,}789$).
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Synthèse comparative et conformité}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabularx}{\linewidth}{@{}L{2.8cm} R{1.6cm} R{2.0cm} R{1.5cm} R{1.7cm} X@{}}
+      \toprule
+      \textbf{Architecture} & \textbf{Masse (kg)} & \textbf{$\sigma_{\text{VM,max}}$ (MPa)} & \textbf{Facteur $n$} & \textbf{$f_1$ (Hz)} & \textbf{Verdict cahier des charges} \\
+      \midrule
+      V1 ($55\,\text{mm}$) & $40{,}41$ & $160{,}04$ & $2{,}26$ & $39{,}049$ & Non conforme ($f_1 < 50\,\text{Hz}$) \\
+      V2 ($130\,\text{mm}$) & $34{,}25$ & $238{,}38$ & $1{,}52$ & $51{,}839$ & Marge insuffisante (point chaud) \\
+      V3 ($12\,\text{mm}$, réf.) & $45{,}50$ & $203{,}77$ & $1{,}78$ & $58{,}003$ & Conforme ($u_{\max} = 1{,}595\,\text{mm}$) \\
+      V4 ($55\,\text{mm}$, init.) & $24{,}23$ & $357{,}72$ & $1{,}01$ & $34{,}038$ & Non conforme ($n$, $f_1$, EC3 M10) \\
+      V4 renforcée ($80\,\text{mm}$) & $\mathbf{31{,}99}$ & $\mathbf{181{,}57}$ & $\mathbf{1{,}99}$ & $\mathbf{56{,}906}$ & \textbf{Validée} ($\text{EC3} = 0{,}789$, $-29{,}7\,\%$ masse) \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Bilan comparatif des architectures étudiées vis-à-vis des critères ONU R100 et M357}
+  \label{tab:bilan_general_projet}
+\end{table}
+
+\begin{resultat}{Solution finale retenue : V4 renforcée}
+L'architecture \textbf{V4 renforcée} ($31{,}99\,\text{kg}$) constitue la solution optimale du projet : elle abaisse la masse de $13{,}51\,\text{kg}$ ($-29{,}7\,\%$) par rapport à V3 et valide tous les critères de tenue statique ($n = 1{,}99 \ge 1{,}50$), de déformation ($u_{\max} = 0{,}822\,\text{mm} \le 3{,}0\,\text{mm}$), de comportement modal ($f_1 = 56{,}906\,\text{Hz} > 50{,}0\,\text{Hz}$) et d'assemblage Eurocode~3 ($\text{EC3}_{\max} = 0{,}789 \le 1{,}00$).
+\end{resultat}
+
+\section*{Perspectives d'évolution}
+
+Pour aboutir à l'industrialisation définitive du support, trois axes complémentaires sont recommandés :
+
+\begin{itemize}
+  \item \textbf{Calculs dynamiques transitoires :} compléter les cas statiques équivalents par des simulations dynamiques explicites sur les corridors d'accélération temporels du règlement ONU R100 (Annexe~9C).
+  \item \textbf{Caractérisation des soudures et ZAT :} vérifier la disponibilité industrielle des profilés en alliage 6010-T6 et valider expérimentalement la tenue en fatigue et la marge réelle dans les zones affectées thermiquement ($P_{99{,}9} = 89{,}38\,\text{MPa} < 105\,\text{MPa}$).
+  \item \textbf{Essais de qualification sur prototype :} réaliser un prototype instrumenté de la version \textbf{V4 renforcée} pour corréler les fréquences propres sur pot vibrant et valider les couples de serrage des fixations M10/M12.
+\end{itemize}
+
+\begin{conclusioninter}{Clôture du rapport}
+L'étude menée démontre la faisabilité mécanique, vibratoire et industrielle d'un support de batterie en aluminium 6010-T6 conforme au règlement ONU R100. L'architecture \textbf{V4 renforcée} offre un compromis performant entre masse ($31{,}99\,\text{kg}$) et robustesse structurale, prête pour la phase de prototypage et de certification.
+\end{conclusioninter}

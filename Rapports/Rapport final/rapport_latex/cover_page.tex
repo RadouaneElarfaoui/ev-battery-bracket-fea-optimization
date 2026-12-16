@@ -1,0 +1,106 @@
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Decorative cover frame & corner accents
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (cNW) at ([xshift=15mm,yshift=-15mm]current page.north west);
+  \coordinate (cNE) at ([xshift=-15mm,yshift=-15mm]current page.north east);
+  \coordinate (cSW) at ([xshift=15mm,yshift=15mm]current page.south west);
+  \coordinate (cSE) at ([xshift=-15mm,yshift=15mm]current page.south east);
+
+  % Top-left layered quarter-circle corner sectors
+  \fill[CoverLightBlue] (cNW) -- ([yshift=-65mm]cNW) arc[start angle=-90, end angle=0, radius=65mm] -- cycle;
+  \fill[CoverMidBlue]   (cNW) -- ([yshift=-45mm]cNW) arc[start angle=-90, end angle=0, radius=45mm] -- cycle;
+
+  % Bottom-right layered quarter-circle corner sectors
+  \fill[CoverLightBlue] (cSE) -- ([yshift=65mm]cSE) arc[start angle=90, end angle=180, radius=65mm] -- cycle;
+  \fill[CoverMidBlue]   (cSE) -- ([yshift=45mm]cSE) arc[start angle=90, end angle=180, radius=45mm] -- cycle;
+
+  % Outer & inner border lines
+  \draw[PrimaryBlue, line width=1.8pt] (cNW) rectangle (cSE);
+  \draw[SoftBlue, line width=0.8pt]
+    ([xshift=2.2mm,yshift=-2.2mm]cNW) rectangle ([xshift=-2.2mm,yshift=2.2mm]cSE);
+
+  % Corner concentric circles
+  \foreach \c in {cNW, cNE, cSW, cSE} {
+    \fill[PrimaryBlue] (\c) circle[radius=2.5pt];
+    \draw[PrimaryBlue, line width=1.2pt] (\c) circle[radius=5.5pt];
+  }
+\end{tikzpicture}
+
+\centering
+\vspace*{0mm}
+
+% Institution logo & header
+\IfFileExists{images/logo_ensaf.png}{%
+  \includegraphics[width=0.64\textwidth]{images/logo_ensaf.png}\par
+  \vspace{2mm}
+}{%
+  {\scshape\LARGE Université Sidi Mohamed Ben Abdellah\par}
+  \vspace{2mm}
+  {\scshape\Large École Nationale des Sciences Appliquées -- Fès\par}
+  \vspace{2mm}
+}
+{\scshape\large Filière : Génie Mécanique\par}
+
+\vspace{3mm}
+
+% Main title box
+\begin{tcolorbox}[
+  enhanced,
+  colback=white,
+  colframe=PrimaryBlue,
+  boxrule=1.8pt,
+  arc=10pt,
+  width=0.92\textwidth,
+  top=7pt, bottom=7pt, left=10pt, right=10pt,
+  halign=center
+]
+  {\LARGE\bfseries ÉTUDE, DIMENSIONNEMENT ET OPTIMISATION D'UN SUPPORT DE BATTERIE DE VÉHICULE ÉLECTRIQUE\par}
+  \vspace{3mm}
+  {\large\bfseries TENUE AU CHOC (ONU R100), FIXATIONS BOULONNÉES, ANALYSE MODALE ET OPTIMISATION STRUCTURALE\par}
+  \vspace{2mm}
+  {\scshape\normalsize Module M357 -- Sujet n\textsuperscript{o}\,3 -- Équipe n\textsuperscript{o}\,3\par}
+\end{tcolorbox}
+
+\vspace{3mm}
+
+% Subtitle
+{\itshape\normalsize Support sous-plancher en aluminium 6010-T6 pour pack batterie EV (330 kg)\par}
+
+\vspace{2mm}
+
+% Center cover illustration
+\IfFileExists{images/cover_illustration.png}{%
+  \includegraphics[width=0.60\textwidth, height=52mm, keepaspectratio]{images/cover_illustration.png}%
+}{%
+  \fbox{\parbox[c][42mm][c]{0.56\textwidth}{\centering\small\textit{[Cover Illustration : images/cover\_illustration.png]}}}%
+}
+
+\vfill
+
+% Authors & Supervisor two-column block
+\begin{minipage}[t]{0.48\textwidth}
+  \raggedright
+  \textbf{\underline{Réalisé par :}}\\[5pt]
+  Farid El \textsc{Abisisi}\\[3pt]
+  Radouane \textsc{Elarfaoui}\\[3pt]
+  Arkhis \textsc{M'hammed}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \raggedleft
+  \textbf{\underline{Encadré par :}}\\[5pt]
+  Pr. Fatima Ezzahra \textsc{Fekak}
+\end{minipage}
+
+\vspace{4mm}
+
+% Academic year between black rules
+\noindent\rule{\textwidth}{1.2pt}\par
+\vspace{2.5mm}
+{\bfseries\normalsize Année Universitaire : 2026 -- 2027}\par
+\vspace{2.5mm}
+\noindent\rule{\textwidth}{1.2pt}
+
+\end{titlepage}

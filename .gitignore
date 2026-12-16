@@ -53,3 +53,15 @@ tmp/
 Comparaison_K1_K2_K3_CAE_ODB/
 Convergence_K3_Fichiers_Complets/
 Rapports/Archives/
+
+# --- LaTeX : fichiers temporaires de compilation ---
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc

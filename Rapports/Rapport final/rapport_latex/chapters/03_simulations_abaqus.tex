@@ -1,0 +1,286 @@
+\chapter{Simulations numériques sous Abaqus et évolution du support}
+\label{chap:simulations_abaqus}
+
+Ce chapitre présente la méthodologie de modélisation par éléments finis sous \textbf{Abaqus/CAE 2024} ainsi que l'évolution itérative du support de batterie (\textbf{V1 $\rightarrow$ V2 $\rightarrow$ V3}). L'objectif est de vérifier simultanément la tenue mécanique sous les cas de choc statiques équivalents issus du règlement \textbf{ONU R100} et la rigidité dynamique du support chargé par le pack batterie de $330\,\text{kg}$, tout en expliquant les mécanismes physiques gouvernant les gains et compromis observés entre chaque version.
+
+\section{Critères de conformité et cadre de modélisation}
+
+\begin{definition}{Perturbation statique et points d'intégration (IP)}
+Dans Abaqus/Standard, une étape \textit{Static, Linear perturbation} ($\text{NLGEOM} = \text{NO}$) résout le système linéaire $[K]\{u\} = \{F\}$ autour de l'état de référence fixé dans \textit{Initial}, sans cumul involontaire entre cas de charge. Les contraintes équivalentes de von Mises $\sigma_{\text{VM}}$ sont évaluées aux \textbf{points d'intégration (IP)} de Gauss, ce qui évite les artefacts d'extrapolation nodale sur les arêtes vives.
+\end{definition}
+
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4mm]
+\begin{kpibox}{$241{,}33\,\text{MPa}$}{Contrainte admissible $\sigma_{\text{adm}}$}
+Seuil statique pour l'Aluminium 6010-T6 ($R_e = 362\,\text{MPa}$, coefficient de sécurité minimal $n \ge 1{,}5$), soit $\varepsilon_{\text{adm}} = 0{,}350\,\%$ ($3\,498\,\mu\varepsilon$) et flèche $u_{\max} \le 3{,}0\,\text{mm}$.
+\end{kpibox}
+\begin{kpibox}{$> 50{,}0\,\text{Hz}$}{Première fréquence propre $f_1$}
+Exigence vibratoire avec le pack de $330\,\text{kg}$ monté, afin de placer le premier mode hors de la bande d'excitation ONU R100 Annexe 9A ($7$--$50\,\text{Hz}$).
+\end{kpibox}
+\end{tcbraster}
+
+\subsection{Système d'unités cohérent et propriétés matériau}
+
+Abaqus ne gérant pas d'unités explicites, l'ensemble des grandeurs géométriques, matérielles et inertielles est saisi dans le système cohérent \textbf{mm -- N -- s -- t -- MPa}, synthétisé dans le Tableau~\ref{tab:unites_abaqus}.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Unités Abaqus et matériau Al 6010-T6}
+    \small
+    \begin{tabularx}{\linewidth}{@{} L{3.6cm} C{2.6cm} X @{}}
+      \toprule
+      \textbf{Grandeur} & \textbf{Unité Abaqus} & \textbf{Valeur retenue dans les modèles M357} \\
+      \midrule
+      Longueur & $\text{mm}$ & Encombrement : $1\,600 \times 1\,575 \times 130\,\text{mm}$ ($55\,\text{mm}$ en V1) \\
+      Masse / Densité $\rho$ & $\text{t}$ $\mid$ $\text{t/mm}^3$ & Pack : $0{,}330\,\text{t}$ ($330\,\text{kg}$) $\mid$ $\rho = 2{,}70 \times 10^{-9}\,\text{t/mm}^3$ \\
+      Inertie rotationnelle & $\text{t}\cdot\text{mm}^2$ & $I_{11} = 44\,375{,}2$ ; $I_{22} = 58\,604{,}2$ ; $I_{33} = 101\,408{,}0$ \\
+      Force / Raideur & $\text{N}$ $\mid$ $\text{N/mm}$ & $F_X = 90\,644{,}7\,\text{N}$ ; $K_1 = K_2 = 32\,307{,}7$ ; $K_3 = 84\,000\,\text{N/mm}$ \\
+      Contrainte / Module $E$ & $\text{MPa}$ ($\text{N/mm}^2$) & $E = 69\,000\,\text{MPa}$, $\nu = 0{,}33$, $R_e = 362\,\text{MPa}$ \\
+      Fréquence propre & $\text{Hz}$ ($\text{cycle/s}$) & Seuil minimal : $f_1 > 50{,}0\,\text{Hz}$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Paramètres d'entrée et système d'unités cohérent sous Abaqus/CAE 2024}
+  \label{tab:unites_abaqus}
+\end{table}
+
+\section{Procédure de simulation statique (4 cas de charge ONU R100)}
+
+\subsection{Hypothèses, conditions aux limites et transfert d'efforts}
+
+La pièce CAO \texttt{Support\_grille} (solide déformable 3D) est importée au format STEP puis instanciée en mode \textit{Dependent} (\texttt{SUPPORT}). La section solide homogène \texttt{Section\_grille} (\texttt{Aluminium\_6010\_T6}) est affectée au volume complet.
+
+\begin{hypothese}{Liaisons châssis et répartition des efforts}
+Les six portées de fixation au châssis \texttt{PORTEE\_B1} à \texttt{PORTEE\_B6} ($\varnothing\,11\,\text{mm}$, situées à $Z = -4{,}0\,\text{mm}$) sont reliées chacune à un point de référence (\texttt{B1} à \texttt{B6}) via un couplage distribuant uniforme (\textit{Continuum distributing}, degrés de liberté couplés $U_1, U_2, U_3$), afin d'éviter toute rigidification artificielle des bossages. Les six points \texttt{B1..B6} sont bloqués en translation ($U_1 = U_2 = U_3 = 0$, rotations libres) dans le step \textit{Initial}.
+\end{hypothese}
+
+Les efforts inertiels du pack ($m = 0{,}330\,\text{t}$, $g = 9\,810\,\text{mm/s}^2$) sont appliqués sur la surface supérieure d'empreinte \texttt{BATTERIE\_RECTANGLE\_COTE} ($1\,450 \times 1\,259\,\text{mm}$). Le centre de gravité du pack étant situé à $Z_{\text{CG}} \approx +84{,}50\,\text{mm}$ au-dessus du plan moyen d'appui ($Z_{\text{charge}} \approx -6{,}92\,\text{mm}$), le transfert des accélérations horizontales induit un bras de levier $h \approx 91{,}42\,\text{mm}$ et un couple de renversement modélisé par des champs analytiques de pression signée.
+
+\begin{eqbox}{Formulation des champs analytiques de pression et critère de validation}
+Pour un effort horizontal $F_X$ ou $F_Y$ agissant à la hauteur $h = Z_{\text{CG}} - Z_{\text{charge}}$, le couple de renversement $M = F \cdot h$ est reproduit par une distribution linéaire de pression sur la surface chargée :
+\[
+p_x(X) = \frac{F_X \cdot h}{J_x}\,(X - \bar{X}), \qquad p_y(Y) = \frac{F_Y \cdot h}{J_y}\,(Y - \bar{Y}), \qquad n = \frac{R_e}{\sigma_{\text{VM,max}}} \ge 1{,}5
+\]
+où $J_x = \int (X - \bar{X})^2\,\text{d}A$ et $J_y = \int (Y - \bar{Y})^2\,\text{d}A$ désignent les moments quadratiques surfaciques de l'empreinte.
+\end{eqbox}
+
+Quatre étapes indépendantes \textit{*Static, Linear perturbation} sont résolues dans un même calcul : \texttt{Poids} ($1g$ selon $-Z$), \texttt{Longitudinal\_\allowbreak X\_pos\_28g} ($+28g$ selon $+X$), \texttt{Transversal\_\allowbreak Y\_pos\_15g} ($+15g$ selon $+Y$) et le cas critique \texttt{Combine\_\allowbreak Poids\_\allowbreak X28g\_Y15g} regroupant simultanément les trois sollicitations (Tableau~\ref{tab:cas_statiques}).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Cas de charge statiques (Abaqus/Standard)}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\linewidth}{@{} L{3.8cm} L{3.6cm} X R{2.6cm} @{}}
+      \toprule
+      \textbf{Nom du Step} & \textbf{Sollicitation ONU R100} & \textbf{Type de chargement} & \textbf{Résultante} \\
+      \midrule
+      \texttt{Poids} & Poids propre du pack ($1g$, $-Z$) & \textit{Pressure} uniforme & $F_Z = -3\,237{,}3\,\text{N}$ \\
+      \texttt{Longitudinal\_\allowbreak X\_pos\_28g} & Choc longitudinal $+28g$ ($+X$) & \textit{Surface traction} ($+X$) + \textit{Pressure} $p_x$ & $F_X = +90\,644{,}7\,\text{N}$ \\
+      \texttt{Transversal\_\allowbreak Y\_pos\_15g} & Choc transversal $+15g$ ($+Y$) & \textit{Surface traction} ($+Y$) + \textit{Pressure} $p_y$ & $F_Y = +48\,559{,}6\,\text{N}$ \\
+      \texttt{Combine\_\allowbreak Poids\_\allowbreak X28g\_Y15g} & Cas combiné ($1g + 28g\,X + 15g\,Y$) & \textit{Surface traction} résultante ($0{,}8815\,; 0{,}4722\,; 0$) + $p_Z + p_x + p_y$ & $F_X, F_Y, F_Z$ simultanés \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Récapitulatif des quatre cas de charge statiques implémentés}
+  \label{tab:cas_statiques}
+\end{table}
+
+\section{Procédure de simulation modale (solveur Lanczos)}
+
+L'analyse vibratoire vise à extraire les dix premiers modes propres du support équipé du pack batterie de $330\,\text{kg}$.
+
+\begin{definition}{Analyse modale libre par extracteur de Lanczos}
+Dans un step \textit{Frequency} sans chargement externe, Abaqus/Standard résout le problème aux valeurs propres généralisé $[K]\{\phi_i\} = \omega_i^2 [M]\{\phi_i\}$ avec normalisation des vecteurs propres par la masse ($m_{\text{gén}} = 1{,}0\,\text{t}$) afin d'obtenir les fréquences $f_i = \omega_i / (2\pi)$, les facteurs de participation et les masses effectives modales.
+\end{definition}
+
+\begin{hypothese}{Pack rigide et raideur des fixations M10}
+Le pack batterie est représenté par une masse ponctuelle de $0{,}330\,\text{t}$ et ses inerties principales ($I_{11}, I_{22}, I_{33}$) placées au centre de gravité \texttt{CG\_PACK} $(0\,; 0\,; +84{,}5025)\,\text{mm}$, reliées par un corps rigide (\textit{Rigid Body}) aux six points d'attache supérieurs \texttt{PACK\_A1..A6}. Les douze liaisons boulonnées (\texttt{VIS\_A1..A6} côté pack et \texttt{VIS\_B1..B6} côté châssis) sont modélisées par des connecteurs cartésiens \texttt{CONN3D2} de section \texttt{M10\_elastique} ($K_1 = K_2 = 32\,307{,}7\,\text{N/mm}$, $K_3 = 84\,000\,\text{N/mm}$), reliés aux portées par couplages distribuants. Les six points \texttt{BASE\_B1..B6} côté châssis sont totalement encastrés (\texttt{ENCASTRE} : $U_1 = U_2 = U_3 = UR_1 = UR_2 = UR_3 = 0$).
+\end{hypothese}
+
+\begin{remarque}
+\textbf{Orientation impérative des connecteurs \texttt{CONN3D2} :} un connecteur cartésien fait tourner son repère local avec son \textbf{Nœud 1}. Si le Nœud 1 est placé côté support (où les couplages distribuants sur éléments \texttt{C3D10} laissent les rotations libres), la raideur latérale s'annule et génère 6 modes rigides parasites à $0\,\text{Hz}$. Il convient donc de toujours définir le Nœud 1 côté \texttt{PACK\_A} ou \texttt{BASE\_B} (rotations liées au corps rigide ou encastrées).
+\end{remarque}
+
+\section{Évolution itérative du support : \texorpdfstring{V1 $\rightarrow$ V2 $\rightarrow$ V3}{V1 -> V2 -> V3}}
+
+Le maillage est réalisé en tétraèdres quadratiques à 10 nœuds (\texttt{C3D10}) afin d'éviter le blocage en cisaillement des éléments linéaires \texttt{C3D4}. Les figures suivantes présentent, pour chaque version, le champ de contrainte de von Mises dans le cas combiné critique ainsi que la déformée du premier mode propre.
+
+\subsection{Version V1 : géométrie d'origine (\texorpdfstring{$H = 55\,\text{mm}$}{H = 55 mm})}
+
+La version initiale \textbf{V1} ($1\,600 \times 1\,575 \times 55\,\text{mm}$, masse $40{,}41\,\text{kg}$) présente une contrainte maximale aux points d'intégration de $\sigma_{\text{VM,max}} = 160{,}04\,\text{MPa}$ ($153{,}62\,\text{MPa}$ en affichage Viewer $75\,\%$) dans le cas combiné (Figure~\ref{fig:v1_vm}). Toutefois, sa faible hauteur de profilés ($48\,\text{mm}$) limite fortement sa rigidité en flexion : le déplacement maximal atteint $u_{\max} = 3{,}364\,\text{mm}$ ($> 3{,}0\,\text{mm}$) et la première fréquence propre n'atteint que $f_1 = 39{,}049\,\text{Hz}$ (Figure~\ref{fig:v1_mode1}), soit $-21{,}9\,\%$ en deçà du seuil de $50{,}0\,\text{Hz}$.
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{V1 -- Contrainte de von Mises (cas combiné : $160{,}04\,\text{MPa}$ IP)}
+    \includegraphics[width=0.80\linewidth]{figures/ch3/v1_von_mises.png}
+  \end{imgframe}
+  \caption{Distribution de la contrainte de von Mises sur la version V1 (cas combiné)}
+  \label{fig:v1_vm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{V1 -- Mode propre 1 ($f_1 = 39{,}049\,\text{Hz} < 50\,\text{Hz}$)}
+    \includegraphics[width=0.80\linewidth]{figures/ch3/v1_mode1.png}
+  \end{imgframe}
+  \caption{Premier mode propre de flexion verticale sur la version V1}
+  \label{fig:v1_mode1}
+\end{figure}
+
+\begin{remarque}
+\textbf{Conclusion sur V1 -- Pourquoi passer à la version 2 :} bien que la contrainte de von Mises en V1 ($\sigma_{\text{VM,max}} = 160{,}04\,\text{MPa}$ IP, $n = 2{,}26$) reste largement admissible, le support échoue sur les deux critères de rigidité : sa première fréquence propre ($f_1 = 39{,}049\,\text{Hz}$) demeure dans la bande d'excitation vibratoire ONU R100 ($7$--$50\,\text{Hz}$) et sa flèche maximale ($u_{\max} = 3{,}364\,\text{mm}$) dépasse le seuil de $3{,}0\,\text{mm}$. Une refonte géométrique augmentant fortement l'inertie en flexion ($H : 55 \rightarrow 130\,\text{mm}$) s'impose donc en \textbf{V2}.
+\end{remarque}
+
+\subsection{Version V2 : grille haute allégée (\texorpdfstring{$H = 130\,\text{mm}$}{H = 130 mm})}
+
+Pour accroître le moment quadratique en flexion tout en réduisant la masse, la hauteur totale est portée à $130\,\text{mm}$ et les épaisseurs de parois sont amincies ($1{,}9$ à $2{,}2\,\text{mm}$), ramenant la masse à $34{,}25\,\text{kg}$ ($-15{,}24\,\%$ par rapport à V1). L'analyse modale (Figure~\ref{fig:v2_mode1}) confirme le franchissement du seuil vibratoire avec $f_1 = 51{,}839\,\text{Hz}$ et le déplacement chute à $u_{\max} = 1{,}851\,\text{mm}$ ($-45{,}0\,\%$). En revanche, la concentration de contrainte à l'angle rentrant G1/G3 près de l'appui B3 atteint $\sigma_{\text{VM,max}} = 238{,}38\,\text{MPa}$ aux points d'intégration (Figure~\ref{fig:v2_vm}, et $432{,}03\,\text{MPa}$ en pic nodal extrapolé), soit un coefficient de sécurité $n = 1{,}519$ offrant une marge de seulement $1{,}22\,\%$ par rapport à $\sigma_{\text{adm}} = 241{,}33\,\text{MPa}$.
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{V2 -- Contrainte de von Mises (cas combiné : $238{,}38\,\text{MPa}$ IP)}
+    \includegraphics[width=0.80\linewidth]{figures/ch3/v2_von_mises.png}
+  \end{imgframe}
+  \caption{Distribution de la contrainte de von Mises sur la version V2 (cas combiné)}
+  \label{fig:v2_vm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{V2 -- Mode propre 1 ($f_1 = 51{,}839\,\text{Hz} > 50\,\text{Hz}$)}
+    \includegraphics[width=0.80\linewidth]{figures/ch3/v2_mode1.png}
+  \end{imgframe}
+  \caption{Premier mode propre de flexion verticale sur la version V2}
+  \label{fig:v2_mode1}
+\end{figure}
+
+\begin{remarque}
+\textbf{Conclusion sur V2 -- Pourquoi passer à la version 3 :} le rehaussement et l'allègement de V2 ($34{,}25\,\text{kg}$, $-15{,}24\,\%$) valident les critères de fréquence ($f_1 = 51{,}839\,\text{Hz} > 50\,\text{Hz}$) et de flèche ($u_{\max} = 1{,}851\,\text{mm} \le 3{,}0\,\text{mm}$). Toutefois, l'amincissement des parois et la géométrie anguleuse de la jonction G1/G3 près de B3 génèrent une concentration de contrainte critique ($\sigma_{\text{VM,max}} = 238{,}38\,\text{MPa}$ IP, soit $n = 1{,}52$ à la limite de $1{,}50$, et $432{,}03\,\text{MPa}$ en pic extrapolé). Un renforcement ciblé des parois et des congés de raccordement est indispensable en \textbf{V3} pour sécuriser la tenue mécanique.
+\end{remarque}
+
+\subsection{Version V3 : parois et raccords renforcés (\texorpdfstring{$H = 130\,\text{mm}$}{H = 130 mm})}
+
+La version \textbf{V3} conserve l'encombrement de $130\,\text{mm}$ mais porte les épaisseurs des groupes G1 à G5 à $3{,}0\,\text{mm}$ (G6 et G7 à $2{,}0\,\text{mm}$) et généralise les congés de raccordement à $R = 12\,\text{mm}$ (104 arêtes contre 24 en V2), pour une masse de $45{,}50\,\text{kg}$. Au maillage de référence $15\,\text{mm}$, le pic de contrainte chute à $\sigma_{\text{VM,max}} = 166{,}96\,\text{MPa}$ IP (Figure~\ref{fig:v3_vm}, $n = 2{,}17$ ; $227{,}82\,\text{MPa}$ en Viewer $75\,\%$), le déplacement descend à $u_{\max} = 1{,}524\,\text{mm}$ et la première fréquence propre monte à $f_1 = 58{,}581\,\text{Hz}$ (Figure~\ref{fig:v3_mode1}).
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{V3 -- Contrainte de von Mises ($15\,\text{mm}$, cas combiné : $166{,}96\,\text{MPa}$ IP)}
+    \includegraphics[width=0.80\linewidth]{figures/ch3/v3_von_mises.png}
+  \end{imgframe}
+  \caption{Distribution de la contrainte de von Mises sur la version V3 ($15\,\text{mm}$)}
+  \label{fig:v3_vm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{V3 -- Mode propre 1 ($15\,\text{mm}$, $f_1 = 58{,}581\,\text{Hz}$)}
+    \includegraphics[width=0.80\linewidth]{figures/ch3/v3_mode1.png}
+  \end{imgframe}
+  \caption{Premier mode propre de flexion verticale sur la version V3 ($15\,\text{mm}$)}
+  \label{fig:v3_mode1}
+\end{figure}
+
+Le Tableau~\ref{tab:comparaison_v1_v2_v3} synthétise l'évolution des performances mécaniques et modales entre V1, V2 et V3.
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Évolution comparative des variantes V1, V2 et V3 sous Abaqus}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabularx}{\linewidth}{@{} L{2.0cm} R{1.4cm} R{2.0cm} R{1.9cm} R{1.5cm} R{1.1cm} R{1.7cm} X @{}}
+      \toprule
+      \textbf{Version} & \textbf{Masse} & \textbf{$\sigma_{\text{VM,max}}$ (IP)} & \textbf{Viewer $75\,\%$} & \textbf{$u_{\max}$} & \textbf{$n$} & \textbf{$f_1$} & \textbf{Statut} \\
+      \midrule
+      \textbf{V1} ($55\,\text{mm}$) & $40{,}41\,\text{kg}$ & $160{,}04\,\text{MPa}$ & $153{,}62\,\text{MPa}$ & $3{,}364\,\text{mm}$ & $2{,}26$ & $39{,}049\,\text{Hz}$ & Non conforme ($f_1, u_{\max}$) \\
+      \textbf{V2} ($130\,\text{mm}$) & $34{,}25\,\text{kg}$ & $238{,}38\,\text{MPa}$ & $432{,}03\,\text{MPa}$ & $1{,}851\,\text{mm}$ & $1{,}52$ & $51{,}839\,\text{Hz}$ & Limite ($1{,}22\,\%$ marge) \\
+      \textbf{V3} ($15\,\text{mm}$) & $45{,}50\,\text{kg}$ & $166{,}96\,\text{MPa}$ & $227{,}82\,\text{MPa}$ & $1{,}524\,\text{mm}$ & $2{,}17$ & $58{,}581\,\text{Hz}$ & Conforme \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Synthèse comparative des résultats statiques (cas combiné) et modaux de V1 à V3}
+  \label{tab:comparaison_v1_v2_v3}
+\end{table}
+
+\section{Interprétation physique des transitions : \texorpdfstring{V1 $\rightarrow$ V2 $\rightarrow$ V3}{V1 -> V2 -> V3}}
+
+L'évolution des réponses statiques et modales entre les trois versions s'explique directement par les lois de la mécanique des structures appliquées aux profilés creux sollicités en flexion et en torsion combinées.
+
+\begin{eqbox}{Lois d'échelle : rigidité, fréquence et pics}
+Pour un profilé rectangulaire creux de largeur $b$, hauteur $h$ et épaisseur de paroi $e$, la rigidité de flexion $E I_y$, la fréquence propre fondamentale $f_1$ et le pic de contrainte local $\sigma_{\text{pic}}$ suivent les relations :
+\[
+I_y \approx \frac{b h^3 - (b - 2e)(h - 2e)^3}{12}, \qquad f_1 \propto \sqrt{\frac{k_{\text{équiv}}}{m_{\text{pack}} + m_{\text{support}}}}, \qquad \sigma_{\text{pic}} \approx K_t(R)\, \sigma_{\text{nom}}(e)
+\]
+où $K_t(R)$ est le facteur de concentration de contrainte géométrique piloté par le rayon de raccordement $R$, et $m_{\text{pack}} = 330\,\text{kg}$ domine la masse totale engagée dans le mode 1.
+\end{eqbox}
+
+\subsection{Transition \texorpdfstring{V1 $\rightarrow$ V2}{V1 -> V2} : gain fréquentiel et effet de concentration de contrainte}
+
+Entre \textbf{V1} et \textbf{V2}, la hauteur des profilés passe de $48\,\text{mm}$ à $84$--$120\,\text{mm}$ ($+75\,\%$ à $+150\,\%$) tandis que les parois sont amincies autour de $1{,}9$--$2{,}2\,\text{mm}$ ($-33\,\%$ à $-47\,\%$) et que six plaques internes de $3{,}2\,\text{mm}$ renforcent les appuis B :
+\begin{itemize}
+  \item \textbf{Saut de fréquence propre ($39{,}05 \rightarrow 51{,}84\,\text{Hz}$, soit $+32{,}8\,\%$) et chute de flèche ($-45{,}0\,\%$) :} le moment quadratique $I_y$ évoluant approximativement comme le cube de la hauteur $h$, l'augmentation de $h$ accroît considérablement la raideur globale en flexion $k_{\text{équiv}}$, malgré l'amincissement des parois. Parallèlement, la masse du support diminue de $40{,}41$ à $34{,}25\,\text{kg}$ ($-15{,}24\,\%$). Le rapport $k_{\text{équiv}} / m_{\text{tot}}$ augmente ainsi fortement, permettant à $f_1$ de franchir le seuil réglementaire de $50{,}0\,\text{Hz}$ (sortie de la bande vibratoire $7$--$50\,\text{Hz}$ de l'ONU R100 Annexe 9A).
+  \item \textbf{Hausse critique de la contrainte maximale ($160{,}04 \rightarrow 238{,}38\,\text{MPa}$ IP, $n = 1{,}52$) :} l'amincissement des parois à $\sim 2{,}1\,\text{mm}$ réduit la section résistante disponible pour le transfert des efforts tranchants et des moments de renversement vers les six appuis B. Combiné à l'absence de grand congé de raccordement à l'angle rentrant G1/G3 près de l'ancrage B3 ($X \approx +494\,\text{mm}$, $Y \approx -688\,\text{mm}$), ce chemin d'effort resserré engendre un facteur $K_t$ élevé : le pic IP frôle la limite admissible ($238{,}38$ contre $241{,}33\,\text{MPa}$, marge de $1{,}22\,\%$) et le pic extrapolé atteint $432{,}03\,\text{MPa}$.
+\end{itemize}
+
+\subsection{Transition \texorpdfstring{V2 $\rightarrow$ V3}{V2 -> V3} : suppression du point chaud et compromis structural}
+
+La version \textbf{V3} conserve la hauteur de $130\,\text{mm}$ acquise en V2 mais agit simultanément sur l'épaisseur des parois ($3{,}0\,\text{mm}$ sur G1--G5, $2{,}0\,\text{mm}$ sur G6--G7) et sur la géométrie des jonctions ($R = 12\,\text{mm}$ sur $104$ arêtes) :
+\begin{itemize}
+  \item \textbf{Chute marquée des contraintes ($238{,}38 \rightarrow 166{,}96\,\text{MPa}$ IP à $15\,\text{mm}$, $-30{,}0\,\%$) :} l'épaississement des parois principales diminue la contrainte nominale $\sigma_{\text{nom}}$ dans les âmes et semelles, tandis que la généralisation des rayons $R = 12\,\text{mm}$ lisse le flux de contraintes à l'intersection G1/G3 et abaisse le facteur $K_t$. Le pic nodal extrapolé chute de $47{,}3\,\%$ ($432{,}03 \rightarrow 227{,}82\,\text{MPa}$).
+  \item \textbf{Nouvel accroissement de $f_1$ ($51{,}84 \rightarrow 58{,}58\,\text{Hz}$ à $15\,\text{mm}$ ; $58{,}00\,\text{Hz}$ à $12\,\text{mm}$) :} bien que la masse du support augmente de $+11{,}25\,\text{kg}$ ($34{,}25 \rightarrow 45{,}50\,\text{kg}$), l'inertie de la masse totale vibrante reste dominée par le pack batterie de $330\,\text{kg}$ ($+3\,\%$ seulement sur $m_{\text{tot}} \approx 375{,}5\,\text{kg}$). En revanche, l'augmentation d'épaisseur et le raidissement des nœuds d'assemblage accroissent nettement la raideur $k_{\text{équiv}}$, propulsant $f_1$ à $+11{,}9\,\%$ au-dessus de V2 ($+48{,}5\,\%$ par rapport à V1) et réduisant encore la flèche maximale ($1{,}595\,\text{mm}$ au maillage optimal $12\,\text{mm}$).
+  \item \textbf{Compromis rigidité / résistance / masse :} V3 est la \textbf{seule variante conforme} aux trois critères mécaniques et vibratoires ($f_1 > 50\,\text{Hz}$, $\sigma_{\text{VM,max}} \le 241{,}33\,\text{MPa}$, $u_{\max} \le 3{,}0\,\text{mm}$), au prix d'une pénalité de masse de $+5{,}09\,\text{kg}$ ($+12{,}60\,\%$) par rapport à V1. Elle constitue ainsi la référence mécanique validée avant toute phase d'optimisation structurale.
+\end{itemize}
+
+\section{Étude de convergence globale du maillage sur V3}
+
+Afin de garantir l'indépendance des résultats vis-à-vis de la discrétisation, quatre tailles de mailles globales \texttt{C3D10} ont été évaluées sur la variante V3 : $20\,\text{mm}$, $15\,\text{mm}$, $12\,\text{mm}$ et $10\,\text{mm}$ (Tableau~\ref{tab:convergence_v3}).
+
+\begin{table}[H]
+  \centering
+  \begin{premiumtable}{Étude de convergence du maillage sur le modèle V3 (éléments C3D10)}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\linewidth}{@{} L{2.3cm} R{1.7cm} R{2.1cm} R{1.6cm} R{1.6cm} R{1.9cm} X @{}}
+      \toprule
+      \textbf{Taille de maille} & \textbf{Éléments} & \textbf{$\sigma_{\text{VM,max}}$ (IP)} & \textbf{$P_{99{,}5}$ (IP)} & \textbf{$u_{\max}$} & \textbf{$f_1$ (Mode 1)} & \textbf{Écart $\varepsilon_{F1}$} \\
+      \midrule
+      Cas 1 ($20\,\text{mm}$) & $231\,928$ & $148{,}97\,\text{MPa}$ & $63{,}74\,\text{MPa}$ & --- & $59{,}791\,\text{Hz}$ & Référence \\
+      Cas 2 ($15\,\text{mm}$) & $303\,924$ & $166{,}96\,\text{MPa}$ & $66{,}67\,\text{MPa}$ & $1{,}524\,\text{mm}$ & $58{,}581\,\text{Hz}$ & $2{,}02\,\%$ \\
+      \textbf{Cas 3 ($12\,\text{mm}$)} & $398\,257$ & $203{,}77\,\text{MPa}$ & $68{,}67\,\text{MPa}$ & $1{,}595\,\text{mm}$ & $58{,}003\,\text{Hz}$ & $0{,}99\,\%$ ($< 1\,\%$) \\
+      Cas 4 ($10\,\text{mm}$) & $500\,678$ & $218{,}22\,\text{MPa}$ & $69{,}28\,\text{MPa}$ & $1{,}621\,\text{mm}$ & $57{,}705\,\text{Hz}$ & $0{,}51\,\%$ ($< 1\,\%$) \\
+      \bottomrule
+    \end{tabularx}
+  \end{premiumtable}
+  \caption{Convergence des grandeurs statiques et modales sur V3 selon la taille de maillage}
+  \label{tab:convergence_v3}
+\end{table}
+
+Les courbes de convergence (Figures~\ref{fig:conv_vm} et~\ref{fig:conv_f1}) mettent en évidence deux comportements distincts :
+\begin{itemize}
+  \item Le champ nominal de contrainte $P_{99{,}5}$ se stabilise rapidement autour de $68{,}67$--$69{,}28\,\text{MPa}$ (écart de $0{,}88\,\%$ entre $12\,\text{mm}$ et $10\,\text{mm}$), tandis que le pic ponctuel $\sigma_{\text{VM,max}}$ sur arête vive croît jusqu'à $218{,}22\,\text{MPa}$ à $10\,\text{mm}$ tout en restant sous $\sigma_{\text{adm}} = 241{,}33\,\text{MPa}$ ($n = 1{,}66 \ge 1{,}5$).
+  \item La première fréquence propre $f_1$ converge de manière monotone vers $57{,}705\,\text{Hz}$, avec une masse effective modale selon $Z$ quasi invariante ($M_{\text{eff},Z} = 0{,}3624$ à $0{,}3625\,\text{t}$, soit $98{,}5\,\%$ à $98{,}8\,\%$ d'énergie verticale). À $12\,\text{mm}$, l'écart relatif $\varepsilon_{F1} = 0{,}99\,\%$ passe sous le seuil de $1{,}0\,\%$, ce qui valide le maillage de \textbf{$12\,\text{mm}$ comme compromis optimal} (évitant le surcoût de calcul modal hors-cœur du maillage $10\,\text{mm}$).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Convergence V3 -- Contrainte maximale de von Mises et champ nominal $P_{99{,}5}$}
+    \includegraphics[width=0.90\linewidth]{figures/ch3/v3_conv_von_mises.png}
+  \end{imgframe}
+  \caption{Évolution de $\sigma_{\text{VM,max}}$ et $P_{99{,}5}$ en fonction du nombre d'éléments C3D10}
+  \label{fig:conv_vm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{imgframe}{Convergence V3 -- Première fréquence propre $f_1$}
+    \includegraphics[width=0.90\linewidth]{figures/ch3/v3_conv_frequence.png}
+  \end{imgframe}
+  \caption{Convergence de la première fréquence propre $f_1$ en fonction du nombre d'éléments C3D10}
+  \label{fig:conv_f1}
+\end{figure}
+
+\begin{resultat}{Validation de V3 (maillage $12\,\text{mm}$)}
+Au maillage optimal de $12\,\text{mm}$ ($398\,257$ éléments \texttt{C3D10}, $747\,883$ nœuds), la variante V3 satisfait l'ensemble des exigences du cahier des charges : $\sigma_{\text{VM,max}} = 203{,}77\,\text{MPa} \le 241{,}33\,\text{MPa}$ ($n = 1{,}78 \ge 1{,}5$), déformation $\varepsilon_{\max} = 0{,}295\,\% \le 0{,}350\,\%$, déplacement $u_{\max} = 1{,}595\,\text{mm} \le 3{,}0\,\text{mm}$ et première fréquence propre $f_1 = 58{,}003\,\text{Hz} > 50{,}0\,\text{Hz}$ (marge $+16{,}0\,\%$).
+\end{resultat}
+
+\begin{conclusioninter}{Pourquoi s'arrêter sur la version 3}
+Les itérations géométriques manuelles s'achèvent sur la variante \textbf{V3} ($45{,}50\,\text{kg}$), qui valide simultanément tous les critères ONU R100 et M357 avec des marges robustes au maillage optimal convergé de $12\,\text{mm}$ ($\sigma_{\text{VM,max}} = 203{,}77\,\text{MPa}$, $n = 1{,}78 \ge 1{,}50$, $u_{\max} = 1{,}595\,\text{mm} \le 3{,}0\,\text{mm}$, $f_1 = 58{,}003\,\text{Hz} > 50\,\text{Hz}$, $\varepsilon_{F1} = 0{,}99\,\% < 1{,}0\,\%$). L'unique objectif restant --- la réduction de la masse par rapport aux $45{,}50\,\text{kg}$ de V3 --- relève désormais d'une démarche d'optimisation structurale formelle (Chapitre~5) plutôt que d'ajustements manuels successifs.
+\end{conclusioninter}

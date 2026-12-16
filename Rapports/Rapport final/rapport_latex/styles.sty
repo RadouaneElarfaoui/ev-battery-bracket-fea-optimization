@@ -1,0 +1,217 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles}[2026/12/07 Engineering Report Template Styles]
+
+% --- Encoding & Language ---
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[english,french]{babel}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+
+% --- Page Geometry ---
+\RequirePackage[a4paper, left=24.5mm, right=24.5mm, top=25mm, bottom=26mm, headheight=28pt]{geometry}
+
+% --- Colors (Exact Reference Palette) ---
+\RequirePackage[table,dvipsnames]{xcolor}
+\definecolor{PrimaryBlue}{HTML}{006EB8}
+\definecolor{SecondaryBlue}{HTML}{438BC3}
+\definecolor{SoftBlue}{HTML}{7198D0}
+\definecolor{LightBlue}{HTML}{86A6D7}
+\definecolor{PaleBlue}{HTML}{D0E2F0}
+\definecolor{TintBlue}{HTML}{E2E8F5}
+\definecolor{BgBlue}{HTML}{F6F8FC}
+\definecolor{AccentBlue}{HTML}{5A8CC9}
+\definecolor{MidBlue}{HTML}{4181C3}
+\definecolor{DeepBlue}{HTML}{1677BD}
+\definecolor{DarkBlue}{HTML}{146EB4}
+\definecolor{BoxBgBlue}{HTML}{F5F7FC}
+\definecolor{EqBgBlue}{HTML}{F8FAFD}
+\definecolor{CoverLightBlue}{HTML}{C5D1EB}
+\definecolor{CoverMidBlue}{HTML}{90ADDA}
+
+\definecolor{SuccessGreen}{HTML}{228B22}
+\definecolor{DarkGreen}{HTML}{1B6F1B}
+\definecolor{SoftGreen}{HTML}{4F9B63}
+\definecolor{BgGreen}{HTML}{F8FBF9}
+
+\definecolor{WarnOrange}{HTML}{D2691E}
+\definecolor{DarkOrange}{HTML}{BD5F1B}
+\definecolor{SoftOrange}{HTML}{DB874B}
+\definecolor{BgOrange}{HTML}{FAF0E8}
+
+\definecolor{AlertRed}{HTML}{CC0000}
+\definecolor{AccentPurple}{HTML}{7030A0}
+
+\definecolor{NeutralGray}{HTML}{7F807F}
+\definecolor{DarkGray}{HTML}{505A69}
+\definecolor{CodeBg}{HTML}{F9F9F9}
+\definecolor{LightGray}{HTML}{FAFAFA}
+
+% --- Configurable Report Metadata for Headers & Footers ---
+\newcommand{\reportinstitution}{\textbf{ENSA Fès} -- USMBA}
+\newcommand{\reportsupervisor}{[Supervisor Name]}
+
+% --- Math & Symbols ---
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+
+% --- Graphics, Floats & Captions ---
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=PrimaryBlue},
+  textfont=normalfont,
+  justification=centering,
+  skip=6pt
+}
+\captionsetup[table]{name=Tableau}
+\captionsetup[figure]{name=Figure}
+
+% --- Tables ---
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{makecell}
+\RequirePackage{multirow}
+\RequirePackage{longtable}
+
+% Generous default table spacing
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% --- Lists ---
+\RequirePackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=3pt, topsep=4pt}
+
+% --- Headers & Footers ---
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\ifnum\value{secnumdepth}>-1 \chaptername\ \thechapter\ -- #1\else #1\fi}{}%
+}
+\renewcommand{\sectionmark}[1]{}
+\fancyhead[L]{\footnotesize\color{black}\bfseries\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{black}\reportinstitution}
+\fancyfoot[C]{\footnotesize\color{black}Encadré par : \textbf{\reportsupervisor}}
+\fancyfoot[R]{\footnotesize\color{black}\textbf{Page \thepage}}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{black}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.6pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{black}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\footnotesize\color{black}\reportinstitution}%
+  \fancyfoot[C]{\footnotesize\color{black}Encadré par : \textbf{\reportsupervisor}}%
+  \fancyfoot[R]{\footnotesize\color{black}\textbf{Page \thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\headrule}{}%
+  \renewcommand{\footrulewidth}{0.6pt}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{black}\leaders\hrule height \footrulewidth\hfill}}%
+}
+
+% --- Section & Chapter Formatting ---
+\RequirePackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\LARGE\bfseries\color{black}\raggedright}
+  {\color{black}\large\chaptername\ \thechapter}
+  {8pt}
+  {\LARGE}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{black}}
+  {\color{black}\thesection}
+  {0.8em}
+  {}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{DarkGray}}
+  {\color{black}\thesubsection}
+  {0.7em}
+  {}
+
+% --- Compact Table of Contents ---
+\RequirePackage[titles]{tocloft}
+\setlength{\cftbeforechapskip}{3pt}
+\setlength{\cftbeforesecskip}{0.5pt}
+
+% --- TikZ & PGFPlots ---
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,patterns,fit,backgrounds,decorations.pathreplacing}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Code Listings ---
+\RequirePackage{listings}
+\lstset{
+  backgroundcolor=\color{CodeBg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{PrimaryBlue},
+  stringstyle=\color{SuccessGreen},
+  commentstyle=\itshape\color{NeutralGray},
+  numberstyle=\tiny\color{NeutralGray},
+  numbers=left,
+  stepnumber=1,
+  numbersep=8pt,
+  xleftmargin=14pt,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{PaleBlue},
+  tabsize=4,
+  showstringspaces=false,
+  captionpos=b
+}
+
+% --- Custom Callout Boxes (tcolorbox) ---
+\RequirePackage{customboxes}
+\tcbuselibrary{raster}
+
+% Additional box environments used by chapters (not present in root customboxes.sty)
+\newtcolorbox{kpibox}[2]{
+  enhanced,
+  colback=white,
+  colframe=AccentBlue,
+  boxrule=0.8pt,
+  arc=3pt,
+  top=8pt, bottom=8pt, left=6pt, right=6pt,
+  halign=center,
+  before upper={%
+    {\Large\bfseries\color{PrimaryBlue}#1}\par\vspace{4pt}%
+    {\small\bfseries\color{DarkGray}#2}\par\vspace{4pt}%
+  }
+}
+
+\newtcolorbox{imgframe}[2][SoftBlue]{
+  enhanced,
+  colback=white,
+  colframe=#1,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=0.8pt,
+  arc=3pt,
+  top=6pt, bottom=6pt, left=6pt, right=6pt,
+  halign=center
+}
+
+% --- Hyperref (Loaded Last) ---
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=PrimaryBlue,
+  urlcolor=PrimaryBlue,
+  pdfborder={0 0 0},
+  bookmarksnumbered=true
+]{hyperref}
