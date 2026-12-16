@@ -14,12 +14,12 @@ Ce fichier définit les règles officielles du dépôt **`projet-support-batteri
 
 ## 2. Organisation des branches et des dossiers (« Chacun sa branche, chacun sa zone »)
 
-Les noms officiels des membres et leurs responsabilités sont issus du document de cadrage (`Rapports/05 - Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf`) :
+Les noms officiels des membres et leurs responsabilités sont issus du document de cadrage (`Rapports/04 - Cadrage et Choix Materiaux/M357_Cadrage_Sujet3_Version_finale.pdf`) :
 
 | Membre | Branche personnelle | Dossiers dont il est propriétaire | Rôle |
 | :--- | :--- | :--- | :--- |
 | **Radouane Elarfaoui** | `Elarfaoui-optimisation-topologique` | `Optimisation_Topologique/` (`cao/`, `modele/`, `scripts/`, `images/`, `resultats/`, `validation_3d/`, `validation_3d_v31/`, `notes/`) | Calculs EF, optimisation topologique (Tosca) & CAO CATIA V3.0/V3.1 |
-| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `V1_Origine_55mm/`, `V2_Grille_130mm/`, `V3_Parois_Renforcees_130mm/`, `Elements_Communs_CAO/`, `source projet/`, ses rapports dans `Rapports/` | Chef de projet, CAO & simulations V1/V2/V3 + convergence |
+| **Farid El Abisisi** | `El-Abisisi-simulations-grille` | `V1_Origine_55mm/`, `V2_Grille_130mm/`, `V3_Parois_Renforcees_130mm/`, `Elements_Communs_CAO/`, `Presentation/`, `source projet/`, ses rapports dans `Rapports/` | Chef de projet, CAO & simulations V1/V2/V3 + convergence |
 | **Arkhis M'hammed** | `Arkhis-cao-variantes` | Variantes géométriques & CAO paramétrée | CAO paramétrée & variantes géométriques |
 | **Équipe (commun)** | **`main`** *(synchronisation globale)* | `README.md`, `CONTRIBUTING.md`, `agent.md`, `notes/`, `Rapports/`, `.gitignore`, `.gitattributes` | Branche globale propre réunissant le travail validé |
 
@@ -44,7 +44,8 @@ projet-support-batterie-ev/
 │   ├── validation_3d_v31/                     # Validation EF 3D C3D10 & convergence 6 niveaux V3.1
 │   └── notes/                                 # Notes complètes (00 à 08 + INDEX.md)
 ├── Elements_Communs_CAO/                      # Plans techniques V1–V3 & Boulonnerie_SolidWorks/
-├── Rapports/                                  # 01 à 06 : rapports finaux, soutenance (Presentation_Finale/), conception, guides Abaqus, cadrage, captures
+├── Presentation/                              # Supports de soutenance (Presentation_Finale/, Version 38 diapositives/, Complements/)
+├── Rapports/                                  # 01 à 05 : rapports finaux, conception, guides Abaqus, cadrage, captures
 ├── notes/                                     # Base mémoire interconnectée (.md avec liens croisés, index : notes/INDEX.md)
 ├── source projet/                             # 01_Choix_Materiaux_Granta_QFD/, 02_Cadrage_et_Normes/, 03_CAO_Sources_Initiales/
 ├── README.md
@@ -87,7 +88,7 @@ projet-support-batterie-ev/
   GIT_LFS_SKIP_SMUDGE=1 git merge origin/main
   ```
 
-*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/04 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/04%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md).)*
+*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/03 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md).)*
 
 ### Commandes standard — Envoyer mon travail (`ma branche` → GitHub → `main`)
 

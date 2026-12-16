@@ -27,7 +27,7 @@ liens:
 - *Anciennement nommée `Amelioration_Grille_M357/`* : structure renforcée par augmentation d'épaisseur, largeur et hauteur (grille 130 mm).
 - **Maillage V2** (`01_Statique_4_Cas.dat`) : **203 474 éléments `C3D10`**, **384 129 nœuds** ; 4 steps (`Poids`, `Longitudinal_X_pos_28g`, `Transversal_Y_pos_15g`, `Combine_Poids_X28g_Y15g`).
 - **Stockage Git LFS (~4,6 Go au total sur V1 + V2)** :
-  - Contient notamment `M357_Grille_Validee.odb.zip.part-001` à `part-003` (**~3,17 Go**, découpé en 3 tranches pour la limite GitHub de 2 Go par fichier — voir [../Rapports/04 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](../Rapports/04%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md)).
+  - Contient notamment `M357_Grille_Validee.odb.zip.part-001` à `part-003` (**~3,17 Go**, découpé en 3 tranches pour la limite GitHub de 2 Go par fichier — voir [../Rapports/03 - Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](../Rapports/03%20-%20Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md)).
   - *Bonne pratique pour alléger les prochains `.odb`* : régler `Field Output Requests` sur `Last increment`, limiter les variables à `S`, `U`, `RF` et le domaine aux zones utiles ; ne plus pousser de nouveaux `.odb` géants sur GitHub.
 
 ## Journal des ajouts
