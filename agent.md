@@ -72,7 +72,7 @@ projet-support-batterie-ev/
 
 ### Commandes standard — Récupérer `main` dans sa branche (`main` → ma branche)
 
-> **Important (Git LFS ~4,6 Go) :** `V1_Origine_55mm/Simulation_Abaqus/`, `V2_Grille_130mm/Simulation_Abaqus/` et `V3_Parois_Renforcees_130mm/Simulation_Abaqus/` contiennent les fichiers `.cae`/`.odb`/`.inp` via Git LFS. Sauf besoin explicite d'ouvrir ces `.odb` lourds, toujours ignorer le téléchargement LFS lors de la synchronisation :
+> **Important (Git LFS ~185 Mo) :** `V1_Origine_55mm/Simulation_Abaqus/`, `V2_Grille_130mm/Simulation_Abaqus/` et `V3_Parois_Renforcees_130mm/Simulation_Abaqus/` contiennent uniquement les modèles `.cae` via Git LFS (les `.odb` et `.inp` lourds ont été exclus car ils sont régénérables depuis chaque `.cae`). Pour sauter le téléchargement LFS lors de la synchronisation :
 
 - **PowerShell (Windows)** :
   ```powershell
@@ -87,8 +87,6 @@ projet-support-batterie-ev/
   GIT_LFS_SKIP_SMUDGE=1 git fetch --prune origin
   GIT_LFS_SKIP_SMUDGE=1 git merge origin/main
   ```
-
-*(Si Farid ou un collègue souhaite télécharger les gros `.cae`/`.odb` V1/V2/V3 et reconstituer `M357_Grille_Validee.odb`, suivre [Rapports/Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md).)*
 
 ### Commandes standard — Envoyer mon travail (`ma branche` → GitHub → `main`)
 

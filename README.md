@@ -37,13 +37,13 @@
 projet-support-batterie-ev/
 ├── V1_Origine_55mm/                             # Version 1 — Dimensions d'origine (Farid El Abisisi)
 │   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks/ & Images/ V1
-│   └── Simulation_Abaqus/                       # Modèles .cae, .odb, .inp & Images/ V1
+│   └── Simulation_Abaqus/                       # Modèle .cae & Images/ V1 (.odb régénérable depuis le .cae)
 ├── V2_Grille_130mm/                             # Version 2 — Grille renforcée 130 mm (Farid El Abisisi)
 │   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks/ & Images/ V2
-│   └── Simulation_Abaqus/                       # Modèles .cae, .odb, .inp & Images/ V2
+│   └── Simulation_Abaqus/                       # Modèles .cae & Images/ V2 (.odb régénérable depuis le .cae)
 ├── V3_Parois_Renforcees_130mm/                  # Version 3 — Parois renforcées 130 mm & V3.1 H90 (Farid El Abisisi)
 │   ├── CAO/                                     # STEP, plans DXF/PDF, SolidWorks/, V31_CATIA_H90/ & Images/ V3
-│   └── Simulation_Abaqus/                       # Modèle V3 (15 mm), Images/ + études de convergence locale & globale
+│   └── Simulation_Abaqus/                       # Modèles .cae, Images/ + études de convergence (scripts .py & JSON)
 ├── Optimisation_Topologique/                    # Optimisation topologique, CAO CATIA & validation 3D (Radouane Elarfaoui)
 │   ├── cao/                                     # CATIA V5 (.CATPart), STEP V3.0 (24,23 kg) & V3.1 S9_Sweet_H80 (31,99 kg)
 │   ├── modele/                                  # Support_Batterie_TopoOpt.cae & OptProcess_Support.par
@@ -59,7 +59,7 @@ projet-support-batterie-ev/
 ├── Rapports/                                    # Rapports, guides et captures organisés
 │   ├── Rapport final/                           # Rapport final DOCX / PDF
 │   ├── Conception et fabrication/               # Notes RDM, groupes G1-G7, boulonnerie, fabrication V3.1
-│   ├── Guides et Methodologie Abaqus/           # Guides Abaqus, procédures P1/P2, synthèses et restauration LFS
+│   ├── Guides et Methodologie Abaqus/           # Guides Abaqus, procédures P1/P2 et synthèses
 │   └── Cadrage et Choix Materiaux/              # Cadrage sujet 3, rapport choix matériaux & Images/ Granta/QFD
 ├── source projet/                               # Archives sources brutes classées
 │   ├── 01_Choix_Materiaux_Granta_QFD/           # Tableurs QFD, rapports et bases Granta Selector (.ces)
@@ -93,7 +93,6 @@ projet-support-batterie-ev/
 - [Rapports/Guides et Methodologie Abaqus/M357_Comparatif_V1_V2_V3_Soutenance.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/M357_Comparatif_V1_V2_V3_Soutenance.pdf) — Comparatif V1 / V2 / V3 pour la soutenance
 - [Rapports/Guides et Methodologie Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf](Rapports/Guides%20et%20Methodologie%20Abaqus/M357_Synthese_Ameliorations_V1_V2_V3.pdf) — Synthèse complète des améliorations V1 → V2 → V3
 - [Rapports/Guides et Methodologie Abaqus/Rapport_final_methodologie_Abaqus_M357.docx](Rapports/Guides%20et%20Methodologie%20Abaqus/Rapport_final_methodologie_Abaqus_M357.docx) — Rapport Word modifiable
-- [Rapports/Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](Rapports/Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md) — Guide de restauration de l'archive LFS `.odb` en 3 parties
 - [source projet/](source%20projet/) — CAO d’origine (`03_CAO_Sources_Initiales/Assemblage_M357_boulonne.step`, `Plan_Assemblage_M357_Complet.dxf`), tableurs QFD/Granta (`01_Choix_Materiaux_Granta_QFD/`) et documents sources (`02_Cadrage_et_Normes/`)
 
 ---
@@ -105,7 +104,7 @@ Voir les règles complètes dans [CONTRIBUTING.md](CONTRIBUTING.md). En résumé
 - **Branche globale** : `main` (synchronisation par **Pull Request** sur GitHub uniquement)
 
 ```powershell
-# Récupérer main dans sa branche (sans télécharger les ~4,6 Go LFS)
+# Récupérer main dans sa branche (sans télécharger les .cae LFS ~185 Mo si inutile)
 $env:GIT_LFS_SKIP_SMUDGE="1"
 git fetch origin
 git merge origin/main

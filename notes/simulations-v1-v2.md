@@ -26,13 +26,13 @@ liens:
 ## 2. Version 2 — Structure renforcée (`V2_Grille_130mm/Simulation_Abaqus/`)
 - *Anciennement nommée `Amelioration_Grille_M357/`* : structure renforcée par augmentation d'épaisseur, largeur et hauteur (grille 130 mm).
 - **Maillage V2** (`01_Statique_4_Cas.dat`) : **203 474 éléments `C3D10`**, **384 129 nœuds** ; 4 steps (`Poids`, `Longitudinal_X_pos_28g`, `Transversal_Y_pos_15g`, `Combine_Poids_X28g_Y15g`).
-- **Stockage Git LFS (~4,6 Go au total sur V1 + V2)** :
-  - Contient notamment `M357_Grille_Validee.odb.zip.part-001` à `part-003` (**~3,17 Go**, découpé en 3 tranches pour la limite GitHub de 2 Go par fichier — voir [../Rapports/Guides et Methodologie Abaqus/RESTAURER_RESULTAT_ABAQUS.md](../Rapports/Guides%20et%20Methodologie%20Abaqus/RESTAURER_RESULTAT_ABAQUS.md)).
-  - *Bonne pratique pour alléger les prochains `.odb`* : régler `Field Output Requests` sur `Last increment`, limiter les variables à `S`, `U`, `RF` et le domaine aux zones utiles ; ne plus pousser de nouveaux `.odb` géants sur GitHub.
+- **Stockage Git LFS (`.cae` uniquement)** :
+  - Les fichiers lourds `.odb`, `M357_Grille_Validee.odb.zip.part-*` et `.inp` ont été retirés du dépôt afin de ne conserver que les modèles `.cae` (les `.odb` et `.inp` se régénèrent directement via *Job → Submit* dans Abaqus/CAE) ainsi que toutes les captures `.png` et résultats `.json`.
 
 ## Journal des ajouts
 - **2026-12-03** : Synthèse depuis les rapports PDF dans `Rapports/`, `01_Statique_4_Cas.dat` et `Rapports/RESTAURER_RESULTAT_ABAQUS.md`.
 - **2026-12-16** : Mise à jour des chemins suite à la restructuration par version (`V1_Origine_55mm/`, `V2_Grille_130mm/`, `V3_Parois_Renforcees_130mm/`).
+- **2026-12-16** : Suppression des `.odb`, `.odb.zip.part-*` et `.inp` pour ne conserver que les `.cae`, captures et résultats.
 
 ## Liens associés
 - [Index de la mémoire](INDEX.md)
